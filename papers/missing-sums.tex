@@ -1,0 +1,954 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in,top=.94in,bottom=1.04in,headheight=15pt,headsep=19pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[unicode,pdfencoding=auto]{hyperref}
+\definecolor{ink}{HTML}{163856}
+\definecolor{ocean}{HTML}{05655F}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ocean,urlcolor=ocean,
+  pdftitle={Prime distribution tests and missing even sums},
+  pdfauthor={neibc},pdfsubject={Working paper in analytic number theory}}
+\renewcommand{\sectionmark}[1]{}
+\makeatletter
+\def\ps@research{\let\@oddfoot\@empty\let\@evenfoot\@empty
+  \def\@oddhead{\small\color{ink}\sffamily Goldbach\enspace/\enspace Research note\hfill
+  \normalfont\small\textit{Missing even sums}\qquad\thepage}\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{research}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\C}{\mathcal C}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Si}{\mathfrak S}
+\newcommand{\I}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\vp}{\varphi}
+\newcommand{\pL}{\vartheta}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\NN}{\mathbb N}
+\setlength{\parskip}{2.5pt plus 1pt minus 1pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.7em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{ocean}\sffamily\bfseries WORKING PAPER \hfill 2 JANUARY 2027}
+\par\smallskip\noindent{\color{ink}\rule{\linewidth}{1.3pt}}
+\begin{flushleft}
+{\fontsize{24}{28}\selectfont\bfseries\color{ink}
+Prime distribution tests\\[3pt] and missing even sums\par}
+\medskip
+{\large\href{https://github.com/neibc/goldbach}{neibc}}\quad
+{\small AI-assisted research draft \enspace$\cdot$\enspace Paper proof}
+\end{flushleft}
+
+\begin{abstract}
+We construct a fixed set of odd squarefree composite numbers whose
+logarithmically weighted indicator has the Bombieri--Vinogradov
+distribution of the primes. Its sumset omits every sufficiently large
+power $2^m$ with $m=3^j$. At all other large even integers it has the predicted binary
+correlation, with an error saving any fixed power of the logarithm.
+The set is one of several disjoint sets. All the specified mixed
+correlations hold even at the omitted targets, including tests against
+genuine primes, the M\"obius function and the Liouville function.
+In a second construction each member of the distinguished set has
+an odd number of prime factors. In that case we leave its correlation
+with itself unspecified away from the omitted targets. Both
+constructions admit deterministic algorithms taking polynomial time
+in the length of the requested prefix.
+\end{abstract}
+
+\section{A set and its missing sums}
+
+Write $\PP$ for the primes, $\pL(n)=\I_{\PP}(n)\log n$ and
+$\lambda$ for the Liouville function. For an even integer $N$ let
+$L=\log N$. Use real intervals, with either endpoint convention,
+and count ordered pairs. For $I\subset[1,N-1]$ put
+\[
+ \C_I(F,G)=\sum_{\substack{n+m=N,\ n\in I\\ n,m\ge1,\ (n,m)=1}}
+                       F(n)G(m).
+\]
+We use the functions
+\[
+ H(h)=\frac{h}{\vp(h)},\qquad
+ \Si(h)=H(h)\prod_{p\nmid h}\left(1-\frac1{(p-1)^2}\right)
+ \quad(2\mid h).
+\]
+Letters $p,\ell$ denote primes when used as prime indices.
+For a set $\mathcal A$, write $\I_{\mathcal A}\log$ for its
+logarithmically weighted indicator.
+
+\begin{theorem}[Missing sums]\label{thm:main}
+For each fixed integer $k\ge2$ there are pairwise disjoint sets
+$\mathcal P,\mathcal B,\mathcal D_1,\ldots,\mathcal D_k$ of
+odd squarefree composite numbers. Put
+\[
+ P=\I_{\mathcal P}\log,\quad B=\I_{\mathcal B}\log,\quad
+ D_i=\I_{\mathcal D_i}\log,\quad D=\sum_{i=1}^k D_i,\quad T=P+B .
+\]
+Assign $P,B,D_i,D,T$ the respective intensities $1,k-1,1,k,k$,
+written $s_F$. All the following properties hold for one choice
+of the sets.
+\begin{enumerate}
+\item The sumset $\mathcal P+\mathcal P$ omits
+$N_j=2^{3^j}$ for all sufficiently large integers $j$, even with
+repetition allowed.
+\item For every fixed $A>0$, uniformly at all large even $N$ and
+all $I$,
+\begin{equation}\label{eq:table}
+ \C_I(F,G)=s_Fs_G\Si(N)|I|+O_A(NL^{-A})
+\end{equation}
+for $F,G\in\{P,D_1,\ldots,D_k,D,T\}$, except for $(P,P)$.
+The formula for $(P,P)$ holds at all large even $N$ outside
+$\{N_j\}$.
+\item For each $A>0$ there is $B_0>0$ such that every one of
+$P,B,D_i,D,T$ satisfies
+\begin{equation}\label{eq:BV}
+ \sum_{q\le\sqrt X/(\log X)^{B_0}}\max_{(r,q)=1}
+ \sup_{K\subset[1,X]}
+ \left|\sum_{\substack{n\in K\\n\equiv r\bmod q}}F(n)
+              -\frac{s_F|K|}{\vp(q)}\right|
+ \ll_A\frac X{(\log X)^A}.
+\end{equation}
+The supremum is over intervals.
+\item For $F\in\{D_1,\ldots,D_k,D,T\}$ set
+\[
+ \mathcal R_a(f,F;J)=
+   \sum_{\substack{u\in J\cap\NN\\(u,N)=1}} f_a(u)F(N-au),
+ \qquad J\subset[1,(N-1)/a].
+\]
+Take the main terms in the following table.
+\[
+ \begin{array}{c|ccc}
+ f_a(u)&1&\pL(u),\ P(u)&
+     \mu(u),\ \lambda(u),\ \mu(au),\ \lambda(au)\\ \hline
+ m_a&s_F H(a)&s_F\Si(Na)&0
+ \end{array}
+\]
+For every fixed $0<b<1$, $C\ge0$ and $A>0$,
+\begin{equation}\label{eq:row}
+ \sum_{\substack{a\le N^b\\(a,N)=1}}\tau(a)^C
+       \sup_J\big|\mathcal R_a(f,F;J)-m_a|J|\big|
+      \ll_{A,b,C} NL^{-A}.
+\end{equation}
+Here $\tau$ is the divisor function.
+\item The labels of the integers up to $X$ can be computed
+deterministically in a number of bit operations polynomial in $X$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Odd number of factors]\label{thm:sign}
+For $k\ge4$ one can impose $\mu(n)=\lambda(n)=-1$ for every
+$n\in\mathcal P$ while retaining all the conclusions of
+Theorem~\ref{thm:main} except the estimate for $(P,P)$ outside
+$\{N_j\}$. Every element of $\mathcal P$ then has at least three
+distinct prime factors.
+\end{theorem}
+
+The constants in both theorems may depend on $k$. In particular,
+Theorem~\ref{thm:main} prescribes the entire set of missing even sums
+up to finitely many exceptions. Indeed $\Si(N)\gg1$ for even $N$,
+and \eqref{eq:table} on $[1,N-1]$ then gives positivity off the list.
+
+\paragraph{What the tests leave open.}
+The table and rows are patterned on those in \cite{colors}, where
+the distinguished set consists of the actual primes. Here the genuine
+prime test $\pL$ is still present in \eqref{eq:row}. The containment
+of every prime in the support of $T$ is absent. At the missing targets
+the table gives
+\[
+ \C_I(B,B)=k(k-2)\Si(N)|I|+O_A(NL^{-A})
+\]
+by expanding $B=T-P$. For $k>2$ this can be large while the
+distinguished set has no representation. Thus the tests in the
+theorems alone cannot certify a representation. They give no
+counterexample to binary Goldbach.
+
+\paragraph{Related constructions.}
+Banks, Ford and Tao \cite{bft} study random sieving models and the
+frequency of prime patterns under translations. A preprint of Sai
+\cite[Theorem 1.1 and Corollary 1.2]{sai} describes random weights
+supported on primes up to a finite cutoff, with forbidden edges and
+simultaneous progression and Fourier estimates. The present questions
+concern unweighted membership of composite numbers in fixed infinite
+sets, with logarithms used for the tests. We arrange infinitely many
+missing sums and retain the mixed estimates at those same targets.
+We use neither a Fourier approximation theorem for the constructed
+sets nor a result on the number of prime pairs.
+
+\paragraph{Outline.}
+We first give the arithmetic estimates for a common weight on the
+composites. Its support is specified by a single prime factor in a
+short list of primes and the exclusion of all other small factors.
+This also gives a useful convolution when we multiply by $\mu$.
+We then assign labels. On disjoint pairs of integers adding to a
+prescribed target the assignment moves mass among four cells of a
+probability table, preserving the marginals. Finally we give a
+deterministic way to make all the choices.
+
+\section{A weight supported on composites}\label{sec:base}
+
+We use throughout, for every fixed $C\ge0$,
+\begin{equation}\label{eq:tau}
+ \sum_{d\le x}\tau(d)^C/d\ll_C(\log(2x))^{O_C(1)},\qquad
+ \sum_{d\le x}\tau(d)^C\ll_C x(\log(2x))^{O_C(1)}.
+\end{equation}
+The first bound follows by majorizing with an Euler product with
+local factors $1+O_C(1/p)$. The second follows from the first.
+We also use $\tau(d)=x^{o(1)}$ for $d\le x^{O(1)}$, and the classical
+Mertens estimates for primes.
+
+For each sufficiently large dyadic $Y=2^j$ put
+\[
+ t_Y=\lceil\log_2(j+1)\rceil,\quad Z=2^{t_Y^2},\quad
+ \mathcal L_Y=\{\ell\in\PP: Z<\ell\le Z^2\},\quad
+ \delta_Y=\prod_{p\le Z^2}(1-1/p)
+              \sum_{\ell\in\mathcal L_Y}\frac1{\ell-1}.
+\]
+Then $\log Z\asymp(\log\log Y)^2$, the prime sum tends to $\log 2$,
+and $\delta_Y\asymp1/\log Z$. In the block $Y/2<n\le Y$ take the
+squarefree integers having exactly one prime factor $\le Z^2$, with
+that factor in $\mathcal L_Y$. Denote their set by $\mathcal U_Y$
+and put
+\[
+ W(n)=\delta_Y^{-1}\I_{\mathcal U_Y}(n).
+\]
+This set contains only odd composites since $Z^2<Y/2$. On the
+finitely many initial blocks set $W=0$.
+
+\begin{lemma}[Short expansion]\label{lem:base}
+There is a divisor sum
+$V_Y(n)=\sum_{d\mid n}\gamma_{Y,d}$ with
+$d\le Y^{o(1)}$ and $|\gamma_{Y,d}|\le\delta_Y^{-1}\tau(d)$
+such that for every fixed $A>0$ and $j_0\ge1$,
+\begin{equation}\label{eq:approx}
+ \sum_{Y/2<n\le Y}|V_Y(n)-W(n)|^{j_0}
+        \ll_{A,j_0}Y(\log Y)^{-A}.
+\end{equation}
+For fixed $C_1>0$, uniformly for $1\le h\le Y^{C_1}$, one has
+\begin{align}
+ \sum_{(d,h)=1}\gamma_{Y,d}/d
+      &=H(h)+O_{A,C_1}((\log Y)^{-A}),\label{eq:ordinary}\\
+ \sum_{(d,h)=1}\gamma_{Y,d}/\vp(d)
+      &=\Si(h)+O_{A,C_1}((\log Y)^{-A})\quad(2\mid h).
+      \label{eq:primeavg}
+\end{align}
+\end{lemma}
+\begin{proof}
+Write $Q_Y=\prod_{p\le Z^2}p$, let $\omega(d)$ count distinct prime
+factors and put $r=2t_Y^2$. Take
+\[
+ V_Y(n)=\delta_Y^{-1}\sum_{\substack{\ell\in\mathcal L_Y\\\ell\mid n}}
+   \ \sum_{\substack{d\mid(n,Q_Y),\ (d,\ell)=1\\\omega(d)\le r}}\mu(d).
+\]
+Each divisor index is a squarefree product $\ell d\le(Z^2)^{r+1}
+=Y^{o(1)}$, and the choice of $\ell$ gives the coefficient bound.
+If $v$ other small prime factors divide $n$, the inner sum is
+$\sum_{i=0}^r(-1)^i\binom vi$. This equals $1$ for $v=0$ and
+$\binom{v-1}r$ otherwise. Its difference from $\I_{v=0}$ is
+between zero and $\binom v{r+1}$. The mean over the block of the
+total truncation error is therefore
+\begin{equation}\label{eq:tail}
+ \ll\delta_Y^{-1}\sum_{\ell\in\mathcal L_Y}\frac1\ell
+     \frac{\left(\sum_{p\le Z^2}1/p\right)^{r+1}}{(r+1)!}
+ \ll_A(\log Y)^{-A}.
+\end{equation}
+The last estimate follows from $r\asymp(\log\log Y)^2$ and
+$\sum_{p\le Z^2}1/p=O(\log\log\log Y)$. To impose squarefreeness,
+it remains to remove integers divisible by $p^2$ for some $p>Z$,
+at most $O(Y/Z)$ integers. This proves \eqref{eq:approx} for $j_0=1$.
+Cauchy--Schwarz applied to the factors $|V_Y-W|^{1/2}$ and
+$|V_Y-W|^{j_0-1/2}$, together with
+$|V_Y|+|W|\ll\delta_Y^{-1}(1+\tau(n)^2)$ and \eqref{eq:tau},
+gives the other cases.
+
+For \eqref{eq:ordinary} and \eqref{eq:primeavg} select each prime
+$p\le Z^2$ independently, with probability zero if $p\mid h$ and
+probability $1/p$ or $1/(p-1)$ otherwise. In the second case $h$
+is even. Evaluating $V_Y$ at the product of the selected primes
+and taking expectations gives the left sides. The error in using
+the exact condition on small factors is again bounded by
+\eqref{eq:tail}, with the corresponding prime probabilities.
+For the first mean the resulting expression is
+\[
+ \delta_Y^{-1}\prod_{\substack{p\le Z^2\\p\nmid h}}(1-1/p)
+                \sum_{\substack{\ell\in\mathcal L_Y\\\ell\nmid h}}
+                     \frac1{\ell-1}.
+\]
+For the second replace $1/p$ by $1/(p-1)$ in the product and
+$1/(\ell-1)$ by $1/(\ell-2)$ in the sum.
+The prime sums differ from the one in $\delta_Y$ by
+$O_{C_1}((\log Y)/Z)$, using
+$\sum_{p\mid h,\ p>Z}1/p\ll_{C_1}(\log Y)/Z$.
+The ratios of local products give $H(h)$ and $\Si(h)$, up to
+relative errors of the same order by $\sum_{p>Z}p^{-2}\ll1/Z$.
+Both main terms are at most a fixed power of $\log Y$. This proves
+the claimed absolute errors.
+\end{proof}
+
+\begin{lemma}[Progressions]\label{lem:prog}
+The estimate \eqref{eq:BV} holds for $W$ with intensity one.
+\end{lemma}
+\begin{proof}
+For the part below $\sqrt X$, the trivial estimate per progression
+is $O((\log X)^{O(1)}(\sqrt X/q+1))$, including the main term.
+In the remaining dyadic blocks restrict $K$ to that block. Counting
+multiples in the reduced class gives the main term
+\[
+ \frac{|K|}q\sum_{(d,q)=1}\frac{\gamma_{Y,d}}d
+\]
+with endpoint error $O(Y^{o(1)})$. Use \eqref{eq:ordinary}.
+To transfer back to $W$ we need a progression estimate for the
+truncation error. Expand the nonnegative sum with $\omega(d)=r+1$
+that gives the bound in \eqref{eq:tail}. In the progression each
+count is at most $Y/(q\ell d)+1$ if $(q,\ell d)=1$ and zero
+otherwise. Thus the total is $O_A(Y/(q(\log Y)^A)+Y^{o(1)})$.
+The remaining square factors cost at most
+\[
+ \delta_Y^{-1}\sum_{Z<p\le\sqrt Y}\left(\frac{Y}{qp^2}+1\right)
+     \ll\delta_Y^{-1}\left(\frac{Y}{qZ}+\sqrt Y\right).
+\]
+Summing the bounds over $q$ and the blocks, taking $B_0$ large
+in terms of the desired saving and using extra savings in the
+main term evaluations, gives the result.
+\end{proof}
+
+\section{Distribution estimates for the row tests}
+
+For an arithmetic function $f$ define
+\[
+ E_q(f;X,c)=\max_{(r,q)=1}\sup_{K\subset[1,X]}
+ \left|\sum_{\substack{n\in K\\n\equiv r\bmod q}}f(n)
+                   -\frac{c|K|}{\vp(q)}\right|.
+\]
+Write $f_h(n)=f(n)\I_{(n,h)=1}$. We collect the distribution
+estimates we use, including the extra assertion needed to prescribe
+the sign of $\mu$.
+
+\begin{lemma}\label{lem:dist}
+Fix $C,C_1\ge0$ and $A>0$. For $1\le h\le X^{C_1}$,
+\begin{equation}\label{eq:dist}
+ \sum_{q\le X^{1/8}}\tau(q)^C E_q(f;X,c)
+      \ll_{A,C,C_1} X(\log X)^{-A}
+\end{equation}
+for $(f,c)=(\pL,1),(\mu_h,0),(\lambda_h,0)$.
+\end{lemma}
+\begin{proof}
+We recall the reductions to ordinary Bombieri--Vinogradov
+\cite[Theorem 1]{bv} and Granville--Shao
+\cite[Theorem 1.1(b)]{gs}, as in \cite{colors}. We use the latter
+with $f=\mu$ and its Dirichlet inverse the constant function $1$.
+Their logarithmic derivative coefficients are $-\Lambda$ and
+$\Lambda$, respectively, so both belong to the class required there.
+The Siegel--Walfisz condition for $\mu$ follows from Davenport's
+estimate \cite[eq.~(1.1)]{gt}
+\begin{equation}\label{eq:dav}
+ \sup_{\alpha\in\R}\left|\sum_{n\le x}\mu(n)e^{2\pi i\alpha n}\right|
+       \ll_A x(\log x)^{-A}\qquad(x\ge2)
+\end{equation}
+by additive character orthogonality, also for the average over
+reduced classes.
+
+On primes $\mu$ is minus the prime indicator. For that indicator
+the required hypothesis of \cite{gs} has the range
+$q\le\sqrt x/(\log x)^{B_0}$, with $B_0$ sufficiently large
+for each saving. To see this from \cite{bv}, cut at
+$x_0=x/(\log x)^K$. For the part below $x_0$, summing trivial
+bounds for each class and its reduced-class average costs
+$O(x_0\log x+\sqrt x)$. Above $x_0$ apply ordinary
+Bombieri--Vinogradov at each endpoint and in the partial summation
+integral with weight $1/\log t$. We take $K$ large first and
+then $B_0$ larger than the exponent in the ordinary theorem by at
+least $K/2+1$. Removing higher prime powers costs at most
+$O(\sqrt x\log^2 x)$ per modulus, absorbed by increasing $B_0$.
+Passing from a common main term to the reduced-class average costs
+a factor of at most two. This verifies the hypothesis and gives
+the ordinary distribution estimate for $\mu$ relative to its
+reduced-class average.
+
+We will use
+\begin{equation}\label{eq:smconv}
+ \mu_h(n)=\sum_{\substack{v\mid n\\v\mid h^\infty}}\mu(n/v),
+ \qquad
+ \sum_{v\mid h^\infty}v^{-1+\xi}
+   =\prod_{p\mid h}(1-p^{-1+\xi})^{-1}\ll_{C_1}(\log X)^{O(1)},
+ \quad \xi=\frac1{\log\log X}
+\end{equation}
+for large $X$. Only prime divisors of $h$ are allowed in $v$.
+The first identity follows on prime powers. For the second, split
+the product at $(\log X)^2$, using $p^\xi\le e^2$ below the split
+and the $O_{C_1}(\log X)$ prime factors above it. In particular
+the reciprocal sum for $v>X^\eta$ saves arbitrary logarithms for
+any fixed $\eta>0$. At an endpoint $x$ take $X=x$ and $h=q\le x$.
+Applying \eqref{eq:dav} at frequency zero for $v\le\sqrt x$ and
+the tail estimate for larger $v$ gives
+$\sum_{n\le x,(n,q)=1}\mu(n)\ll_A x(\log x)^{-A}$.
+The reduced-class average divides this bound by $\vp(q)$, and
+$\sum_{q\le x}1/\vp(q)\ll(\log x)^{O(1)}$.
+
+These endpoint estimates for $\pL$ and $\mu$ give \eqref{eq:dist}
+up to $X^{1/3}$ without the restriction by $h$. Indeed take a grid
+of mesh $X/(\log X)^K$ and use additional savings to sum over
+its endpoints. The range of moduli fits even at the first positive
+endpoint. Between endpoints the cost per modulus is
+\[
+ O\left((X/(q(\log X)^K)+1)\log X+
+                   X/(\vp(q)(\log X)^K)\right).
+\]
+Choose $K$ large. For the divisor weight, apply Cauchy--Schwarz
+to $\sum_q\tau(q)^C E_q$, bounding the factor
+$\sum_q\tau(q)^{2C} E_q$ trivially by $X(\log X)^{O_C(1)}$
+using \eqref{eq:tau}.
+
+For $\mu_h$ use \eqref{eq:smconv}. For $v\le X^{1/8}$ one must
+have $(v,q)=1$ in a reduced class, and the estimate at $X/v$
+applies for $q\le X^{1/5}$. For $v>X^{1/8}$ sum the bounds
+$X/(vq)+1$. For the first term use the reciprocal tail. The number
+of eligible $v\le X$ is $X^{o(1)}$, since for any fixed $\eta>0$
+it is at most
+$X^\eta\prod_{p\mid h}(1-p^{-\eta})^{-1}$, and the logarithm
+of the product is $o(\log X)$ by summing over $O_{C_1}(\log X)$
+distinct integers. This controls the second term.
+Finally $\lambda(n)=\sum_{v^2\mid n}\mu(n/v^2)$.
+For $v\le X^{1/8}$ use the result for $\mu_h$ at $X/v^2$,
+keeping $(v,hq)=1$ and using $X^{1/8}\le(X/v^2)^{1/5}$.
+The remaining terms cost
+$O((X^{7/8}+X^{1/2+1/8})(\log X)^{O_C(1)})$ by summing
+$X/(v^2q)+1$. At every smaller scale used above the bound on $h$
+is still a fixed power of that scale. This proves the lemma.
+\end{proof}
+
+\begin{lemma}[A signed convolution]\label{lem:signed}
+Uniformly for $1\le h\le X^{C_1}$, for every $A>0$ there exists
+$B_0=B_0(A,C_1)$ with
+\begin{equation}\label{eq:signBV}
+ \sum_{q\le\sqrt X/(\log X)^{B_0}} E_q((\mu W)_h;X,0)
+    \ll_{A,C_1} X(\log X)^{-A}.
+\end{equation}
+In particular \eqref{eq:dist} also holds for $((\mu W)_h,0)$.
+\end{lemma}
+\begin{proof}
+On a block we have the exact identity
+\begin{equation}\label{eq:signed}
+ \mu(n)W(n)=-\delta_Y^{-1}
+      \sum_{\substack{\ell v=n\\\ell\in\mathcal L_Y}}
+              \mu(v)\I_{(v,Q_Y)=1}.
+\end{equation}
+The condition on $v$ excludes $\ell$ itself, so a repeated factor
+$\ell$ is removed. The factor $\mu(v)$ removes every other square.
+We impose $(\ell,h)=(v,h)=1$ for the restricted function.
+
+We first prove the bound on one block with $X=Y$ and
+$h\le Y^{C_1}$, allowing any fixed $C_1$. We use the convolution
+form of Bombieri--Vinogradov in \cite[Theorem 16]{tao}.
+We spell out the uniformity needed for its Siegel--Walfisz
+hypothesis. For $h'\le Y^{C_1+3}$ and
+$\xi=1/\log(Z^2)$ we have
+\begin{equation}\label{eq:signedtail}
+ \prod_{p\mid Q_Y h'}(1-p^{-1+\xi})^{-1}
+        \ll_{C_1}(\log Y)^{O(1)}.
+\end{equation}
+Indeed $p^\xi\le e$ up to $Z^2$ and there are only
+$O_{C_1}(\log Y)$ larger prime factors. In \eqref{eq:smconv}
+with $Q_Y h'$ in place of $h$, the reciprocal sum of terms with
+$v>\sqrt x$ is bounded by $x^{-\xi/2}$ times
+\eqref{eq:signedtail}. This saves any logarithmic power for
+$Y^{1/3}\le x\le2Y$. For smaller divisors $v\le\sqrt x$, a
+reduced progression for the original integer gives either no terms
+or one progression for the quotient. By \eqref{eq:dav} its sum
+is $O_A((x/v)(\log Y)^{-A})$. Thus the partial sums of
+$\mu_{Q_Y h'}$ in any reduced class, and its unrestricted partial
+sums, are $O_A(x(\log Y)^{-A})$ in this range. This includes a
+further coprimality restriction by any $s\le Y$ as needed in
+\cite[eq.~(25)]{tao}.
+
+To restrict \eqref{eq:signed} to an interval $K$ in the block,
+divide $\mathcal L_Y$ into intervals of ratio $1+(\log Y)^{-C_2}$.
+On each such interval use a representative $\ell_0$ and replace
+$K/\ell$ by $K/\ell_0$. In a reduced class modulo $q$ we need
+$(\ell,q)=1$. For such $\ell$ the change is bounded by the count
+in a single progression in two intervals of total length
+$O(Y(\log Y)^{-C_2}/\ell)$. Summed over $\ell$ and $q\le\sqrt Y$
+this costs
+\[
+ O\left(Y(\log Y)^{-C_2+O(1)}+Y^{1/2+o(1)}\right)
+\]
+including the factor $\delta_Y^{-1}$. The same bound holds for the
+change in the reduced-class average.
+
+We now have rectangles of side bounds $M_1\asymp\ell_0$,
+$M_2\asymp Y/\ell_0$. Both exceed every fixed power of $\log Y$
+and $M_1M_2\ll Y$. The two factors have squared norms bounded
+by $M_1\delta_Y^{-2}$ and $M_2$ up to absolute constants.
+The second factor is the restriction of $\mu_{Q_Y h}$ to
+$K/\ell_0$ and satisfies the condition just checked, since the
+endpoints are $\asymp Y/\ell_0$. Thus \cite[Theorem 16]{tao}
+gives the required sum of discrepancies from reduced-class averages
+with any fixed logarithmic saving in a sufficiently shortened
+square-root range. The reduced-class average itself is
+$O_A(Y/(\vp(q)(\log Y)^A))$, by taking $h'=hq$ in the unrestricted
+partial sum bound and summing over $\ell$.
+
+For the supremum use a grid of mesh $Y/(\log Y)^{C_3}$ in the
+original variable, with the trivial bound $|W|\le\delta_Y^{-1}$
+between grid points. Choose $C_3$ first, then $C_2$ large enough
+for the boundary costs over all grid endpoints. The number of
+rectangles and grid endpoints is a fixed power of $\log Y$.
+Take the savings and shortening exponent large enough for the
+resulting sum.
+
+For the full range up to $X$ use the trivial bound for all blocks
+with $Y<X/(\log X)^K$, together costing
+$O((\log X)^{O(1)}(X/(q(\log X)^K)+1))$ per progression.
+Choose $K$ large. In the remaining blocks $h\le Y^{2C_1}$
+for large $X$, and increasing the shortening exponent by
+$K/2+2$ beyond the block requirement suffices. Finally the
+Cauchy--Schwarz argument of Lemma~\ref{lem:dist} gives the
+divisor weights up to $X^{1/8}$.
+\end{proof}
+
+\section{The mean on a reflection}
+
+\begin{proposition}\label{prop:rows}
+With $F=W$, the estimates \eqref{eq:row} hold with intensity one
+for the deterministic tests $1,\pL,\mu(u),\lambda(u),\mu(au),
+\lambda(au)$. For the additional tests $W(u)$ and $\mu(u)W(u)$
+the main terms are respectively $\Si(Na)$ and zero.
+\end{proposition}
+\begin{proof}
+Fix $b<1$ and $0<\kappa<(1-b)/2$. Write $m=N-au$.
+Terms with $u$ or $m$ below $N^\kappa$, and the corresponding
+main terms, cost at most $N^{b+\kappa+o(1)}$ after summation over
+$a$ with the divisor weight. In the remaining ranges we split each
+argument into dyadic blocks with upper endpoints
+$Y_u,Y_m\in[N^\kappa,2N]$. There are $O(L^2)$ block pairs.
+
+We may replace $W(m)$ by $V_{Y_m}(m)$. The total weighted
+multiplicity of any such $m$ is at most $\tau(N-m)^{C+1}$,
+so \eqref{eq:approx}, Cauchy--Schwarz and \eqref{eq:tau} give
+an error $O_A(NL^{-A})$, including fixed powers of $L$ from
+the other factor. For $W(u)W(m)$ we may also replace $W(u)$ by
+$V_{Y_u}(u)$. In fact
+\[
+ \sum_{a\le N^b}\tau(a)^C\sum_{u\le N/a}
+            |W(u)-V_{Y_u}(u)|^2\ll_A NL^{-A}
+\]
+on the retained blocks, by summing \eqref{eq:approx} up to
+$2N/a$ for each $a$. The corresponding weighted sum of
+$|V_{Y_m}(m)|^2$ is $O(NL^{O(1)})$ by the multiplicity bound,
+which suffices by Cauchy--Schwarz. For the signed test
+$\mu(u)W(u)$ we keep that factor unchanged.
+
+A divisor $e\mid m$ must satisfy $(e,Na)=1$ since
+$(u,N)=(a,N)=1$. The congruence for $u$ is then
+$u\equiv Na^{-1}\bmod e$, a reduced class. We have
+$e\le N^{o(1)}\le Y_u^{1/8}$ and $Na\le Y_u^{2/\kappa}$.
+For $\pL$ restore the excluded primes dividing $N$ after the
+restriction on $e$, at cost $N^{o(1)}$ per row by the pointwise
+divisor bound. Lemma~\ref{lem:dist} gives the main term per unit
+length
+\[
+ \sum_{(e,Na)=1}\frac{\gamma_{Y_m,e}}{\vp(e)}
+       =\Si(Na)+O_A(L^{-A}).
+\]
+For $\mu(u),\lambda(u)$ use the lemma with $h=N$.
+For $\mu(au)$ use
+$\mu(au)=\mu(a)\mu(u)\I_{(u,a)=1}$ with $h=Na$,
+and for $\lambda(au)$ use complete multiplicativity.
+The signed test $\mu(u)W(u)$ is covered by
+Lemma~\ref{lem:signed} with $h=N$. These tests all give zero main
+term. The distribution errors on a block pair are
+$O_A(Y_u L^{-A})$, with the coefficient factor $\delta_{Y_m}^{-1}$
+absorbed by extra savings.
+
+For $f_a=1$ use inclusion and exclusion over the divisors of $N$
+to impose $(u,N)=1$. The main term per unit length is
+\[
+ \frac{\vp(N)}N\sum_{(e,Na)=1}\frac{\gamma_{Y_m,e}}e
+       =H(a)+O_A(L^{-A}).
+\]
+For the product of two block expansions we need $d\mid u$,
+$e\mid N-au$. The conditions are $(e,Na)=(d,eN)=1$.
+They suffice by the Chinese remainder theorem. The main term per
+unit length is
+\begin{align}
+ \frac{\vp(N)}N\sum_{(e,Na)=1}\frac{\gamma_{Y_m,e}}e
+         \sum_{(d,eN)=1}\frac{\gamma_{Y_u,d}}d
+ &=\sum_{(e,Na)=1}\frac{\gamma_{Y_m,e}}{\vp(e)}+O_A(L^{-A})
+ \notag\\
+ &=\Si(Na)+O_A(L^{-A}).\label{eq:reflect}
+\end{align}
+Here \eqref{eq:ordinary} applies with $h=eN$, the outer absolute
+coefficient sum with denominator $e$ costs at most a fixed power
+of $L$, and $\vp(N)H(eN)/(Ne)=1/\vp(e)$.
+The endpoint errors in these two computations cost $N^{o(1)}$
+per block pair including the $\tau(N)$ terms of inclusion and
+exclusion. Summing using $Y_u\le 2N/a$ and \eqref{eq:tau}
+finishes the proof.
+\end{proof}
+
+\section{Moving mass between four cells}\label{sec:move}
+
+Take all sufficiently large $j$. Write $K_j=\lceil\sqrt{N_j}\rceil$.
+The intervals $[K_j,N_j-1]$ are disjoint, since
+$N_{j+1}=N_j^3$. Force the positions
+\[
+ N_j-K_j<n<N_j,\qquad n=N_j/2
+\]
+to be empty. On the remaining positions in $[K_j,N_j-K_j]$ put
+$n$ and $N_j-n$ in a common pair. Each pair is a single unit for
+making choices. Every position outside these pairs is a singleton
+unit. Replace $W$ by $W^*$, equal to zero on the forced empty
+positions and otherwise equal to $W$.
+
+This change preserves the mean estimates just proved, including
+those for $\mu W$. Up to $X$, the intervals of forced positions
+have total length $O(\sqrt X)$, with $O(\log X)$ intervals and
+individual points. Only $N_j\le2X$ can contribute for large $X$.
+Their cost per progression is
+$O((\sqrt X/q+\log X)(\log X)^{O(1)})$. In the row estimates,
+the analogous count up to each $X$ costs less than
+$X/(\log X)^A$ for every fixed $A$ when $X$ is large. The same
+multiplicity and Cauchy--Schwarz estimates as in the proof of
+Proposition~\ref{prop:rows} apply. We can also empty finitely
+many further positions.
+
+For the nonempty labels, in the order
+$\mathcal P,\mathcal B,\mathcal D_1,\ldots,\mathcal D_k$,
+put
+\[
+ w(n)=(r_n,k-r_n,1,\ldots,1),\qquad d=(1,-1,0,\ldots,0).
+\]
+For Theorem~\ref{thm:main} take $r_n=1$ everywhere.
+For Theorem~\ref{thm:sign} take $r_n=1-\mu(n)$.
+Define $u_n=W^*(n)/\log n$ for $n\ge2$ and $u_1=0$, emptying
+a finite initial segment so $2ku_n\le1$. We want each nonempty
+label $i$ with probability $w_i(n)u_n$. This specifies the law on
+each singleton, with probability $1-2ku_n$ of no label.
+
+Choose the units independently. Within a pair $(n,m)$ use the
+following probabilities when both labels are nonempty,
+\begin{equation}\label{eq:matrix}
+ \Pr(i\ {\rm at}\ n,\ j\ {\rm at}\ m)
+    =u_nu_m\big(w_i(n)w_j(m)-r_nr_m d_i d_j\big).
+\end{equation}
+The four changed coefficients, in row order, are
+\[
+ \begin{array}{c|cc}
+   &\mathcal P&\mathcal B\\ \hline
+ \mathcal P&0&k r_n\\
+ \mathcal B& k r_m&k(k-r_n-r_m)
+ \end{array}
+\]
+and all are nonnegative in their respective ranges of $k$.
+For just one nonempty position use
+$w_i(n)u_n(1-2ku_m)$ and its counterpart. For two empty positions
+use $(1-2ku_n)(1-2ku_m)$. These probabilities have the stated
+marginals since $\sum_i d_i=0$ and $\sum_i w_i(n)=2k$.
+They specify a distribution even when a position is forced empty.
+
+In either construction $\mathcal P+\mathcal P$ omits $N_j$.
+Indeed, if a summand is below $K_j$ the other lies in the empty
+terminal interval. The midpoint is empty. All remaining pairs
+are covered by the zero entry of \eqref{eq:matrix}. Moreover for
+the second construction membership in $\mathcal P$ requires
+$W^*(n)>0$ and $1-\mu(n)>0$, so $\mu(n)=\lambda(n)=-1$.
+
+For each weighted indicator or sum of indicators $F$ write
+$\bar F(n)=\E F(n)$. In both constructions
+\[
+ \bar P=r_n W^*(n),\qquad \bar B=(k-r_n) W^*(n),\qquad
+ \bar F=s_F W^*(n)\quad(F=D_i,D,T),
+\]
+where the first two equalities are evaluated at $n$.
+For distinct positions the crucial identity is
+\begin{equation}\label{eq:prod}
+ \E[F(n)G(m)]=\bar F(n)\bar G(m)
+\end{equation}
+whenever either factor is $D_i,D$ or $T$. In separate units this
+is independence. In a pair the coefficient vector of that factor
+is orthogonal to $d$, so the correction in \eqref{eq:matrix}
+vanishes. When $n+m$ is not among the chosen targets,
+\eqref{eq:prod} holds also for $F=G=P$, since no such pair shares
+a unit.
+
+By Lemmas~\ref{lem:prog} and \ref{lem:signed} the means have the
+progression estimates of \eqref{eq:BV}. By
+Proposition~\ref{prop:rows} and \eqref{eq:prod}, the expectations
+of the correlations and rows have the claimed main terms with
+the claimed errors. In the second construction the additional
+mixed term uses the test $\mu(u)W(u)$, with mean zero in the
+sense of that proposition. The diagonal of the coprime sum is
+empty for large $N$. In a row with $P(u)$, the possible position
+$u=N-au$ costs only $O_k(L^2)$ per row. The estimate for
+$\C_I(P,P)$ away from the specified targets in the first
+construction follows from \eqref{eq:reflect} with $a=1$.
+
+\subsection{Simultaneous choices}\label{sec:prob}
+
+First we explain why a random realization works with probability
+one. The algorithm in the next section gives a separate way to
+make the choices. In one row at most $2(N/a+1)$ independent units
+occur. Changing any unit changes at most four summands, each by
+$O_k(L^2)$. Hence
+\[
+ \Pr\!\left(\left|\mathcal R_a-\E\mathcal R_a\right|
+         >C_k L^3\sqrt{N/a+1}\right)
+       \le 2\exp(-c_k L^2).
+\]
+Indeed expose each unit successively and telescope the conditional
+expectations. A difference bounded by $c$ with conditional mean zero
+has conditional exponential moment at $t$ at most
+$\cosh(tc)\le\exp(t^2c^2/2)$ by convexity. Multiplying these bounds
+and optimizing $t$ gives the displayed estimate. For a correlation
+the same argument gives a deviation bound $O_k(L^3\sqrt N)$, and
+for a progression a bound
+$O_k((\log X)^2\sqrt{X/q+1})$, with the same form of tail.
+
+There are polynomially many integer subintervals, residues and
+tests for $a\le N$ and $q\le\sqrt X$. The failure probabilities
+after the union bound are summable over integer $N,X$. Thus almost
+surely these bounds hold simultaneously from some point on. Real
+$X$ is covered by rounding up. The total deviations in
+\eqref{eq:BV} and \eqref{eq:row} are respectively at most
+\[
+ O_k(X^{3/4}(\log X)^2),\qquad
+ O_{k,C}\big(N^{(1+b)/2}L^{O_C(1)}\big).
+\]
+They suffice for every fixed $b<1,C,A$ on the same probability-one
+event, since the individual deviation bounds impose no conditions
+on those parameters.
+
+\section{A deterministic choice of the sets}
+
+The target here is computation of an entire prefix of length $X$
+in polynomial time in $X$. We give the details because a separate
+finite choice at each cutoff need not give a consistent infinite set.
+
+\subsection{Finite data and the order of choices}
+
+Use rational numbers $\ell_n$ with
+$\log n\le\ell_n\le\log n+n^{-10}$ for $n\ge2$ and put $\ell_1=0$.
+For example write $n=2^j y$ with $1\le y<2$, and use
+$\log y=2\sum_{i\ge0}v^{2i+1}/(2i+1)$ for
+$v=(y-1)/(y+1)$, as well as $v=1/3$ for $\log 2$.
+The tail from $i=t$ onward is at most
+$2v^{2t+1}/((2t+1)(1-v^2))$, so $O(\log n)$ terms with this
+rational upper bound suffice. Use $\ell_n$ in $u_n$, in the
+weights and in the genuine prime test. Then the means of the
+label weights remain exactly the same. Exclude blocks with
+$Z^2\ge Y/2$ or $\delta_Y=0$, and force empty any positions
+where $2ku_n>1$. These are finite changes. We may start the
+target sequence with $j=1$. At the end, restoring ordinary
+logarithms costs $O_k(1)$ per progression and $O_k(L)$ per
+correlation or row by summability of $n^{-10}$ and injectivity
+in each coordinate. These costs are admissible in all estimates.
+We can consequently use the original arithmetic estimates when
+evaluating the means, allowing this error in the genuine prime test.
+
+At stage $M=2^r$ process the units whose least coordinate is in
+$(M/2,M]$. Every such unit has greatest coordinate at most $M^2$,
+by the lower cutoff $K_j$. There are $O(M)$ units and no previous
+choices are changed. All the results of this section use the
+original expectation under the independent unit laws with rational
+logarithms, written $\E$. For each label weight set
+$e_F(n)=F(n)-\bar F(n)$.
+
+\subsection{Tests at a stage}
+
+Include all tests in the following list. Integer intervals suffice
+since we are estimating the difference between a sum and its mean.
+\begin{enumerate}
+\item For every $q\le M^2$, residue and interval in $[1,M^2]$,
+include the sum of $e_F(n)$ over the positions in that progression
+belonging to the current stage, for each label.
+\item Take every even $N\le M^6$, every $a\le N$ with $(a,N)=1$,
+and every interval in the row range. With $m=N-au$ include
+$\sum f_a(u)e_F(m)$ over the terms with $(u,N)=1$ and $m$ in
+this stage. Use $F=D_i,D,T$ and all the deterministic tests of
+\eqref{eq:row}, including $\bar P(u)$ in place of $P(u)$.
+\item In the same rows for the test $P(u)$ include the sum of
+\begin{equation}\label{eq:center}
+ e_P(u)e_F(m)-\E[e_P(u)e_F(m)]
+\end{equation}
+for terms with the later of the two unit stages equal to the
+current stage. If $u,m$ belong to one unit, use its stage.
+\item Include the correlations of \eqref{eq:table} up to $N\le M^6$,
+including the required self-correlation in the first construction.
+Use the two linear terms $\bar F(n)e_G(m)$ and $\bar G(m)e_F(n)$
+each at the stage of its centered factor, and the quadratic term
+as in \eqref{eq:center} at the later stage.
+\end{enumerate}
+The term $\sum e_P(u)\bar F(N-au)$ for rows has deliberately been
+left out. We treat it arithmetically below.
+
+Conditional on the previous choices, every summand in the list
+has mean zero under the current unit laws. In \eqref{eq:center}
+the subtracted expectation vanishes for different units. If one
+has been fixed, the other still has mean zero. For a shared unit
+the subtracted term is precisely the mean with respect to that
+unit. This explains the use of centered factors before assigning
+a stage.
+
+Each term involves one or two current units. In a row a unit can
+occur at most twice as $u$ and twice as $m$ by injectivity.
+A summand therefore shares a current unit with at most six other
+summands in that test. A greedy coloring with seven colors splits
+the sum into at most seven tests each consisting of independent
+terms under the current laws. The same bound applies to the other
+sums. The number $J_M$ of resulting nonempty tests is polynomial
+in $M$.
+
+\subsection{Rational products}
+
+For each of the $J_M$ tests with $t\ge1$ terms, divide the summands
+by a common integer $C_k(1+r)^2$ so the resulting $x_i$ have
+$|x_i|\le1$. Such a constant suffices since all coordinates are
+at most $M^6$. Include both products
+\[
+ \Phi_\pm=\prod_{i=1}^t(1\pm\eta x_i),\qquad
+ \eta=\frac1{2\lceil\sqrt t\rceil}.
+\]
+Each has expectation one with the previous stages fixed. Process
+current units in increasing order of their least coordinates, always
+choosing a state of positive probability that minimizes the current
+conditional expectation of the sum of all products. Use a fixed
+ordering to break ties. The sum of conditional expectations cannot
+increase, since the old value is the probability average of the
+possible new ones. If $J_M=0$, take the first available state.
+
+All products are positive. At completion each is at most $2J_M$.
+Using $\log(1+v)\ge v-v^2$ for $|v|\le1/2$ in the two products
+gives
+\[
+ \eta\left|\sum_i x_i\right|\le\log(2J_M)+\eta^2t,
+ \qquad \left|\sum_i x_i\right|\ll_k (1+r)\sqrt t.
+\]
+Restoring the normalization and the at most seven color classes
+bounds the original stage contribution by
+$O_k((1+r)^3\sqrt t)$, now with $t$ the total number of its terms.
+
+Within each product the sets of current units used in the factors
+are disjoint. Thus even after partial choices its conditional
+expectation is a product of one-factor averages, each requiring
+enumeration of the states of at most two units. The factors from
+distinct tests need no independence. All calculations are rational.
+The number of labels is fixed and there are polynomially many
+terms and tests. All unit probabilities and means have polynomial
+bit length. This follows directly from the rational logarithms and
+the finite prime products defining $\delta_Y$, with the excluded
+blocks tested before enumeration of their primes. Trial division
+suffices for all arithmetic functions used here. Products and
+sums may be recomputed from scratch after each tentative choice,
+with bit lengths bounded by a polynomial since the lengths of
+the constituent numerators and denominators can be added over all
+occurrences. Processing up to the first $M\ge X$ settles every
+position $\le X$ in polynomial time in $X$.
+
+\subsection{From the finite tests to all rows}
+
+Adding over stages gives, for every $q\ge1$ and $K\subset[1,X]$,
+\begin{equation}\label{eq:apdev}
+ \left|\sum_{\substack{n\in K\\n\equiv r_0\bmod q}} e_F(n)\right|
+   \ll_k(\log(2X))^4\sqrt{X/q+1}.
+\end{equation}
+Indeed only stages $M\le2X$ matter. At such a stage intersect $K$
+with $[1,M^2]$ and use the test, or the count of at most one
+position if $q>M^2$. This suffices for \eqref{eq:BV}.
+
+For each row the registered terms have total deviation
+$O_k(L^4\sqrt{N/a+1})$. In omitted stages with $N>M^6$ the linear
+terms centered at $m$ have $m\le M^2<N^{1/3}$. In the quadratic
+term both coordinates are at most $M^2$ by the later-stage rule.
+The total unregistered contribution of these types is thus
+$O_k(L^2(N^{1/3}/a+1))$ per row, also covering the other linear
+term for correlations at $a=1$ by symmetry. The sum of these
+bounds with the divisor weights is
+$O_{k,C}((N^{1/3}+N^b)L^{O_C(1)})$.
+
+The outstanding term is
+\[
+ \sum_{\substack{u\in J\\(u,N)=1}}e_P(u)\bar F(N-au),
+                  \qquad F=D_i,D,T .
+\]
+In both constructions $\bar F=s_F W^*$. As in the proof of
+Proposition~\ref{prop:rows}, discard small arguments, undo forced
+empty positions and replace $W(m)$ by $V_{Y_m}(m)$ using
+\eqref{eq:approx}. The error is admissible after summation
+since $e_P(u)=O_k(L)$. Expanding the divisor sum gives the
+class $u\equiv Na^{-1}\bmod e$ for $(e,Na)=1$.
+Enforce $(u,N)=1$ by inclusion and exclusion. Each resulting
+condition is one progression, so \eqref{eq:apdev} bounds its sum
+by $O_k(L^4\sqrt{N/a+1})$. The number of indices, their coefficient
+bound, the number of blocks and $\tau(N)$ have product $N^{o(1)}$.
+The weighted sum of the resulting errors is $N^{(1+b)/2+o(1)}$.
+This is why the construction can treat small $u$ paired with
+much larger $m$ while keeping one choice for all fixed $b<1$.
+
+We have replaced every probabilistic deviation bound needed for
+\eqref{eq:table}--\eqref{eq:row} by a deterministic estimate.
+Only states of positive probability were chosen, so the forbidden
+pairs and the support conditions are preserved. This completes the
+proofs of both theorems.
+
+\paragraph{Scope and verification.}
+The support in this model has a specified small factor in every
+sufficiently large block. Such information separates it from the
+primes directly. The results apply to the tests stated here.
+They do not transfer the missing sums to the actual primes.
+OpenAI Codex assisted with proof search, literature checks, writing
+and internal review. The accompanying Lean file \texttt{Coupling.lean}
+verifies the one-pair calculation in Section~\ref{sec:move}, including
+nonnegativity, unchanged marginals and the effect on product tests.
+The infinite construction, analytic estimates and algorithm remain
+paper proofs. We make no claim of external review or priority.
+
+\begin{thebibliography}{99}
+\bibitem{bft}
+W.~Banks, K.~Ford and T.~Tao,
+\href{https://arxiv.org/pdf/1908.08613\#page=6}
+{\emph{Large prime gaps and probabilistic models}},
+arXiv:1908.08613, Theorem 1.3.
+
+\bibitem{gs}
+A.~Granville and X.~Shao,
+\href{https://arxiv.org/pdf/1706.05710\#page=2}
+{\emph{When does the Bombieri--Vinogradov theorem hold for a given
+multiplicative function?}} arXiv:1706.05710, Theorem 1.1(b).
+
+\bibitem{gt}
+B.~Green and T.~Tao,
+\href{https://arxiv.org/pdf/0807.1736\#page=2}{The M\"obius function
+is strongly orthogonal to nilsequences},
+\emph{Ann. of Math.} (2) \textbf{175} (2012), 541--566.
+
+\bibitem{bv}
+K.~S.~Kedlaya,
+\href{https://kskedlaya.org/18.785/bombieri.pdf}
+{The Bombieri--Vinogradov theorem (statement)},
+MIT 18.785 lecture notes, 2007, Theorem 1.
+
+\bibitem{colors}
+neibc, \emph{Composite colors for the binary Goldbach correlation}.
+Companion working paper, 2027.
+
+\bibitem{sai}
+A.~Sai, \href{https://www.preprints.org/manuscript/202612.0162}
+{\emph{Square-root barriers for binary prime problems:
+what Fourier and distributional information cannot decide}}.
+Preprints.org 202612.0162, version 1, 2026.
+
+\bibitem{tao}
+T.~Tao,
+\href{https://terrytao.wordpress.com/2015/01/10/254a-notes-3-the-large-sieve-and-the-bombieri-vinogradov-theorem/}
+{\emph{254A, Notes 3. The large sieve and the Bombieri--Vinogradov
+theorem}}. Lecture notes, 2015, Theorem 16.
+\end{thebibliography}
+\end{document}

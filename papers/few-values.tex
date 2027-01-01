@@ -1,0 +1,893 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in,top=.94in,bottom=1.04in,headheight=15pt,headsep=19pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[unicode,pdfencoding=auto]{hyperref}
+\definecolor{ink}{HTML}{163856}
+\definecolor{ocean}{HTML}{05655F}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ocean,urlcolor=ocean,
+  pdftitle={Polynomials taking few values on consecutive integers},
+  pdfauthor={neibc},pdfsubject={Working paper with partial Lean verification}}
+\renewcommand{\sectionmark}[1]{}
+\makeatletter
+\def\ps@research{\let\@oddfoot\@empty\let\@evenfoot\@empty
+  \def\@oddhead{\small\color{ink}\sffamily Goldbach\enspace/\enspace Research note\hfill
+  \normalfont\small\textit{Few values}\qquad\thepage}\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{research}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\setlength{\parskip}{2.5pt plus 1pt minus 1pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.7em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{ocean}\sffamily\bfseries WORKING PAPER \hfill 1 JANUARY 2027}
+\par\smallskip\noindent{\color{ink}\rule{\linewidth}{1.3pt}}
+\begin{flushleft}
+{\fontsize{24}{28}\selectfont\bfseries\color{ink}
+Polynomials taking few values\\[3pt] on consecutive integers\par}
+\medskip
+{\large\href{https://github.com/neibc/goldbach}{neibc}}\quad
+{\small AI-assisted research draft \enspace$\cdot$\enspace Partial Lean 4 verification}
+\end{flushleft}
+
+\begin{abstract}
+Let a nonconstant real polynomial $H$ take at most $h$ distinct values
+on $0,\ldots,n$. The values may change with $n$ and can be arbitrarily
+close together. We prove
+\[
+ n-\deg H \le (1+o(1))\,h\log h\,\frac{n}{\log n}
+ \quad\mathrm{if}\quad h\log h=o(\log n).
+\]
+We group the coefficients of a finite difference by equal values of $H$.
+Several nearby prime steps then give recurrences on the same rational
+sequence. A Vandermonde determinant combines these recurrences with
+enough overlap to control the entire grid. For $\deg H\le an$
+with fixed $a<1/2$, we also prove $h\ge(1-o(1))\log_2 n$.
+We give a stability estimate
+for approximate values and apply the degree bound to a threshold of
+Filmus for functions on a slice of the Boolean cube. For sets of bounded
+cardinality this threshold is determined by finitely many degrees and
+eventually differs from a linear function by a periodic term.
+\end{abstract}
+
+\section{The degree bound}\label{sec:main}
+
+Write $I_n=\{0,\ldots,n\}$ and
+$H(I_n)=\{H(i):i\in I_n\}$. We ask how small the degree of a
+nonconstant $H\in\R[X]$ can be if $|H(I_n)|\le h$.
+One value occurs at least $(n+1)/h$ times, giving that lower bound
+on the degree. Our main result gives a bound close to $n$ even when
+the number of values grows. We write $\log$ for the natural logarithm.
+
+\begin{theorem}[Uniform degree bound]\label{th:uniform}
+Let $n,h,D$ be integers with $L=\log n\ge100$, $h\ge2$ and $D\ge1$.
+Suppose $H\in\R[X]$ is nonconstant and $|H(I_n)|\le h$. Then
+\begin{equation}\label{eq:finite}
+ Dh\log h+h+8\log L\le L
+ \quad\Longrightarrow\quad
+ \deg H>\frac{D}{D+1+2/L}\,n .
+\end{equation}
+In fact the coefficient $h\log h$ of $D$ on the left may be reduced to
+\begin{equation}\label{eq:cost}
+ c_h=\max\{(h-1)\log 2,\ (h-2)\log h\}.
+\end{equation}
+In particular, along any sequence with $n\to\infty$ and
+$h\log h=o(\log n)$,
+\begin{equation}\label{eq:asymptotic}
+ n-\deg H\le (1+o(1))\,c_h\,\frac{n}{\log n}.
+\end{equation}
+\end{theorem}
+
+The locations, separations and arithmetic heights of the values do
+not enter the bound. An affine change of variable gives the same
+statement on any arithmetic progression of $n+1$ distinct real points.
+
+\begin{corollary}[Fixed relative degree]\label{cor:fixed}
+Fix $0<\eps<1$. Along any sequence $n\to\infty$ of nonconstant
+polynomials $H_n$ of degree at most $(1-\eps)n$, put
+$h_n=|H_n(I_n)|$. Then
+\begin{equation}\label{eq:card}
+ \liminf_{n\to\infty}\frac{h_n\log h_n}{\log n}
+ \ \ge\ \frac{1}{\lfloor 1/\eps\rfloor}.
+\end{equation}
+For any fixed $h\ge2$, a polynomial of degree at most
+$(1-\eps)n$ taking at most $h$ values on $I_n$ is constant whenever
+\begin{equation}\label{eq:threshold}
+ \log n\ge \max\{100,\,8h\log h/\eps\}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}[Deduction from Theorem~\ref{th:uniform}]
+For \eqref{eq:card} use $D=\lfloor1/\eps\rfloor$. We have
+$D/(D+1)>1-\eps$. If $Dh_n\log h_n\le(1-\delta)\log n$ on a
+subsequence for a fixed $\delta>0$, then $h_n=o(\log n)$ there.
+Thus \eqref{eq:finite} gives a contradiction for sufficiently large $n$.
+
+For the explicit threshold, write $B=L-h-8\log L$. Under
+\eqref{eq:threshold}, $h\le L/(8\log2)<L/4$ and $8\log L<L/2$,
+so $B>L/4$. With $D=\lfloor B/(h\log h)\rfloor\ge1$,
+\eqref{eq:finite} gives, for a nonconstant polynomial,
+\[
+ \frac{n-\deg H}{n}<\frac{1+2/L}{D+1+2/L}
+ <\frac{(1+2/L)h\log h}{B}<\eps.\qedhere
+\]
+\end{proof}
+
+For approximation we formulate the relevant hypothesis directly on a
+finite grid. It holds, for example, by Corollary~\ref{cor:fixed} in
+the range \eqref{eq:threshold}.
+
+\begin{lemma}[Stability]\label{lem:stability}
+Let $0\le d<n$ and $h\ge2$ be integers. Suppose every real polynomial
+of degree at most $d$ taking at most $h$ values on $I_n$ is constant.
+If $b_0,\ldots,b_n$ take at most $h$ real values and
+$|H(i)-b_i|\le z$ on $I_n$ for some $H\in\R[X]$ of degree at most $d$,
+then
+\begin{equation}\label{eq:stability}
+ \max_{i\in I_n}|b_i-b_0|
+ \le (h-1)\,2^{(d+1)(h-1)}z
+ \le (h-1)!\,2^{(d+1)(h-1)}z .
+\end{equation}
+\end{lemma}
+
+The proof in Section~\ref{sec:stability} also explains why a factor
+exponential in $n$ is needed when $d$ is a fixed positive fraction
+of $n$. Section~\ref{sec:filmus} treats the application to functions
+on a slice. The appendix gives the separate argument formalized in
+Lean for a fixed finite set of values.
+
+\section{Fixed sets and varying sets}\label{sec:history}
+
+For two values a change of scale in the range reduces the problem to
+$H(I_n)=\{0,1\}$. Von zur Gathen and Roche \cite{gr} studied the
+degree deficit in this case and its connection with the degree of
+symmetric Boolean functions. Sun and Wang \cite[Theorem~1.2]{sw}
+give the sharper two-value bound
+$O(n^{1/3}(\log n)^{2/3})$ in a recent preprint.
+The comparison here is with the unique interpolant of degree at most
+$n$. Its degree equals the degree of the multilinear polynomial for
+the corresponding symmetric Boolean function. Indeed, on the cube,
+$\binom{|x|}{j}$ is the sum of all squarefree monomials of degree $j$,
+and the multilinear representation is unique.
+
+Cohen, Shpilka and Tal \cite{cst} prove a lower bound $n-o(n)$
+for nonconstant polynomials on $I_n$ whose image lies in a proper
+subset of $\{0,\ldots,n\}$. In particular their theorem applies to
+a bounded set of integers after translation. Their result allows the
+number of values to be as large as $n$ within that interval.
+
+\paragraph{A fixed set of real values.}
+The integer theorem already implies the following qualitative fact.
+For every \emph{fixed} finite $A\subset\R$ and every $0<a<1$, all
+polynomials $H$ with $H(I_n)\subset A$ and $\deg H\le an$ are
+constant for sufficiently large $n$ depending on $A,a$.
+
+To see this, choose a $\Q$-linear functional on the rational span of
+$A$ that separates all pairs in $A$, and clear denominators so that
+its values on $A$ are integers. Such a functional exists because the
+dual space over $\Q$ cannot be covered by finitely many proper
+hyperplanes. The sequence of projected values has vanishing forward
+differences of order $\lfloor an\rfloor+1$. These differences are
+integer linear combinations of grid values. Interpolating the first
+$\lfloor an\rfloor+1$ terms and continuing by this difference equation
+gives a rational polynomial of degree at most $\lfloor an\rfloor$
+on the whole grid. The resulting integer values can be translated
+into $\{0,\ldots,n-1\}$ for all sufficiently large $n$. The theorem
+of Cohen, Shpilka and Tal forces them to be constant, hence so are
+the original grid values. The root bound finishes the argument.
+
+\paragraph{A set chosen anew at every length.}
+The preceding reduction depends on the diameter after projection.
+For $A_n=\{0,1,M_n\}$ with $M_n$ a large integer, every separating
+rational linear functional taking integer values on $A_n$ leaves
+diameter at least $M_n$. Even after dividing by the common divisor
+of the differences, the diameter is $M_n$.
+Theorem~\ref{th:uniform} applies to all these sets at the same $n$.
+We use the equality pattern of the grid values to obtain short
+integer relations whose coefficient sizes depend only on the
+difference order.
+
+\paragraph{Size of the possible deficit.}
+For $2\le h\le\lfloor n/2\rfloor+1$, reflection gives examples with
+\[
+ n-\deg H\ \ge\ 2h-4+(n\bmod 2).
+\]
+Indeed, there are $m=\lfloor n/2\rfloor+1$ distinct values of
+$(i-n/2)^2$ on $I_n$. Partition them into $h$ nonempty classes.
+On these $m$ points the space of functions constant on each class
+has dimension $h$, and polynomials of degree at most $m-h+1$
+give a space of dimension $m-h+2$. Their intersection has dimension
+at least two. Choose a nonconstant member and compose with
+$(X-n/2)^2$. This lower example leaves a large gap to
+\eqref{eq:asymptotic}. No optimality of the latter bound is asserted.
+
+\section{Grouping differences by value}\label{sec:rows}
+
+Write $Tb_i=b_{i+1}$ for the forward shift and $\Delta=T-1$.
+For a finite sequence we use a polynomial in $T$ only at indices
+where all the required terms are available. Suppose $H(I_n)$ consists
+of the $m$ distinct values $a_1,\ldots,a_m$, where $2\le m\le h$.
+Write $H(i)=a_{w_i}$ and form row vectors in $\Z^{m-1}$ by setting
+\[
+ E(1)=0,\qquad E(j)=\mathbf e_{j-1}\quad(2\le j\le m).
+\]
+Here $\mathbf e_r$ is the $r$th coordinate row. Put $b_i=E(w_i)$.
+Taking the scalar product with the column
+$v=(a_2-a_1,\ldots,a_m-a_1)^\top$ gives $b_i v=H(i)-a_1$.
+
+Fix $D\ge1$. For a prime $p$ with $pD\le n$ let $A_p$ be the
+integer matrix whose rows are
+\begin{equation}\label{eq:row}
+ (T^p-1)^D b_i=\sum_{k=0}^D c_k E(w_{i+kp}),
+ \qquad c_k=(-1)^{D-k}\binom Dk,\qquad 0\le i\le n-pD .
+\end{equation}
+
+\begin{lemma}[A common rational relation]\label{lem:rows}
+For any primes $p$ satisfying
+\begin{equation}\label{eq:lift}
+ \deg H<pD\le n,\qquad p>2^{D(m-1)},
+\end{equation}
+the matrices $A_p$ have rational rank at most $m-2$.
+The number of different rational row spaces among them is at most
+\[
+ \exp\!\big(D(h-2)\log h+h\big).
+\]
+In particular, for all primes with the same row space there is one
+nonconstant rational sequence $f_0,\ldots,f_n$, taking at most $m$
+values, such that
+\begin{equation}\label{eq:prime}
+ (T^p-1)^D f_i=0\qquad (0\le i\le n-pD)
+\end{equation}
+for each of those primes.
+\end{lemma}
+
+\begin{proof}
+Let $B_p$ have rows $\Delta^{pD}b_i$ in the same range.
+Since $B_pv=0$ and $v\ne0$, every minor of order $m-1$ of $B_p$
+vanishes as an integer. The polynomial congruence
+$(z-1)^{pD}\equiv(z^p-1)^D\pmod p$ gives $B_p\equiv A_p\pmod p$.
+Thus every minor of that order of $A_p$ is divisible by $p$.
+Each row in \eqref{eq:row} has sum of absolute values at most $2^D$.
+The expansion of a determinant bounds its absolute value by the
+product of these row sums. In particular every minor in question
+has absolute value at most $2^{D(m-1)}<p$ and hence vanishes.
+This argument only reduces integer matrices modulo $p$.
+
+Every row in \eqref{eq:row} is specified by a word of length $D+1$
+on $m$ labels. Take a basis from the rows, recording it as an
+unordered subset of the possible rows. There are at most $M=h^{D+1}$
+possible rows and at most $r=h-2$ entries in a basis.
+For $r=0$ the only row space is zero. For $r\ge1$ we use
+\[
+ \sum_{j=0}^{r}\binom Mj
+ \le (M/r)^r(1+r/M)^M\le(eM/r)^r .
+\]
+The first inequality follows by inserting $(r/M)^j\ge(r/M)^r$.
+The logarithm of the last bound is
+\[
+ Dr\log h+r+r\log(h/r)\le D(h-2)\log h+h,
+\]
+since $h=r+2$ and $\log(1+2/r)\le2/r$.
+
+For each common row space choose a nonzero rational column $u$
+orthogonal to it. Put $f_i=E(w_i)u$. Every label occurs, so the
+sequence contains both zero and a nonzero coordinate of $u$.
+Equation~\eqref{eq:prime} holds by construction. Some labels may
+acquire the same rational value. The argument below needs only
+the upper bound on their number.
+\end{proof}
+
+\section{Combining the prime steps}\label{sec:shifts}
+
+A sequence satisfying two recurrences on an infinite half-line also
+satisfies the recurrence for their polynomial greatest common divisor.
+On a finite grid, the two equations may each be valid on too short
+an interval to combine them in this way. The following lemma produces
+a short auxiliary recurrence before passing to an infinite sequence.
+
+\begin{lemma}[Overlapping recurrences]\label{lem:shift}
+Let $D\ge1$ and $p_0<p_1<\cdots<p_D$ be positive integers, with
+$p_0$ prime. Set
+\[
+ g=p_D-p_0,\qquad R=\binom{D+1}{2}g .
+\]
+Assume $g<p_0$ and $n-Dp_D-R\ge p_0-1$.
+If a rational sequence $f_0,\ldots,f_n$ satisfies
+\eqref{eq:prime} with $p=p_j$ for $0\le j\le D$, it agrees on $I_n$
+with a polynomial of degree at most $D-1$.
+\end{lemma}
+
+\begin{proof}
+Write $Q_0(z)=(z^{p_0}-1)^D$. Extend $f$ to all nonnegative indices
+by the recurrence $Q_0(T)f=0$. Its leading coefficient is one, and
+the given values already satisfy this recurrence wherever it applies.
+
+Put $e_j=p_j-p_0$, $U_k(i)=c_k f_{i+kp_0}$, and
+\[
+ \mathcal A(z)=(z^{ke_j})_{0\le j,k\le D},\qquad
+ U(i)=(U_0(i),\ldots,U_D(i))^\top.
+\]
+The $D+1$ original equations give
+\[
+ \mathcal A(T)U(i)=0\qquad(0\le i\le n-Dp_D).
+\]
+The determinant is the nonzero Vandermonde polynomial
+\begin{equation}\label{eq:vand}
+ V(z)=\prod_{0\le a<b\le D}(z^{e_b}-z^{e_a}).
+\end{equation}
+Its degree and the degree of each entry of the adjugate are at most
+$R$. Indeed, each term uses distinct column indices whose sum is
+at most $0+1+\cdots+D$. Applying the adjugate therefore gives
+$V(T)U_k(i)=0$ for $0\le i\le n-Dp_D-R$.
+All $c_k$ are nonzero. Thus $V(T)f$ vanishes on each integer interval
+\begin{equation}\label{eq:blocks}
+ [kp_0,\,kp_0+n-Dp_D-R],\qquad 0\le k\le D .
+\end{equation}
+By the length assumption these intervals cover at least the first
+$Dp_0$ indices, starting at zero.
+
+Now $Q_0(T)$ also annihilates $V(T)f$ throughout the half-line, since
+polynomials in the shift commute. The first $Dp_0=\deg Q_0$ zero
+values force $V(T)f$ to vanish everywhere. This is the point at which
+both recurrences are available without endpoint restrictions.
+
+The roots of $z^{p_0}-1$ are simple. Its only common root with
+$z^{e_b}-z^{e_a}$ is $1$ because $0<e_b-e_a<p_0$. That root
+is simple in each factor of \eqref{eq:vand}. There are
+$\binom{D+1}{2}\ge D$ factors, so
+\[
+ \gcd_{\Q[z]}(Q_0,V)=(z-1)^D .
+\]
+B\'ezout's identity gives $\Delta^D f=0$. A polynomial of degree
+at most $D-1$ interpolating the first $D$ terms has the same
+recurrence, proving the claim.
+\end{proof}
+
+\section{Finding enough prime steps}
+
+\begin{proof}[Proof of Theorem~\ref{th:uniform}]
+Assume $Dc_h+h+8\log L\le L$, where $L=\log n\ge100$.
+Since $c_h\le h\log h$, this covers the hypothesis in
+\eqref{eq:finite}. We have $h\le L$, $D\le L/\log 2$ and
+$D+1+2/L\le2L$. Define
+\[
+ x=\frac n{D+1+2/L},\qquad y=\frac n{D+1+1/L}.
+\]
+Suppose for a contradiction that $\deg H\le Dx$. Since $Dx<n$,
+the number $m$ of values on $I_n$ is at least two. For $x<p\le y$,
+\[
+ \deg H<pD,\qquad n-pD\ge(1+1/L)p,\qquad
+ 2^{D(m-1)}\le e^{Dc_h}\le n/L^8<x .
+\]
+Lemma~\ref{lem:rows} applies, with at most
+$\exp(Dc_h+h)\le n/L^8$ possible row spaces.
+
+We give the prime count with constants to specify a range for
+\eqref{eq:finite}. Put $\theta(u)=\sum_{p\le u}\log p$, summed over
+primes. By \cite[Corollary~11.1]{theta},
+$|\theta(u)-u|\le u/(\log u)^3$ for $u\ge e^{30}$.
+We have $x\ge n/(2L)$, $\log x\ge L/2$, $y<2x$ and
+\[
+ y-x=\frac{x}{L(D+1+1/L)}\ge\frac{x}{2L^2}.
+\]
+Consequently
+\[
+ \theta(y)-\theta(x)\ge \frac{x}{2L^2}-\frac{24x}{L^3}
+ \ge \frac{x}{4L^2}.
+\]
+There are at least $n/(8L^4)$ primes in $(x,y]$, as each contributes
+at most $L$.
+
+Divide this interval into $D+1$ equal intervals, open on the left and
+closed on the right. If each interval contained at most $D$ primes
+with any given row space, there would be at most
+$D(D+1)n/L^8\le4n/L^6$ primes, a contradiction.
+Choose $D+1$ primes $p_0<\cdots<p_D$ from one interval with a common
+row space. Their spread satisfies
+\[
+ g\le\frac{y-x}{D+1},\qquad
+ R=\binom{D+1}2g\le\frac{D(y-x)}2<\frac{x}{2L}.
+\]
+Thus $g<p_0$ and $n-Dp_D-R>p_D$. Lemma~\ref{lem:shift} applies to
+the nonconstant sequence from Lemma~\ref{lem:rows}, making it the
+restriction of a polynomial of degree at most $D-1$.
+This is impossible because it takes at most $h$ values and
+$n+1>h(D-1)$, the latter following from $h,D\le2L$.
+
+Finally, put $B=L-h-8\log L$. If $h\log h=o(L)$ then $B\sim L$
+and $D=\lfloor B/c_h\rfloor\ge1$ eventually. The strengthened
+form of \eqref{eq:finite} implies
+\[
+ n-\deg H<\frac{1+2/L}{D+1+2/L}\,n
+ <\frac{(1+2/L)c_h}{B}\,n,
+\]
+which proves \eqref{eq:asymptotic}.
+\end{proof}
+
+This step is the only use of prime distribution in the main proof.
+For the qualitative assertion with fixed $h$ and $\eps$, the ordinary
+prime number theorem suffices. Take $D=\lfloor1/\eps\rfloor$ and
+replace $1/L$ in the endpoints $x,y$ by a fixed $\eta>0$ so small
+that $D/(D+1+2\eta)>1-\eps$. The number of possible row spaces is
+bounded in terms of $h,D$, and the fixed-ratio interval contains
+arbitrarily many primes. The same subdivision gives $R<x\eta/2$.
+
+\section{Counting periods below half the grid length}\label{sec:periods}
+
+When the degree is below $n/2$, first differences at prime steps
+give a stronger result than \eqref{eq:card}. The key feature of
+a first difference is that a relation identifies a pair of labels.
+This allows us to count binary functions on the set of labels.
+
+\begin{proposition}\label{prop:periods}
+Let $H\in\R[X]$ have degree $1\le d<n$, let $m=|H(I_n)|$, and put
+$\mathcal P=\{p:d<p\le n,\ p\ \mathrm{prime}\}$. Then
+\[
+ 2^{m-1}\ \ge\
+ \#\left\{U\subseteq\mathcal P:\ \sum_{p\in U}(p-1)\le n/2\right\}.
+\]
+In particular, for any fixed integer $t\ge1$ and fixed $0<a<1/(2t)$,
+if $d\le an$ then
+\[
+ m\ge t\log_2 n-t\log_2\log n-O_{a,t}(1).
+\]
+\end{proposition}
+
+\begin{proof}
+Use the labels from Section~\ref{sec:rows}. For $p\in\mathcal P$ the
+matrix with rows $\Delta^p b_i$, $0\le i\le n-p$, has rank at most
+$m-2$ over $\Q$. As in Lemma~\ref{lem:rows}, it reduces modulo $p$
+to the matrix with rows $b_{i+p}-b_i$. This last matrix has rank at
+most $m-2$ over the field of $p$ elements, since all minors of order $m-1$
+of the original matrix vanish over the integers.
+
+Choose a nonzero column in the kernel over this field. Its entries,
+with zero assigned to label $1$, assign equal field elements to
+$w_{i+p}$ and $w_i$ for every $0\le i\le n-p$. Replace each nonzero
+element by one. We have obtained a binary function $u_p$ on the
+$m$ labels, zero on label $1$, such that $f_p(i)=u_p(w_i)$ is
+nonconstant and has period $p$ on $I_n$. Extend $f_p$ periodically
+to all nonnegative indices.
+
+For each subset $U$ counted in the statement, form the sum of its
+$u_p$ modulo two. There are at most $2^{m-1}$ possible sums. If two
+different subsets gave the same sum, their symmetric difference $S$
+would be nonempty and satisfy
+\[
+ \sum_{p\in S}(p-1)\le n,\qquad
+ \sum_{p\in S} f_p(i)=0\pmod 2\quad(0\le i\le n).
+\]
+Over the field of two elements the polynomial
+\[
+ (z-1)\prod_{p\in S}(1+z+\cdots+z^{p-1})
+\]
+is divisible by $z^p-1$ for every $p\in S$. It is monic of degree
+at most $n+1$. Thus the sum of the $f_p$ satisfies a recurrence
+on the whole half-line, and its first $n+1$ zeros force it to
+vanish everywhere. For any $p\in S$, the sum of the remaining
+sequences has period $\prod_{q\in S\setminus\{p\}}q$, coprime to $p$.
+So $f_p$ is constant, since translation by this product cycles through
+all residues modulo $p$. This contradiction proves injectivity.
+
+Finally, the prime number theorem gives
+$(1/(2t)-a+o(1))n/\log n$ primes in $(an,n/(2t)]$.
+All $t$-subsets of these primes are counted. Taking binary logarithms
+of their number proves the last bound.
+\end{proof}
+
+\section{Approximate values}\label{sec:stability}
+
+\begin{proof}[Proof of Lemma~\ref{lem:stability}]
+Label the $q\le h$ distinct values of the sequence $b_i$ by
+$a_1,\ldots,a_q$, starting with $a_1=b_0$, and let $b_i=a_{w_i}$.
+The case $q=1$ is immediate. Form the integer matrix $C$ with rows
+$\Delta^{d+1}E(w_i)$ for $0\le i<n-d$, using $q$ labels as in
+Section~\ref{sec:rows}. It has full column rank. Otherwise a nonzero
+column in its kernel gives a nonconstant sequence of at most $q$
+values with vanishing differences of order $d+1$. Interpolation of the
+first $d+1$ terms gives a polynomial contradicting the hypothesis.
+
+Put $v=(a_2-a_1,\ldots,a_q-a_1)^\top$. Every entry of $Cv$
+has absolute value at most $2^{d+1}z$, by applying $\Delta^{d+1}$
+to $b_i-H(i)$. Choose $q-1$ linearly independent rows. The resulting
+square matrix has integer determinant of absolute value at least one.
+Each cofactor has absolute value at most $2^{(d+1)(q-2)}$, since
+each row has sum of absolute values at most $2^{d+1}$.
+Expanding along the replaced column in Cramer's rule gives
+$\|v\|_\infty\le(q-1)2^{(d+1)(q-1)}z$, as desired.
+\end{proof}
+
+The multiplier grows rapidly even for $b_k=\mathbf 1_{\{k=0\}}$.
+For $n>1$ and $d>0$, reflection of the grid in
+Sherstov \cite[Theorem~4.5]{sherstov} gives an approximation with error $\exp(-cd^2/n)$ for an absolute
+$c>0$, bounded by one on the entire interval. For the grid alone,
+orthogonal projection gives the following explicit estimate.
+
+\begin{proposition}[An endpoint example]\label{prop:endpoint}
+For $0\le d<n$ there is a polynomial $P$ of degree at most $d$ with
+\[
+ \max_{k\in I_n}|P(k)-\mathbf 1_{\{k=0\}}|
+ \le\left(\prod_{j=0}^d\frac{n-j}{n+j+1}\right)^{1/2}
+ \le \exp\!\left(-\frac{(d+1)^2}{2(n+d+1)}\right).
+\]
+\end{proposition}
+
+\begin{proof}
+We use the equally weighted Hahn polynomials, up to normalization
+\cite[\S18.20(i)]{dlmf}. Here are the details. With binomial
+coefficients interpreted as polynomials, put
+\[
+ f_j(X)=\binom Xj\binom{X-n-1}j,\qquad Q_j=\Delta^j f_j .
+\]
+The zeros of $f_j$ at $0,\ldots,j-1$ and $n+1,\ldots,n+j$ allow
+us to expand the difference and rearrange the sum to get
+\[
+ \sum_{k=0}^n Q_j(k)U(k)
+ =(-1)^j\sum_{k=j}^n f_j(k)\Delta^j U(k-j).
+\]
+Hence $Q_j$ is orthogonal to lower degrees. Its leading coefficient
+is $(2j)!/(j!)^3$, and $Q_j(0)=(-1)^j\binom nj$.
+Taking $U=Q_j$ gives
+\[
+ \|Q_j\|_2^2=\binom{2j}j\sum_{k=j}^n\binom kj\binom{n+j-k}j
+ =\binom{2j}j\binom{n+j+1}{2j+1},
+\]
+where the norm uses counting measure. The sum counts subsets of
+size $2j+1$ of $\{0,\ldots,n+j\}$ by their middle element.
+
+For $P=\sum_{j=0}^d Q_j(0)Q_j/\|Q_j\|_2^2$, the squared error in
+this norm is $1-\sum_{j=0}^d Q_j(0)^2/\|Q_j\|_2^2$.
+The summands are $u_j-u_{j+1}$ with
+$u_j=(n!)^2/((n-j)!(n+j)!)$, so the squared error is $u_{d+1}$.
+The maximum error is at most its square root.
+For the last inequality use
+$\log((n-j)/(n+j+1))\le-(2j+1)/(n+d+1)$ for $0\le j\le d$.
+\end{proof}
+
+Thus for fixed $h\ge2$ and $d=\lfloor an\rfloor$ with $0<a<1$,
+the smallest multiplier of $z$ valid in Lemma~\ref{lem:stability}
+grows as $\exp(\Theta_{a,h}(n))$ as $n\to\infty$.
+
+\section{The junta threshold on a slice}\label{sec:filmus}
+
+For a finite $A\subset\R$ with $|A|\ge2$ and an integer $d\ge1$,
+let $W(A,d)$ be the least $N$ for which every real polynomial
+of degree at most $d$ mapping $I_N$ into $A$ is constant.
+As in \cite[Lemma~3.7]{filmus},
+\begin{equation}\label{eq:basicW}
+ d<W(A,d)\le |A|d.
+\end{equation}
+The lower bound follows from interpolation on $I_d$, and the upper
+bound from counting roots. Taking $n=W(A,d)-1$ in
+Theorem~\ref{th:uniform} gives, for each fixed $h\ge2$,
+\begin{equation}\label{eq:W}
+ \sup_{2\le |A|\le h} W(A,d)
+ \le d+(1+o(1))\,c_h\,\frac{d}{\log d}
+ \qquad(d\to\infty).
+\end{equation}
+Indeed, there is a nonconstant polynomial of degree at most $d$ on
+this grid with values in $A$. Hence $d\le n$ and
+$n-d\le (1+o(1))c_h n/\log n$, first giving $n\sim d$ uniformly
+and then \eqref{eq:W}.
+
+Identify the $k$-subsets of $\{1,\ldots,N\}$ with their indicator
+vectors. A function on this slice has degree at most $d$ if it is the
+restriction of a real polynomial of total degree at most $d$.
+It is an $m$-junta if its values are determined by at most $m$
+coordinates. Filmus \cite[Theorem~1.2]{filmus} gives the threshold
+\begin{equation}\label{eq:filmus}
+ k(A,d)=d+\max_{1\le s\le d}\left\lfloor\frac ds\right\rfloor
+                      \big(W(A,s)-s\big).
+\end{equation}
+For $k\ge k(A,d)$, every $A$-valued function of degree at most $d$
+on the slice is an $m(A,d)$-junta, uniformly for $N\ge2k$.
+For $1\le k<k(A,d)$ no such uniform bound on the number of
+coordinates is possible.
+
+\subsection{A finite formula for all degrees}
+
+\begin{theorem}\label{th:finite}
+Fix $h\ge2$. There is an integer $S=S(h)\ge2$ with
+$\log S\sim2h\log h$ as $h\to\infty$ such that whenever
+$2\le |A|\le h$, the maximum in \eqref{eq:filmus} can be taken over
+$1\le s<S$ for \emph{every} $d\ge1$.
+In particular only finitely many sequences $(k(A,d))_{d\ge1}$ occur.
+For each $A$ put
+\[
+ q_s=W(A,s)-s,\qquad
+ \beta=\max_{1\le s<S}q_s/s,\qquad
+ \mathcal M=\{s:1\le s<S,\ q_s/s=\beta\}.
+\]
+Then for $d\ge hS^3$,
+\begin{equation}\label{eq:periodic}
+ k(A,d)=(1+\beta)d-\min_{s\in\mathcal M}q_s\{d/s\},
+\end{equation}
+where $\{x\}$ denotes the fractional part.
+The correction term has period dividing $\operatorname{lcm}(1,\ldots,S)$.
+\end{theorem}
+
+\begin{proof}
+Put $B=\max\{100,2c_h+h\}$ and $S=\lceil e^B(2B)^8\rceil$.
+For $s\ge S$ take $n=2s-1$. Since $L=\log n\ge B+8\log(2B)$,
+$B+8\log(2B)\le2B$ and $u-8\log u$ increases for $u\ge100$,
+we have $L-8\log L\ge B$. Theorem~\ref{th:uniform} with $D=2$
+gives $W(A,s)\le2s-1$, since $s\le 2(2s-1)/(3+2/L)$.
+Thus for $S\le s\le d$ the expression maximized in
+\eqref{eq:filmus} is strictly less than $d$, whereas the term $s=1$
+is at least $d$. Terms with $s>d$ contribute zero.
+By \eqref{eq:basicW}, the remaining $q_s$ are integers in
+$[1,(h-1)s]$, giving finitely many possibilities.
+
+The slopes $q_s/s$ differ by at least $1/S^2$ when unequal. Replacing
+$d/s$ by its integer part changes $q_s d/s$ by less than $(h-1)S$.
+Thus once $d\ge hS^3$ every maximizing index belongs to $\mathcal M$.
+Keeping the fractional parts gives \eqref{eq:periodic}.
+\end{proof}
+
+\begin{corollary}\label{cor:generic}
+For each $h\ge2$ there is a finite collection of proper rational
+hyperplanes in $\R^h$ with the following property. If
+$(a_1,\ldots,a_h)$ has distinct coordinates and lies outside their
+union, then $A=\{a_1,\ldots,a_h\}$ satisfies $k(A,d)=2d$ for all
+$d\ge1$.
+\end{corollary}
+
+\begin{proof}
+For $1\le s<S(h)$ and $s\le N\le hs$, consider every word
+$w_0,\ldots,w_N$ on $h$ labels. Each equation
+$\Delta^{s+1}a_{w_i}=0$ on the word is a linear equation in the
+coordinates with integer coefficients. Include the hyperplane of
+each nonzero linear form in the collection. Outside their union,
+if the sequence is polynomial of degree at most $s$, then every
+coefficient of every such equation vanishes. Thus for each label the
+sequence of indicators of that label has vanishing differences of
+order $s+1$ and is itself polynomial of degree at most $s$ on $I_N$.
+For $N=s$ this follows directly from interpolation.
+
+A nonconstant word would give a nonconstant indicator. Conversely
+any two values of $A$ realize every admissible binary word by an
+affine change of range. Hence $W(A,s)=W(\{0,1\},s)$ for $1\le s<S(h)$.
+Theorem~\ref{th:finite} gives the same threshold sequence as for
+$\{0,1\}$, which is $2d$ by \eqref{eq:basicW} and the $s=1$ term
+of \eqref{eq:filmus}.
+\end{proof}
+
+\subsection{Equality at the largest possible threshold}
+
+The upper bound $k(A,d)\le |A|d$ follows from \eqref{eq:basicW}.
+Filmus \cite[\S3.5]{filmus} gives equality for arithmetic
+progressions and notes the example $A=\{0,1,3\}$ at $d=2$.
+The following classification uses only \eqref{eq:filmus} and
+the real order of the grid.
+
+\begin{theorem}\label{th:extreme}
+Suppose $|A|=h\ge3$. Then $k(A,d)=hd$ if and only if
+one of the following holds.
+\begin{enumerate}
+ \item $A$ is an arithmetic progression.
+ \item $d$ is even and $A$ is an affine image, with nonzero slope, of
+ \[
+  \left\{\frac{j(j+1)}2:0\le j<h\right\}.
+ \]
+\end{enumerate}
+For the sets in the second case, for every sufficiently large $d$
+of either parity,
+\[
+ k(A,d)=d+2(h-1)\lfloor d/2\rfloor .
+\]
+\end{theorem}
+
+\begin{proof}
+An index $s$ gives equality in \eqref{eq:filmus} precisely when
+$s\mid d$ and $W(A,s)=hs$. The latter requires a nonconstant
+polynomial $P$ of degree at most $s$ on $I_{hs-1}$ with values in $A$.
+Counting roots shows that $\deg P=s$ and that each value occurs
+exactly $s$ times. For $s=1$ this is equivalent to the first case.
+
+For $s\ge2$, each $P-a$ with $a\in A$ has $s$ distinct simple roots.
+By Rolle's theorem between the roots for one value there are $s-1$
+distinct roots of $P'$. These account for its full degree.
+None is a grid point, and they divide the real line into $s$
+intervals of strict monotonicity with alternating directions.
+Each interval must contain one occurrence of each value.
+The grid word is therefore a sequence of $s$ blocks of length $h$,
+alternately increasing and decreasing through the same values.
+If $s\ge3$, then $P(X+2h)-P(X)$ has $h(s-2)>s-1$ roots, impossible
+for a nonzero polynomial of degree $s-1$.
+
+For $s=2$, the paired indices $i$ and $2h-1-i$ have equal values.
+The axis of the quadratic is $h-1/2$, so $A$ is an affine image
+of the squares $(j+1/2)^2$, $0\le j<h$. This is the second family,
+and the same quadratic construction proves sufficiency.
+For $h\ge3$ these sets have unequal consecutive gaps, so $s=2$ is
+their only index attaining $W(A,s)=hs$. In \eqref{eq:periodic}
+we then have $\beta=h-1$ and $\mathcal M=\{2\}$, giving the last
+formula.
+\end{proof}
+
+\paragraph{Finite examples.}
+Here are the two thresholds for four sets of the same cardinality.
+The entries are ordered by $d=1,\ldots,7$.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ $A$ & $W(A,d)$ & $k(A,d)$ \\
+\midrule
+ $\{0,1,2,3\}$     & $4,6,7,8,9,10,10$ & $4,8,12,16,20,24,28$ \\
+ $\{0,1,3,6\}$     & $3,8,8,8,9,10,10$ & $3,8,9,16,17,24,25$ \\
+ $\{0,1,4,5\}$     & $2,5,6,8,8,10,10$ & $2,5,6,10,11,15,16$ \\
+ $\{0,1,257,257^2\}$ & $2,4,4,6,6,8,9$   & $2,4,6,8,10,12,14$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+For each $d$, enumerate the nonconstant initial words of length $d+1$
+and use $\Delta^{d+1}=0$ to extend each until the next value
+leaves $A$. The longest admissible length equals $W(A,d)$.
+The second list follows from \eqref{eq:filmus}. The accompanying
+script \texttt{grid-profile/profiles.py} performs this calculation
+with integers. The proofs above do not depend on the table.
+
+\appendix
+\section{An alternative proof for a fixed set of values}\label{sec:appendix}
+
+The Lean 4 theorem \texttt{Goldbach.finite\_grid\_rigidity} in
+\texttt{Goldbach/GridRigidity.lean} proves the following statement.
+For a fixed finite set $A\subset\R$ and $0<a<1$, for all sufficiently
+large $n$, every $H\in\R[X]$ with $\deg H\le an$ and $H(I_n)\subset A$
+satisfies $H=H(0)$ as a polynomial. The threshold in this proof
+depends on $A$. The uniform results, the stability estimate and the
+junta applications in the main text are paper proofs. The argument
+here uses three primes and a polynomial test in place of the common
+row spaces and the Vandermonde determinant.
+
+\subsection{A central interval of zeros}
+
+We first give the test used in \texttt{Goldbach.central\_rigidity}.
+Let $N,w,p$ be nonnegative integers and $m,M>0$, with
+\begin{equation}\label{eq:scale}
+ w\ge1,\quad 2p+w\le N,\quad M(N+1)^8<mw^9 .
+\end{equation}
+Suppose $\deg G+8w\le N$, the nonzero values of $G$ on $I_N$
+have absolute values in $[m,M]$, and $G$ vanishes at all integers
+from $p$ to $N-p$. We claim that $G=0$.
+
+Write $T_j$ for the Chebyshev polynomial with $T_j(\cos u)=\cos(ju)$.
+For $s\ge0$,
+\begin{equation}\label{eq:growth}
+ T_j(1+s)\ge1+j^2s .
+\end{equation}
+Indeed, $t_j=T_j(1+s)$ and $u_j=t_{j+1}-t_j$ satisfy
+$t_0=1$, $u_0=s$ and $u_{j+1}=u_j+2s t_{j+1}$.
+Induction gives $u_j\ge(2j+1)s$ and \eqref{eq:growth} together.
+
+Suppose there is a nonzero grid value. Among them choose $i$
+minimizing $r=|2i-N|$. Then $r\ge w$. Set
+\[
+ P(X)=\big(X-(N-i)\big)
+ \left[T_w\!\left(1+\frac{r^2+w-(2X-N)^2}{(N+1)^2}\right)\right]^3 .
+\]
+Since $\deg P\le6w+1<8w$, taking the $N$th difference gives
+\begin{equation}\label{eq:test}
+ \sum_{k=0}^{N}(-1)^{N-k}\binom Nk G(k)P(k)=0 .
+\end{equation}
+At $i$, the linear factor has absolute value $r\ge1$, and
+\eqref{eq:growth} gives
+\[
+ |G(i)P(i)|\ge m\left(\frac{w^3}{(N+1)^2}\right)^3>M(N+1)^2.
+\]
+The linear factor vanishes at $N-i$. For $k\notin\{i,N-i\}$
+with $G(k)\ne0$, we have $r+1\le |2k-N|\le N$.
+Hence the argument of $T_w$ is in $[0,1]$, and
+$|G(k)P(k)|\le M(N+1)$. Moreover $\binom Nk\le\binom Ni$ by
+symmetry and unimodality. The sum of the absolute values of these
+other terms is at most $\binom Ni M(N+1)^2$, contradicting
+\eqref{eq:test}. All $N+1$ grid values vanish, proving the claim.
+
+\subsection{Transferring a period to the center}
+
+Assume $|A|\ge2$, and choose $m,M$ bounding the absolute values of
+nonzero differences of elements of $A$ from below and above,
+respectively. For all sufficiently large primes $q$, if
+$\deg H<q$ then
+\begin{equation}\label{eq:period}
+ H(i+q)=H(i)\qquad(i,i+q\in I_n).
+\end{equation}
+For all sufficiently large primes $p$, if $\deg H<2p$ then
+\begin{equation}\label{eq:mid}
+ 2H(i+p)=H(i)+H(i+2p)\qquad(i,i+2p\in I_n).
+\end{equation}
+For each possible nonzero difference between the sides, choose a
+$\Q$-linear functional, integral on $A$, mapping the difference to
+a nonzero integer, as in Section~\ref{sec:history}. Apply it to the
+corresponding vanishing difference of order $q$ or $2p$. Modulo
+the prime, the operator becomes $T^q-1$ or $(T^p-1)^2$.
+The integer must therefore be divisible by that prime, impossible
+above a fixed bound since there are only finitely many differences.
+This is the argument of \texttt{Goldbach.grid\_mod\_period}.
+
+Put $t=(1-a)/40$ and $w=\lfloor tn\rfloor$. By the prime number
+theorem, for every sufficiently large $n$ there are primes $p,q,r$
+in the ranges
+\[
+ \begin{aligned}
+ (1-6t)n&<2p\le(1-5t)n,\\
+ (1-9t)n&<q\le(1-17t/2)n<r\le(1-8t)n .
+ \end{aligned}
+\]
+They satisfy $an<q<r\le2p$, $1\le h'=r-q\le w$ and
+$2p+2w\le n$. Write $N=n-h'$.
+For $0\le i\le N-2p$, \eqref{eq:period} with $q,r$ gives
+\[
+ H(i+h')=H(i+r)=H(i),\qquad
+ H(i+2p+h')=H(i+2p).
+\]
+For the second identity apply both periods starting at $i+2p-q$.
+Subtracting \eqref{eq:mid} at $i$ from the same identity at $i+h'$
+now gives $H(i+p+h')=H(i+p)$.
+
+Consequently $G(X)=H(X+h')-H(X)$ vanishes on the integer interval
+$[p,N-p]$. We have $\deg G+8w\le N$ since $an+10w\le n$.
+Also $2p+w\le N$ and $M(N+1)^8<mw^9$ for all sufficiently large
+$n$ because $w\sim tn$ with $t>0$. The central interval test shows
+$G=0$. A polynomial with positive period $h'$ is constant, as is seen
+by evaluating at all nonnegative multiples of $h'$. The case
+$|A|\le1$ follows directly from the root bound.
+
+\paragraph{Provenance.}
+The paper, code and internal checks were developed with AI assistance,
+including proof search, literature comparison, drafting and formalization.
+Only the fixed-set result has been formalized. This draft awaits
+independent review and makes no claim of priority.
+
+\begin{thebibliography}{99}\small
+\setlength{\itemsep}{3pt}
+\setlength{\parsep}{0pt}
+\bibitem{theta}
+S.~Broadbent, H.~Kadiri, A.~Lumley, N.~Ng and K.~Wilk,
+\href{https://arxiv.org/abs/2002.11068v2}{\emph{Sharper bounds for
+the Chebyshev function {\normalsize$\theta(x)$}}}.
+arXiv:2002.11068v2 (2021), Corollary~11.1.
+
+\bibitem{cst}
+G.~Cohen, A.~Shpilka and A.~Tal,
+\href{https://doi.org/10.1007/s00493-015-2987-0}{\emph{On the degree
+of univariate polynomials over the integers}}.
+Combinatorica \textbf{37} (2017), 419--464.
+
+\bibitem{filmus}
+Y.~Filmus,
+\href{https://doi.org/10.37236/11115}{\emph{Junta threshold for low
+degree Boolean functions on the slice}}.
+Electronic Journal of Combinatorics \textbf{30} (2023), no.~1, P1.55.
+Numbering follows \href{https://arxiv.org/abs/2203.04760}{arXiv:2203.04760}.
+
+\bibitem{gr}
+J.~von zur Gathen and J.~R.~Roche,
+\href{https://doi.org/10.1007/BF01215917}{\emph{Polynomials with
+two values}}. Combinatorica \textbf{17} (1997), 345--362.
+
+\bibitem{dlmf}
+NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/18.20}{\S18.20(i), Rodrigues formulas}.
+
+\bibitem{sherstov}
+A.~A.~Sherstov,
+\href{https://web.cs.ucla.edu/~sherstov/pdf/algopoly-sicomp.pdf}{\emph{Algorithmic
+polynomials}}. SIAM Journal on Computing \textbf{49} (2020), 1173--1231.
+
+\bibitem{sw}
+X.~Sun and C.~Wang,
+\href{https://arxiv.org/abs/2611.26446v1}{\emph{Degree lower bounds
+for symmetric Boolean functions: Breaking the prime-gap barrier}}.
+Preprint, arXiv:2611.26446v1 (2026), Theorem~1.2.
+\end{thebibliography}
+\end{document}

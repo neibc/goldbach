@@ -1,0 +1,19 @@
+# Finite examples
+
+From the project root, run all five programs with Python 3.10 or later. Only the standard library is needed.
+
+```sh
+python3 -B tools/check_examples.py
+```
+
+The runner executes each file with the same Python interpreter. Four outputs are compared to their accompanying JSON files. The grid example compares its two profiles to the embedded paper table.
+
+| Question | Calculation | Evidence |
+|---|---|---|
+| Can we actually form the row combinations? | [Integer inverses](rank/inverse.py) | [Ten products on the retained columns](rank/inverse.json) checked against the integer identity matrix, including one with all 6,931 columns. Seven tests retain every column |
+| How does recovery fail? | [Rank tests](rank/README.md) | [Rational dependencies, rank modulo two and zero columns](rank/rank.json) |
+| How much room is there in the quadratic estimate? | [Interpolation and endpoint arithmetic](constants/README.md) | [Rational certificates for 927 grid cases](constants/bounds.json) |
+| Does rounding preserve the conditional calculation? | [Ordered pairs and overlapping tests](rounding/README.md) | [Exhaustive comparisons on small blocks](rounding/rounding.json) |
+| How do four real levels affect a degree threshold? | [Grid profiles](grid-profile/README.md) | [Exhaustive finite differences and interpolation](grid-profile/profiles.py) |
+
+The experiments check these finite inputs. Uniformity in the interval, degree or coefficient list requires the corresponding [paper](../papers/README.md) or [formal proof](../verification/README.md).

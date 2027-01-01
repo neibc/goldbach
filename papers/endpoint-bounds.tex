@@ -1,0 +1,975 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in,top=.94in,bottom=1.04in,headheight=15pt,headsep=19pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[unicode,pdfencoding=auto]{hyperref}
+\definecolor{ink}{HTML}{163856}
+\definecolor{ocean}{HTML}{05655F}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ocean,urlcolor=ocean,
+  pdftitle={Bounds for divisor sums at intermediate endpoints},
+  pdfauthor={neibc},pdfsubject={Working paper in analytic number theory}}
+\renewcommand{\sectionmark}[1]{}
+\makeatletter
+\def\ps@research{\let\@oddfoot\@empty\let\@evenfoot\@empty
+  \def\@oddhead{\small\color{ink}\sffamily Goldbach\enspace/\enspace Research note\hfill
+  \normalfont\small\textit{Intermediate endpoints}\qquad\thepage}\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{research}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\C}{\mathcal C}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Si}{\mathfrak S}
+\newcommand{\I}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\vp}{\varphi}
+\newcommand{\pL}{\vartheta}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Flin}{F_{\mathrm{lin}}}
+\newcommand{\flin}{f_{\mathrm{lin}}}
+\newcommand{\loss}{\varrho}
+\setlength{\parskip}{2.5pt plus 1pt minus 1pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.7em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{ocean}\sffamily\bfseries WORKING PAPER \hfill 2 JANUARY 2027}
+\par\smallskip\noindent{\color{ink}\rule{\linewidth}{1.3pt}}
+\begin{flushleft}
+{\fontsize{24}{28}\selectfont\bfseries\color{ink}
+Bounds for divisor sums\\[3pt] at intermediate endpoints\par}
+\medskip
+{\large\href{https://github.com/neibc/goldbach}{neibc}}\quad
+{\small AI-assisted research draft \enspace$\cdot$\enspace Paper proof}
+\end{flushleft}
+
+\begin{abstract}
+Consider the three-term lower bound for a binary prime correlation
+obtained from two nonnegative divisor sums. One list has length
+$N^a$ and must take the value one at every odd prime in an interval
+starting at $N^{\delta+o(1)}$, where $0<\delta<a/3$. Write
+$s=a/\delta$. We construct a list with normalized cost at most
+$2\{\log(s-1)+\rho(s-1)\}/a$ to leading order, where $\rho$ is
+the Dickman function. The construction subtracts lower sieve weights
+indexed by the two smallest prime factors. For the converse
+we compare two parity tests by changing one prime factor at a
+time. The resulting difference of divisor sums has a shorter
+range of indices. This yields a gap between the cost coefficients
+of less than $0.108/a$ for every fixed $s>3$, and by exactly $2\rho(s-1)/a$
+for $s\ge 4.592$. We give the resulting bounds on the supremum
+over both lists, allowing arbitrary real coefficients.
+\end{abstract}
+
+\section{The problem and the bounds}
+
+Let $N$ tend to infinity through even integers, $L=\log N$,
+$0<a,b<1/2$ and $D>0$ fixed. Take a real interval $I\subset[1,N-1]$
+of length $H\ge N/L^D$, with either convention at each endpoint.
+Set $J=N-I$ and
+\[
+ \C(f,g)=\sum_{\substack{n+m=N,\ n\in I\\ n,m\ge1,\ (n,m)=1}}f(n)g(m),
+ \qquad
+ \Si(h)=\prod_{p\mid h}\frac p{p-1}
+         \prod_{p\nmid h}\left(1-\frac1{(p-1)^2}\right)
+ \quad(2\mid h).
+\]
+Here $p,q$ denote primes. Write $\Si=\Si(N)$, $\M=H\Si$ and
+$\pL(n)=\I_{\PP}(n)\log n$ for the prime weight.
+As in \cite[(1)--(4)]{pairs}, take
+\begin{align*}
+ P(n)&=\sum_{d\mid n,\ d\le N^a}c_d,&
+ F(n)&=\I_{2\nmid n}\mu^2(n)P(n),& S(n)&=F(n)\log n,\\
+ Q(m)&=\sum_{e\mid m,\ e\le N^b}b_e,&
+ G(m)&=\I_{2\nmid m}\mu^2(m)Q(m),& T(m)&=G(m)\log m .
+\end{align*}
+The coefficients are real and supported on odd squarefree indices.
+One list on each side must satisfy
+\begin{equation}\label{eq:constraints}
+ F|_I\ge0,\quad G|_J\ge0,\qquad
+ F(p)=1\ (p\in I,\ p>2),\qquad
+ G(p)=1\ (p\in J,\ p>2).
+\end{equation}
+The lists can depend jointly on $N,I$ and their coefficients have
+no size restriction. Let $\mathcal E(I,N)$ be the supremum of
+\begin{equation}\label{eq:score}
+ \C(S,\pL)+\C(\pL,T)-\C(S,T)
+ =\C(\pL,\pL)-\C(S-\pL,T-\pL).
+\end{equation}
+The last correlation is nonnegative. All pairs counted are odd.
+
+We distinguish three cases along a sequence.
+\nopagebreak
+\begin{itemize}
+\item A central side has $\liminf L^{-1}\log\inf I\ge a/3$.
+\item A small endpoint has $\log\inf I=o(L)$.
+\item An intermediate endpoint has $\inf I=N^{\delta+o(1)}$
+for fixed $0<\delta<a/3$. Set $s=a/\delta$ in this case.
+\end{itemize}
+Put $\Omega_F=\log(L/\log(2+\inf I))$ at a small endpoint,
+and $\Omega_F=1$ otherwise. Define the second side and $\Omega_G$
+using $J,b$. The exponents of the two endpoints can differ.
+
+Let $w>0$ solve $we^w=e^{-1}$ and put
+$s_1=1/w$, $s_0=1+s_1$. Define $\rho$ on $[0,\infty)$ by
+$\rho(x)=1$ for $0\le x\le1$ and $x\rho'(x)=-\rho(x-1)$ for
+$x>1$, with continuity at $1$.
+At an intermediate endpoint we use two lower estimates.
+For $s>3$ put
+\[
+ m_0(s)=
+ \begin{cases}
+ 1 & 3<s\le s_1,\\
+ sw & s_1<s<s_0,\\
+ \log(s-1)&s\ge s_0 .
+ \end{cases}
+\]
+For $3<s<4$ put
+\begin{equation}\label{eq:extra}
+ T_3(s)=\int_3^s\frac{\log(t-2)}{t-1}\dd t,\qquad
+ \beta(s)=\frac{s\log s}{s+1},\qquad
+ m_1(s)=\frac{T_3(s)+3+4\beta(s)}7 .
+\end{equation}
+Set $m_1(s)=0$ for $s\ge4$. Our cost coefficients are
+\begin{equation}\label{eq:k}
+ k_a^-=\frac2a\max\{m_0(s),m_1(s)\},
+ \qquad
+ k_a^+=\frac2a\big(\log(s-1)+\rho(s-1)\big).
+\end{equation}
+For a central side or a small endpoint set $k_a^-=k_a^+=2/a$.
+Use the same conventions for $k_b^\pm$. Put $\Psi(x,y)=x+y-xy$.
+
+\begin{theorem}\label{thm:main}
+If each side is of one of the three types above, then
+\begin{equation}\label{eq:sup}
+\begin{split}
+ \Psi(k_a^+\Omega_F,k_b^+\Omega_G)-o(\Omega_F\Omega_G)
+ &\le \mathcal E(I,N)/\M\\
+ &\le \Psi(k_a^-\Omega_F,k_b^-\Omega_G)+o(\Omega_F\Omega_G).
+\end{split}
+\end{equation}
+For each fixed $s>3$ the coefficients in \eqref{eq:k} satisfy
+\begin{equation}\label{eq:gap}
+ 0< a(k_a^+-k_a^-)< 0.108 .
+\end{equation}
+For $s\ge s_0$ the middle expression is $2\rho(s-1)$.
+\end{theorem}
+
+Theorem~\ref{thm:main} extends the range of
+\cite[Theorems 1 and 2]{pairs}, which give the exact leading term
+when both sides are central or small. The upper cost coefficient
+$k_a^+$ supplies the lower bound on the supremum. The lower cost
+coefficient $k_a^-$ concerns the mass after truncation in the
+converse. This distinction matters for arbitrary coefficients.
+For example, if only the second endpoint is small, the two bounds
+on $\mathcal E/(\M\Omega_G)$ have leading terms
+$(1-k_a^+)2/b$ and $(1-k_a^-)2/b$. Both are negative.
+
+\section{Pointwise weights from the linear sieve}
+
+We use the linear sieve in the normalization of
+\cite[Theorem 2 and (6)--(13)]{linear}. Write $\Flin,\flin$ for
+the upper and lower sieve functions, to distinguish them from
+the arithmetic functions in \eqref{eq:constraints}. Set $g(2)=0$,
+$g(p)=1/(p-1)$ at odd primes, extend $g$ multiplicatively to
+squarefree integers, and put
+\[
+ V(y)=\prod_{p<y}(1-g(p)).
+\]
+Then $g(p)=1/p+O(p^{-2})$ and $0\le g(p)\le1/2$.
+Subsets $A$ of the odd primes below $y$ carry the independent
+law with inclusion probabilities $g(p)$, with expectation $\E$.
+Write $I_d(A)$ for the indicator that all prime factors of $d$
+belong to $A$ and $W_y=\I_{A=\varnothing}$.
+
+\begin{lemma}\label{lem:point}
+Fix $\eps>0$ and a compact interval in $(1,\infty)$. For $r$ in
+this interval and all sufficiently large $y$, one has sums $U$ and
+$B_-$ of the $I_d$ over squarefree $d\le y^r$ composed of odd primes
+below $y$, with uniformly bounded real coefficients, such that
+\begin{align*}
+ U&\ge W_y,\qquad U(\varnothing)=1,&
+ \E U&\le V(y)(\Flin(r)+\eps),\\
+ B_-&\le W_y,&
+ \E B_-&\ge V(y)(\flin(r)-\eps).
+\end{align*}
+The bounds for the coefficients can depend on the interval and
+$\eps$. The pointwise inequalities hold on every subset.
+\end{lemma}
+
+\begin{proof}
+First fix $r$. The upper bound follows from the minimax argument
+in \cite[\S2.2]{pairs}. We include both signs, keeping the coefficient
+of $I_1$ bounded even for the lower weight.
+
+Consider all nonnegative masses $\nu(A)$ and $X_*$ with
+$\sum_A\nu(A)+X_*=1$, and let $M_d=\sum_A\nu(A) I_d(A)$.
+Set $b_+=V(y)(\Flin(r)+\eps)$ and
+$b_-=V(y)(\flin(r)-\eps)$. The linear sieve gives
+\[
+ \begin{split}
+ \sum_A\nu(A) W_y(A)-b_+X_*&\le C\sum_d |M_d-X_*g(d)|,\\
+ b_-X_*-\sum_A\nu(A) W_y(A)&\le C\sum_d |M_d-X_*g(d)|.
+ \end{split}
+\]
+Here and throughout this proof $d$ ranges over the indices in
+the lemma, including $1$. The reference mass in \cite[(3)]{linear}
+can be chosen independently of the sum of the masses. The case
+$X_*=0$ follows by continuity. The finite space can be indexed by
+integers, taking the inclusion events as the sets in that theorem.
+If the remainder sum includes primes from $[y,y^r]$, append them
+independently with probabilities $g(p)$. This increases the sum by
+at most a factor $\prod_{y\le p\le y^r}(1+g(p))=O_r(1)$.
+The prime $2$ is always absent.
+
+For the first inequality, subtract the right side by minimizing
+$-\sum_d u_d(M_d-X_*g(d))$ over $|u_d|\le C$. Interchange the
+minimum over the box and the maximum over the simplex by finite
+minimax. At the vertices of the simplex the resulting inequalities
+for a single choice of coefficients read
+\[
+ \sum_d u_d I_d(A)\ge W_y(A)\quad\text{for all }A,
+ \qquad \sum_d u_d g(d)\le b_+ .
+\]
+Divide the sum by $u_1\ge1$. For the second inequality minimize
+$+\sum_d u_d(M_d-X_*g(d))$ instead. The same vertices give
+$\sum_d u_d I_d\le W_y$ and $\sum_d u_d g(d)\ge b_-$,
+with $|u_1|\le C$ included.
+
+Finally take a finite mesh of exponents and round each $r$ down.
+Uniform continuity of both sieve functions allows the cost of
+rounding to be absorbed by first using $\eps/2$. The support
+bound $d\le y^r$ is preserved.
+\end{proof}
+
+We record the identities used below. Put
+\[
+ A(t)=t e^{-\gamma}\Flin(t),\qquad B(t)=t e^{-\gamma}\flin(t).
+\]
+Here $A(t)$ is a real function, independent of the preceding subset
+notation. The linear sieve functions give
+\begin{align}
+ A(t)&=2\quad(1<t\le3),&
+ B(t)&=0\quad(1<t\le2),\label{eq:initial}\\
+ A'(t)&=\frac{B(t-1)}{t-1},&
+ B'(t)&=\frac{A(t-1)}{t-1}\quad(t>2).\label{eq:delay}
+\end{align}
+For instance, in each integral with $j$ variables in
+\cite[(6), (7)]{linear}, write the numerator $t$ as
+$t_1+\dots+t_j$. By symmetry one can cancel $t_j$ and multiply
+by $j$. Differentiation at the moving boundary
+$t_1+\dots+t_{j-1}=t-1$ gives the term for $j-1$ variables
+in the other function, divided by $t-1$. The single-variable
+contribution to $A$ is the constant $2$.
+It follows that
+\begin{equation}\label{eq:rho}
+ B(t)=2\log(t-1)\quad(2\le t\le4),\qquad
+ A(t)-B(t)=2\rho(t-1)\quad(t>1),
+\end{equation}
+the second identity by successive intervals of length one.
+
+\section{A construction using the two smallest factors}
+
+\begin{proposition}\label{prop:construction}
+At an intermediate endpoint, for any fixed $\eps>0$ and all
+large $N$ there is an admissible first list supported on indices
+coprime to $N$ with bounded coefficients. It is nonnegative
+before masking on all positive integers and satisfies
+\begin{equation}\label{eq:beta}
+ 1<\frac{L\beta_P}{\Si}\le k_a^++\eps,\qquad
+ \beta_P=\sum_d\frac{c_d}{\vp(d)}.
+\end{equation}
+The coefficient bound may depend on the fixed parameters and
+$\eps$. When $s>4$ this improves the cost $A(s)/a$ obtained
+by using just the upper weight in Lemma~\ref{lem:point}.
+\end{proposition}
+
+\begin{proof}
+Put $R=N^a$, $z=\inf I=R^{u+o(1)}$ and $u=1/s$. Use
+Lemma~\ref{lem:point} with tolerance $\xi>0$ to be chosen later.
+Take an upper weight $U_z$ with threshold $z$ and level $R$,
+so its parameter is $\log R/\log z$. For
+\[
+             z\le q<p,\qquad p^3q<R,
+\]
+take a lower weight with threshold $p$ and level $R/(pq)$.
+Its parameter $r_{pq}=\log(R/(pq))/\log p$ exceeds $2$.
+All parameters belong to a fixed compact subinterval of
+$(1,\infty)$. Set the variable for $q$ in this last weight
+equal to zero and denote the result by $B_{p,q}$. Define
+\begin{equation}\label{eq:correction}
+ P_0= U_z - \sum_{\substack{z\le q<p\\p^3q<R}} I_{pq} B_{p,q}.
+\end{equation}
+All these functions can be evaluated on any set of odd primes
+by ignoring the unused variables.
+
+\paragraph{Pointwise sign and coefficients.}
+A positive summand in the sum being subtracted requires that
+$q,p$ be the two smallest selected primes, in that order.
+Indeed, any other selected prime below $p$ makes $B_{p,q}\le0$.
+Thus there is at most one positive summand, it is at most one,
+and in its presence $U_z=1$. This proves $P_0\ge0$.
+At the empty set and at any singleton $\{p\}$ with $p\ge z$,
+the value is one.
+
+Every new index has the form $pqd$, where $d\le R/(pq)$ is
+squarefree, $q\nmid d$, and all prime factors of $d$ are less than
+$p$. Hence $pqd$ is squarefree and at most $R$.
+Its largest prime determines $p$ and it has only $O_s(1)$ possible
+factors $q\ge z$. This proves the coefficient bound. Every prime
+used anywhere in \eqref{eq:correction} is below $R^{1/3}$.
+
+\paragraph{Removing variables.}
+Under independent selection, setting the variable for $q$ to zero
+changes the mean of the lower weight by at most
+\[
+ C_{s,\xi} g(q)\prod_{\ell<p,\ \ell\ {\rm prime}}(1+g(\ell))
+ \ll_{s,\xi} (\log p)/q=o_{s,\xi}(1/L).
+\]
+This follows by summing over the discarded indices and using
+Mertens' estimates \cite[(2), (3)]{mertens}. In particular the
+sieve theorem was applied before deleting $q$.
+The random variables $I_{pq}$ and $B_{p,q}$ are independent.
+
+Now set all variables for primes dividing $N$ equal to zero
+in $P_0$, and evaluate on the prime divisors of an integer to
+obtain $P$. Its values remain nonnegative, and all required
+prime values remain one, even for primes dividing $N$.
+Its independent mean is $\beta_P$ because $g(d)=1/\vp(d)$
+on the remaining indices. Conditioning the nonnegative $P_0$
+on avoidance of primes dividing $N$ gives
+\begin{equation}\label{eq:cond}
+ \beta_P\le \E P_0\prod_{\substack{p\mid N\\p>2}}(1-g(p))^{-1}
+          =\E P_0\,\frac{\Si(N)}{\Si(2)} .
+\end{equation}
+We may append unused primes independently. By Mertens' product
+theorem
+\[
+ V(y)\sim\Si(2)e^{-\gamma}/\log y.
+\]
+Since $\sum_{p\mid N,\ p\ge R^{1/3}}1/p\ll L/R^{1/3}$, avoidance
+of all $p<R^{1/3}$ with $p\nmid N$ contributes
+$3e^{-\gamma}/a+o(1)>1$ to $L\beta_P/\Si$.
+
+\paragraph{Evaluation of the saving.}
+Write $v=\log p/\log R$ and $x=\log q/\log R$. Each term
+subtracted in \eqref{eq:correction} has mean
+$g(p)g(q)\E B_{p,q}$. Applying Lemma~\ref{lem:point},
+\eqref{eq:cond} and the preceding product estimate gives
+\begin{align}
+ \frac{aL\beta_P}{\Si}
+ &\le A(s)-J(s)+O_s(\xi)+o_{s,\xi}(1),\label{eq:cost}\\
+ J(s)&=\iint_{\substack{u<x<v\\3v+x<1}}
+       \frac{B((1-v-x)/v)}{(1-v-x)vx}\dd v\dd x .
+       \label{eq:saving}
+\end{align}
+In fact $aL V(p)/\Si(2)=(e^{-\gamma}+o(1))/v$ uniformly.
+On any compact interval of positive exponents, the measures with
+mass $g(p)$ at $\log p/\log R$ converge weakly to $\dd v/v$ by
+Mertens' reciprocal sum estimate. The error from
+$g(p)-1/p=O(p^{-2})$ tends to zero there. The boundary of the
+integration region has measure zero, $v,x$ stay away from zero
+and $1-v-x\ge2v$. These facts also justify the moving lower
+endpoint and bound the accumulated tolerance by $O_s(\xi)$.
+
+If $s>4$, first put $r=(1-x)/v-1$ at fixed $x$, then $t=1/x$.
+Since $\dd v/(v(1-v-x))=-\dd r/((1-x)r)$, \eqref{eq:delay}
+gives
+\[
+ \begin{split}
+ J(s)&=\int_4^s\frac{\dd t}{t-1}\int_2^{t-2}B(r)\frac{\dd r}r\\
+     &=\int_4^s \frac{A(t-1)-2}{t-1}\dd t
+       = B(s)-2\log(s-1).
+ \end{split}
+\]
+For $3<s\le4$ both sides vanish. Thus \eqref{eq:rho} gives
+$A(s)-J(s)=a k_a^+$. Choosing $\xi$ sufficiently small proves
+\eqref{eq:beta}. The integral in \eqref{eq:saving} is strictly
+positive when $s>4$.
+\end{proof}
+
+\subsection{Passing to the lower bound on the supremum}
+
+Use Proposition~\ref{prop:construction} on each intermediate side
+and the corresponding construction of \cite[\S2.2]{pairs} on
+any other side. With $\beta_Q=\sum_e b_e/\vp(e)$ write
+$x=L\beta_P/\Si$, $y=L\beta_Q/\Si$. For fixed tolerance and
+large $N$ these satisfy
+\[
+ 1<x\le(k_a^++\eps)\Omega_F,\qquad
+ 1<y\le(k_b^++\eps)\Omega_G .
+\]
+All lists are nonnegative before masking and supported on
+squarefree indices coprime to $N$. The coefficients are bounded by
+$\tau(d)^C$ for some fixed $C$, since the constant coefficients
+are one and fixed factors can be absorbed for $d>1$.
+
+In \eqref{eq:score} first omit the two masks. Bound the logarithms
+in the product term by $L$ and restrict the two mixed terms to
+\[
+ I_0= I\cap [N/L^{D+10},N-N/L^{D+10}],
+\]
+where both logarithms are $L+O_D(\log L)$.
+Here $|I_0|/H=1+O(L^{-10})$ and the length condition holds with
+$D+1$ in place of $D$. The unmasked estimates
+\cite[Lemma 4, (10), (11)]{pairs} give a score divided by $\M$
+of at least $\Psi(x,y)-o(\Omega_F\Omega_G)$. Restoring the masks
+can only decrease the nonnegative excess correlation in
+\eqref{eq:score}. Since $\Psi$ decreases in each argument for
+$x,y>1$, letting $\eps$ decrease to zero after taking the limit
+in $N$ proves the lower bound in \eqref{eq:sup}.
+
+\section{A second scale in the converse}
+
+We use the truncation and correlation estimates of
+\cite[\S\S3--8]{pairs}. This section records the inputs and
+explains the one change to the test for the retained mass.
+
+\subsection{What the truncation gives}
+
+Suppose a sequence of admissible lists violates the upper bound
+in \eqref{eq:sup} by a fixed positive multiple of
+$\Omega_F\Omega_G$ after normalization. We may take such lists
+if the bound for the supremum fails. By \eqref{eq:score} and
+$\C(\pL,\pL)\le(4+o(1))\M$ from \cite[(16)]{pairs},
+\begin{equation}\label{eq:finite}
+ \C(S-\pL,T-\pL)\ll \M\Omega_F\Omega_G .
+\end{equation}
+Constants in this section may depend on the fixed exponents
+of the endpoints. In the terminology of \cite[\S3]{pairs},
+mark exactly the small endpoints. On an intermediate side use
+the unmarked factor set $\{1\}$. Equations (17), (18) there
+and Lemma 5 use only the interval length on an unmarked side.
+In particular $c_1=b_1=1$.
+
+Choose fixed $\sigma_a>a$, $\sigma_b>b$ sufficiently close
+to $a,b$. Then take $\eta>0$ sufficiently small, so that
+\cite[(36)]{pairs} holds. Write
+\[
+ \Pi=\prod_{p\le N^\eta}(1-1/p),\qquad
+ \mathcal D_a=\{d\le N^a:
+       d\text{ squarefree},\ (d,N)=1,\ %
+       p\mid d\ \Rightarrow\ p>N^\eta\}.
+\]
+Call an integer rough if all its prime factors exceed $N^\eta$.
+Use $\Delta=\Delta(\eta)=o(1)$ as $\eta\downarrow0$ for the
+exponent of the auxiliary sieve in \cite[\S4.1]{pairs}, and
+$\loss_\eta$ for its error in Lemma 6 there. Thus
+$\loss_\eta\ll_A\eta^A$ for each $A>0$.
+All $o_\eta$ errors below tend to zero with $\eta$ fixed.
+
+On an unmarked first side, \eqref{eq:finite} gives
+\[
+ \sum_{d\in\mathcal D_a}\frac{\min(P(d),L)}d\ll1.
+\]
+This is \cite[(19), (20), Proposition 10 and \S6.2]{pairs},
+where the proof of (20) uses the bound (19) and either choice
+of marking on the opposite side. The constants remain independent
+of $\eta$ because the constant in \eqref{eq:finite} does.
+By the common height argument in \cite[\S7, (37)--(39)]{pairs}
+one obtains $2\le K\le L$ and
+\[
+ \mathcal A=\{d\in\mathcal D_a:P(d)>K\},\qquad
+ K\sum_{d\in\mathcal A}1/d=o_\eta(1).
+\]
+Keep $c_d$ only for $d\in\mathcal D_a$ divisible by no member
+of $\mathcal A$, and write $\tilde c_d$ for the resulting list.
+Its divisor sum $\widetilde P$ agrees with $P$ on rough squarefree
+integers coprime to $N$ divisible by no member of $\mathcal A$.
+Call such integers good. The bounds needed here are
+\begin{equation}\label{eq:retained}
+ \sup_{x\le2N}|\widetilde P(x)|\ll_\eta K,\qquad
+ \sum_d|\tilde c_d|/d\ll 1/\eta,\qquad
+ g_F=L\Pi\sum_d\tilde c_d/d ,
+\end{equation}
+where the last equation defines the retained mass on this side.
+
+For a marked side we use the retained mass as defined in
+\cite[\S7.2]{pairs}, including the reciprocal weights of its
+small prime factors. On every side the original tests
+\cite[(40), (41)]{pairs} give
+\begin{equation}\label{eq:old}
+ \frac{g_F}{\Omega_F}\ge
+ \frac{2}{\sigma_a}-O(\loss_\eta/\eta^2)-o_\eta(1),\qquad
+ \frac{g_G}{\Omega_G}\ge
+ \frac{2}{\sigma_b}-O(\loss_\eta/\eta^2)-o_\eta(1).
+\end{equation}
+We strengthen this on an intermediate side.
+
+\subsection{Testing the first side on semiprimes}
+
+Assume $\inf I=N^{\delta+o(1)}$ with $0<\delta<a/3$.
+Fix any $\sigma$ with $a<\sigma<1$, independently of
+$\sigma_a$. Take $\eta<\delta$ so small that $a+\Delta<\sigma$,
+in addition to all previous conditions. Then
+\[
+                    V=(N^\sigma,2N^\sigma]\subset I
+\]
+for large $N$, since $H\ge N/L^D$ and $\delta<\sigma$.
+We claim
+\begin{equation}\label{eq:parity}
+ \frac L{|V|}
+ \sum_{\substack{x\in V,\ (x,N)=1\\x\ \mathrm{rough,\ squarefree}}}
+ (1+\mu(x))\widetilde P(x)
+      =g_F+O(\loss_\eta/\eta^2)+o_\eta(1).
+\end{equation}
+
+Here is the range check for the two estimates behind
+\eqref{eq:parity}. The companion paper states
+\cite[(24), (25)]{pairs} under the additional upper restriction
+$\sigma<1-a-\eta$ after switching sides. For this particular
+interval the counting proof works up to every fixed $\sigma<1$.
+Indeed, for $d\in\mathcal D_a$, the count of $x$ in the sum
+with $d\mid x$, before inserting the weight, is
+\[
+ \frac{|V|\Pi}{d}\big(1+O(\loss_\eta)+o_\eta(1)\big).
+\]
+The auxiliary sieve in \cite[Lemma 6]{pairs} has endpoint
+error $O(N^\Delta)=o_\eta(|V|\Pi/d)$.
+After removing small prime factors, the cost of enforcing
+coprimality and squarefreeness is
+$\ll_\eta (\sup V)L/(dN^\eta)$, including the squares of primes
+already in $d$. Here $\sup V=2|V|$.
+The corresponding sum with factor $\mu(x)$ is bounded in absolute
+value by $(|V|\Pi/d)(O(\loss_\eta)+o_\eta(1))$.
+In the proof of \cite[(25)]{pairs} each auxiliary divisor
+$t\le N^\Delta$ gives $Y=N^\sigma/(dt)$ with
+$N^{\sigma-a-\Delta}\le Y\le N$. Thus the estimate
+\[
+ \sum_{\substack{Y<k\le2Y\\(k,dt)=1}}\mu(k)\ll_A Y L^{-A}
+\]
+from \cite[(26)]{pairs} applies, with the same underlying
+Davenport bound as in \cite[(1.1)]{gt}. Summation over $t$ costs
+at most a logarithm. Multiplying the two counts by $\tilde c_d$,
+summing and using \eqref{eq:retained} and $L\Pi\ll1/\eta$
+proves \eqref{eq:parity}.
+
+The absolute contribution of the integers that are not good
+to \eqref{eq:parity} is
+\[
+ \ll_\eta K L\Pi\sum_{d\in\mathcal A}1/d=o_\eta(1)
+\]
+by the ordinary count above. On good integers
+$\widetilde P=P\ge0$ since $V\subset I$. It is this inclusion
+that allows us to dispense with the upper restriction on
+$\sigma$ in the present test. The earlier applications of prime
+completion retain their original exponent restrictions.
+
+Fix $c$ with $\delta<c<\sigma/2$. Keep only
+$x=pq\in V$ with $N^c\le p<q$ and $(pq,N)=1$.
+Both primes belong to $I$. Their individual coefficients are zero
+when within the support, since $P(p)=P(q)=c_1=1$.
+Also $pq>N^a$. Thus $P(pq)=1$ and every divisor in
+$\mathcal D_a$ has value one, so these integers are good.
+
+The normalized contribution of these terms is
+\begin{equation}\label{eq:pairs}
+ 2\int_c^{\sigma/2}\frac{\dd t}{t(\sigma-t)}+o(1)
+ =\frac2\sigma\log\frac{\sigma-c}c+o(1).
+\end{equation}
+Indeed, for $p\le N^{\sigma/2}$ the prime number theorem counts
+$q$ in $(N^\sigma/p,2N^\sigma/p]$ with uniform relative error
+$o(1)$, and Mertens' estimate then gives the integral.
+The part with $p>N^{\sigma/2}$ contains
+$O(N^\sigma/L^2)$ pairs. Removing prime factors of $N$ costs
+$O(N^\sigma L/N^c)$ integers.
+
+Combining \eqref{eq:old}--\eqref{eq:pairs}, the lower coefficient
+available on this side is
+\begin{equation}\label{eq:opt}
+ \max\left\{\frac2a,\ %
+     \sup_{a<\sigma<1}\frac2\sigma\log\frac{\sigma-\delta}{\delta}
+     \right\}.
+\end{equation}
+Specifically, for any fixed tolerance one first chooses
+$\sigma_a$ close to $a$, $\sigma$ close to an optimizer, and
+$c$ close to $\delta$. One then chooses $\eta$ sufficiently
+small and finally $N$ sufficiently large. No uniformity in
+a shrinking gap $\sigma-a$ is used.
+
+The derivative of $\log(t-1)/t$ has the sign of
+$t/(t-1)-\log(t-1)$. Its maximum for $t>1$ occurs at $s_0$
+and equals $w$. Use $t=\sigma/\delta$ in \eqref{eq:opt}.
+For $s\le s_0$ one has $\delta s_0\le a s_0/3<1$.
+For $s\ge s_0$ approach $\sigma=a$ from above.
+This gives $2m_0(s)/a$. In particular the
+choice of a second scale strictly improves
+$(2/a)\max(1,\log(s-1))$ for $s_1<s<s_0$.
+
+\subsection{Changing one prime factor}\label{sec:change}
+
+We now relate the excesses in the two parity tests. Write
+$R=N^a$, $\Lambda=\log R$ and $u=1/s$. The exponents in this
+subsection are relative to $R$. For the same retained first list
+as in \eqref{eq:retained}, put $C_F=a g_F/2$.
+
+\begin{proposition}\label{prop:change}
+Suppose $3<s<4$. For any fixed $\eps>0$ one can ensure
+\[
+ C_F\ge m_1(s)-\eps,\qquad
+ m_1(s)=\frac{T_3(s)+3+4\beta(s)}7,
+\]
+by taking the truncation parameter $\eta$ sufficiently small
+and then $N$ sufficiently large.
+\end{proposition}
+
+\begin{proof}
+Choose small fixed $\nu,\kappa,\zeta>0$ and set
+\[
+ c=u+\nu,\qquad t=1+\kappa,\qquad t'=t+u,\qquad
+ W=R^t,\qquad Y=R^{t'}.
+\]
+Since $1/4<u<1/3$ and $2a<1$, we may and do impose
+\[
+ 3c<t<4c,\qquad t-2c<1/2<c+u,\qquad
+ t'<3(c+u),\qquad 2at<1 .
+\]
+Then $V=(W,2W]$ and $V'=(Y,2(1+\zeta)Y]$ are contained in
+$I$ for large $N$. Take $\eta<ac$ sufficiently small,
+in particular $\Delta(\eta)<a\kappa$. In this proof $\mathcal R$
+denotes any error $O(\loss_\eta/\eta^2)+o_\eta(1)$ with the
+other parameters fixed.
+
+\paragraph{Two excesses.}
+Let $O_*$ be $\Lambda/W$ times the sum of $P(n)$ over good
+$n\in V$ with an odd number of prime factors, at least three.
+Let $E_*$ be $\Lambda/|V'|$ times the corresponding sum over
+good $n\in V'$ with an even number of prime factors, at least four.
+The two signs in the proof of \eqref{eq:parity} give
+\begin{equation}\label{eq:excess}
+ O_*\le C_F-1/t+\mathcal R,\qquad
+ E_*\le C_F-\frac1{t'}\log\frac{t'-c}c+\mathcal R .
+\end{equation}
+Indeed, remove the primes in $V$ and the products of two distinct
+primes at least $R^c$ coprime to $N$ in $V'$.
+The count in \eqref{eq:pairs}, with this new choice of units,
+is unchanged after normalization by the length of the interval.
+For $V'$ the counts in \eqref{eq:parity} apply by subtracting
+intervals, or by the same proof with a fixed ratio of endpoints.
+
+\paragraph{Matching the two intervals.}
+Use the prime sets
+\begin{align*}
+ \mathcal Q&=\{q\in\PP:q\nmid N,\ R^c\le q\le2R^{t-2c}\},\\
+ \mathcal P_q&=\{p\in\PP:p\nmid N,\ qR^u\le p\le(1+\zeta)qR^u\},
+ \qquad M_q=|\mathcal P_q|.
+\end{align*}
+Thus $q<\sqrt R<p$ for large $N$. For each $q$ take
+$x\in V/q$, rough and squarefree with $(x,N)=1$,
+so $px\in V'$. Put $\theta_v=\log v/\Lambda$.
+The prime number theorem gives, uniformly,
+\begin{align}
+ M_q&=(1+o(1))\frac{\zeta qR^u}{(\theta_q+u)\Lambda},
+       \label{eq:size}\\
+ \sum_{\substack{q\in\mathcal Q\\p\in\mathcal P_q}}\frac1{M_q}
+   &\le (1+u/c+o(1))R^{-u},&
+ \sum_{\substack{q\in\mathcal Q\\p\in\mathcal P_q}}\frac1{qM_q}
+   &\ll 1/p.\label{eq:reverse}
+\end{align}
+In fact, for fixed $p$ the possible $q$ lie in
+$[p/((1+\zeta)R^u),p/R^u]$. Their number is at most
+\[
+ (1+o(1))\frac{\zeta p}{(1+\zeta)R^u(\theta_p-u)\Lambda}.
+\]
+In \eqref{eq:size} we have $qR^u\ge p/(1+\zeta)$ and
+$\theta_q+u=\theta_p+o(1)$. Using $\theta_p-u\ge c$ gives
+\eqref{eq:reverse}. Removing the prime factors of $N$ changes
+any of these counts by $O(L)$ at most.
+
+\paragraph{Cancellation in the difference.}
+With the above ranges on $q,p,x$, we claim
+\begin{equation}\label{eq:transfer}
+ \frac{\Lambda}W\sum_{q\in\mathcal Q}\frac1{M_q}
+ \sum_{p\in\mathcal P_q}\sum_{x}
+ \mu(x)\big(\widetilde P(px)-\widetilde P(qx)\big)
+ =\mathcal R .
+\end{equation}
+For $(x,pq)=1$ the difference is
+\[
+                 \sum_{d\mid x}(\tilde c_{pd}-\tilde c_{qd}).
+\]
+One can use this expansion throughout at cost $o_\eta(1)$.
+Indeed both expressions are $O_\eta(K)$ by
+\cite[(38)]{pairs} and the bound on the number of rough divisors.
+At most $(2W/q)(1/p+1/q)$ integers have $(x,pq)>1$, and
+$K\le L$, $\sum_{q\in\mathcal Q}1/q=O(1)$.
+
+Only $d\le R/q$ occur. Thus $(W/q)/d\ge R^\kappa$.
+For each such rough squarefree $d$ coprime to $N$, the argument
+for the signed count in \eqref{eq:parity} gives
+\[
+ \left|\sum_{x:\ d\mid x}\mu(x)\right|
+ \le\frac{W\Pi}{qd}\big(O(\loss_\eta)+o_\eta(1)\big).
+\]
+In detail, the endpoint error $O(N^\Delta)$ is negligible
+since $\Delta<a\kappa$, the ratio of endpoints is two,
+and the argument of the M\"obius sum for auxiliary index
+$v\le N^\Delta$ is at least $N^{a\kappa-\Delta}$ and at most $N$.
+This proves the required uniformity in $q,d$ even though
+$W/q$ can be smaller than the original level $R$.
+The coefficient sum is bounded by
+\begin{equation}\label{eq:transnorm}
+ \sum_{q\in\mathcal Q}\frac1q
+ \left(\sum_d\frac{|\tilde c_{qd}|}d+
+ \frac1{M_q}\sum_{p\in\mathcal P_q}\sum_d\frac{|\tilde c_{pd}|}d
+ \right)
+ \ll \sum_m\frac{|\tilde c_m|}m\ll1/\eta.
+\end{equation}
+Here we used \eqref{eq:reverse} and the fact that each $m\le R$
+has at most $1/c$ prime factors of size at least $R^c$.
+Together with $\Lambda\Pi\ll1/\eta$ this proves
+\eqref{eq:transfer}. Taking the average in \eqref{eq:transnorm}
+avoids a factor $K$ in the main sieve error.
+
+\paragraph{Discarding bad integers.}
+We may now restrict \eqref{eq:transfer} to good $px$ and $qx$.
+The case $(x,pq)>1$ was already estimated. Otherwise, failure
+of goodness means divisibility by a member of $\mathcal A$.
+For fixed $qx\in V$ there are at most three possible factors
+$q\in\mathcal Q$, and the weights over $p$ sum to one.
+For fixed $px\in V'$ there are at most two such factors $p$
+by $t'<3(c+u)$, and the first inequality in \eqref{eq:reverse}
+bounds the sum of the weights over $q$. Applying the ordinary
+count from \eqref{eq:parity} to $\mathcal A$ in $V$ and $V'$
+therefore bounds the discarded mass with weight one, including
+the normalization $\Lambda/W$, by
+\begin{equation}\label{eq:bad}
+ O\left(\Lambda\Pi\sum_{d\in\mathcal A}1/d\right)
+       +o_\eta(1/K)=o_\eta(1/K).
+\end{equation}
+This suffices by \eqref{eq:retained}. On the remaining terms
+$P$ and $\widetilde P$ agree at both arguments and are nonnegative.
+
+When $x$ is prime it exceeds $R^{2c}/2$. Then $x,p,q$ are
+required primes in $I$, and both products exceed $R$, so
+$P(px)=P(qx)=1$. When $\mu(x)=-1$ and $x$ is composite, $px$ is
+counted by $E_*$. For $\mu(x)=1$ one has $x>1$ and $qx$ is
+counted by $O_*$. Moving terms in \eqref{eq:transfer} and
+dropping the terms $-P(qx)$ for composite $x$ with $\mu(x)=-1$
+gives
+\begin{equation}\label{eq:shift}
+ \frac{\Lambda}W\sum_q\frac1{M_q}\sum_p
+ \sum_{\substack{x:\ \mu(x)=1\\ px,qx\ \mathrm{good}}}P(px)
+ \le 3O_*+2(1+2\zeta)(1+u/c+o(1))E_*+\mathcal R.
+\end{equation}
+The multiplicities three and two are the ones just used in the
+discarded mass estimate, and $|V'|/W=(1+2\zeta)R^u$.
+
+\paragraph{A contribution from three primes.}
+On the left of \eqref{eq:shift} retain only good $n=qx\in V$
+that are products of three primes at least $R^c$. Each of these
+three primes is in $\mathcal Q$. Thus the prime factors of
+$x=n/q$ are below $\sqrt R$ and $x\le 2R^{t-c}<R$.
+Since $n$ is good, $0\le P(x)\le K$.
+
+For distinct $p_1,p_2\in\mathcal P_q$,
+\begin{equation}\label{eq:twop}
+ P(p_1x)+P(p_2x)-P(x)=P(p_1p_2x)\ge0.
+\end{equation}
+Indeed $p_1p_2>R$ so no index uses both factors. Moreover the
+product is odd and squarefree, and belongs to $I$ since
+\[
+ R^{t+2u+c}\le p_1p_2x\le4(1+\zeta)^2R^{2t+2u-2c},
+ \qquad 2at<1 .
+\]
+If $m$ primes $p\in\mathcal P_q$ give good $px$, averaging
+\eqref{eq:twop} over pairs among them gives
+\[
+ \frac1{M_q}\sum_{p:\ px\ \mathrm{good}}P(px)
+ \ge \frac{P(x)}2-K\frac{M_q-m}{M_q}.
+\]
+For $m<2$ the right side is nonpositive, since $M_q\ge2$.
+The last error after summation is $o_\eta(1)$ by \eqref{eq:bad}.
+
+The three singleton coefficients of $n$ vanish and $n>R$.
+Hence $\sum_{q\mid n}P(n/q)=P(n)+2\ge2$, with the sum over
+prime factors. Thus the left side of \eqref{eq:shift} is at
+least the normalized number of these triples up to $o_\eta(1)$.
+Dropping the goodness condition in this count costs $o_\eta(1)$
+by the ordinary count for $\mathcal A$ and the exclusion of
+primes dividing $N$. The result is
+\begin{equation}\label{eq:triple}
+ \frac16\iint_{\substack{\alpha,\beta\ge c\\\alpha+\beta\le t-c}}
+ \frac{\dd\alpha\dd\beta}{\alpha\beta(t-\alpha-\beta)}
+ +o_\eta(1).
+\end{equation}
+This follows by counting the third prime by the prime number
+theorem, then summing the other two by Mertens' estimate.
+The boundary has measure zero. Repeated prime factors cost
+$O(W\sum_{j\ge R^c}j^{-2})$ integers and prime divisors of
+$N$ cost $O(WL/R^c)$.
+
+As $t$ tends to $1$ and $c$ to $u$, the integral including
+its factor $1/6$ tends to $T_3(s)$. Indeed it is then the
+three-variable term in $A(s)/2$ from \cite[(6)]{linear}
+after rescaling the simplex. Since $3<s<4$, only the one-
+and three-variable terms occur, and \eqref{eq:delay} gives
+$A(s)/2=1+T_3(s)$.
+
+Insert \eqref{eq:excess} in \eqref{eq:shift} and use
+\eqref{eq:triple}. The resulting bound for $C_F$ approaches
+\[
+                  \frac{T_3(s)+3+4\beta(s)}7 .
+\]
+Indeed the two coefficients on the right of \eqref{eq:shift}
+approach $3$ and $4$, and the removed masses in
+\eqref{eq:excess} approach $1$ and $\beta(s)$.
+One first selects $\nu,\kappa,\zeta$ small enough for the
+desired tolerance, then $\eta$ sufficiently small, and finally
+$N$ sufficiently large. The argument takes no limit of $C_F$
+itself.
+\end{proof}
+
+\subsection{Comparison of the two sides}
+
+Apply the preceding argument on every intermediate side.
+Use \eqref{eq:old} elsewhere. With
+$x=g_F/\Omega_F$ and $y=g_G/\Omega_G$, the comparison in
+\cite[Proposition 11 and \S8.1]{pairs} yields
+\begin{equation}\label{eq:comparison}
+ \frac{\C(S,\pL)+\C(\pL,T)-\C(S,T)}{\M\Omega_F\Omega_G}
+ \le\frac{x}{\Omega_G}+\frac{y}{\Omega_F}-xy
+    +O(\loss_\eta/\eta^4)+o_\eta(1).
+\end{equation}
+For clarity, discard the nonnegative excess correlation outside
+the selection \cite[(42)]{pairs}. When both sides are unmarked,
+this retains all prime pairs in $I_0$, so the omitted prime
+correlation is $O(H/L^8)$. With a marked side the entire prime
+correlation is $O(\M)=o(\M\Omega_F\Omega_G)$.
+The retained product is evaluated in \cite[(43)]{pairs}.
+The mixed terms are given by (44) there and its reflection.
+When a mixed term vanishes because its prime side is marked,
+the corresponding term on the right of \eqref{eq:comparison}
+is $o_\eta(1)$ since $x,y=O_\eta(1)$.
+
+The displayed expression decreases in $x,y$ once both exceed
+one. We can ensure $x\ge k_a^- -\eps$ and $y\ge k_b^- -\eps$
+for arbitrarily small fixed $\eps$, and make the error term
+in \eqref{eq:comparison} arbitrarily small at the same time.
+Since $\Omega_F,\Omega_G\ge1$ eventually, this contradicts
+the assumed fixed margin of violation. It proves the upper
+bound on the supremum in \eqref{eq:sup}.
+
+\section{Size of the remaining interval}
+
+For $x\ge1$ one has
+\[
+      x\rho(x)=\int_{x-1}^x\rho(t)\dd t
+\]
+by differentiation and agreement at $1$. A first zero would
+contradict this identity. It follows that $\rho$ is positive,
+nonincreasing, and satisfies
+$\rho(x)\le 1/\lfloor x\rfloor!$. Also $\rho(x)\ge1-\log x$
+for $x\ge1$ by the defining differential equation.
+
+First define $\Gamma_0(s)=a k_a^+-2m_0(s)$. For $3<s\le s_1$
+one has $\Gamma_0(s)=A(s)-2$, which increases by \eqref{eq:delay}.
+For $s_1<s<s_0$,
+\[
+ \frac{\Gamma_0'(s)}2=
+ \frac{1-\rho(s-2)}{s-1}-w
+ \le\frac{\log(s-2)}{s-1}-w\le0
+\]
+by the same maximum used in \eqref{eq:opt}. For $s\ge s_0$,
+$\Gamma_0(s)=2\rho(s-1)>0$ and decreases.
+Thus $\Gamma_0$ is positive and has its maximum at $s_1$.
+
+For $3<s<4$, $a k_a^+/2=1+T_3(s)$ by \eqref{eq:rho}.
+Also $\beta(s)\le sw\le m_0(s)$, using the maximum of
+$\log(t-1)/t$ at $t=s_0$. Hence
+\[
+ \Gamma_1(s):=a k_a^+-2m_1(s)
+ =\frac{2}{7}\big(4+6T_3(s)-4\beta(s)\big)>0.
+\]
+At $s=s_1$ the extra bound improves the lower coefficient
+strictly, since $\beta(s_1)=1$ and $T_3(s_1)>0$.
+Moreover $\Gamma_1$ is convex on $(3,4)$.
+Indeed $T_3'(s)=\log(s-2)/(s-1)$ increases there, whereas
+$\beta'(s)=1/(s+1)+\log s/(s+1)^2$ decreases.
+
+Put $r_1=3.544$ and $r_2=3.69$. Since $r_1<s_1<r_2$, it suffices
+to bound $\Gamma_0$ and $\Gamma_1$ at both endpoints. Outside
+$[r_1,r_2]$ use the monotonicity of $\Gamma_0$ on either side of
+$s_1$, and inside it use the convexity of $\Gamma_1$.
+
+Here is a rational check. For $x>1$, $z=(x-1)/(x+1)$, set
+\[
+ B_*(x)=2\sum_{j=0}^{9}\frac{z^{2j+1}}{2j+1}.
+ \qquad
+ B_*(x)\le\log x\le B_*(x)+\frac{2z^{21}}{21(1-z^2)} .
+\]
+Comparing with $1+1/x$ at $r_1$ and $3.59113$ gives
+$r_1<s_1<3.59113$, whence $w>0.27846$.
+The expansion of $\log(1+y)/(1+y/2)$ for $0\le y<1$ has terms
+$(-1)^{j-1}d_jy^j$ with $d_1=1$ and $d_j=1/j+d_{j-1}/2$ for
+$j\ge2$. The coefficients are nonincreasing by induction from
+$d_2=d_1$. Integrating the upper partial sum gives
+\[
+ T_3(x)\le U_*(x):=\frac12\sum_{j=1}^{11}
+ \frac{(-1)^{j-1}d_j(x-3)^{j+1}}{j+1}
+ \qquad (3<x<4).
+\]
+The following upper bounds, rounded up, are obtained by
+substituting $U_*(x)$ for $T_3(x)$, $0.27846$ for $w$, and
+$B_*(x)$ for $\log x$ in $\beta(x)$.
+\[
+ \begin{array}{c@{\qquad}cc}
+ \toprule
+ x & \Gamma_0(x)\ \text{at most} & \Gamma_1(x)\ \text{at most}\\
+ \midrule
+ 3.544 & 0.107878 & 0.107541\\
+ 3.69  & 0.106463 & 0.107295\\
+ \bottomrule
+ \end{array}
+\]
+This proves \eqref{eq:gap} and completes Theorem~\ref{thm:main}.
+
+\paragraph{Scope.}
+The subtraction in \eqref{eq:correction} has no main term
+for $3<s\le4$. The scale optimization in \eqref{eq:opt}
+uses only the contributions of primes and forced semiprimes.
+Proposition~\ref{prop:change} also uses the values on products
+of three primes, through a comparison between two intervals.
+A positive gap in \eqref{eq:gap} remains at each fixed
+intermediate exponent. The factorial estimate on this gap
+does not provide uniform asymptotics when $s$ varies with $N$.
+The bounds concern the expression \eqref{eq:score}. They
+do not determine the binary prime correlation or prove
+the binary Goldbach conjecture.
+
+\paragraph{Provenance and verification.}
+OpenAI Codex assisted with proof search, source checks, writing,
+and the finite arithmetic checks. The results here are paper
+proofs. The truncation and correlation estimates cited from
+\cite{pairs} are inputs from a companion working paper.
+No formal verification of Theorem~\ref{thm:main} is claimed.
+External review and priority remain open.
+
+\begin{thebibliography}{99}
+\bibitem{gt}
+B.~Green and T.~Tao,
+\href{https://arxiv.org/pdf/0807.1736\#page=2}{The M\"obius function
+is strongly orthogonal to nilsequences},
+\emph{Ann. of Math.} (2) \textbf{175} (2012), 541--566.
+
+\bibitem{pairs}
+neibc, \emph{The optimal three-term bound from two nonnegative
+divisor sums}. Companion working paper, 2 January 2027,
+\texttt{extremal-pairs.tex}.
+
+\bibitem{mertens}
+T.~Tao,
+\href{https://terrytao.wordpress.com/2013/12/11/mertens-theorems/}
+{\emph{Mertens' theorems}}. Expository note, 2013, (2) and (3).
+
+\bibitem{linear}
+T.~Tao,
+\href{https://terrytao.wordpress.com/2015/01/29/254a-supplement-5-the-linear-sieve-and-chens-theorem-optional/}
+{\emph{254A, Supplement 5. The linear sieve and Chen's theorem}}.
+Lecture notes, 2015, Theorem 2 and (1)--(13).
+\end{thebibliography}
+\end{document}

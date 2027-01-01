@@ -1,0 +1,1082 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in,top=.94in,bottom=1.04in,headheight=15pt,headsep=19pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[unicode,pdfencoding=auto]{hyperref}
+\definecolor{ink}{HTML}{163856}
+\definecolor{ocean}{HTML}{05655F}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ocean,urlcolor=ocean,
+  pdftitle={The cost of bounded divisor sums that equal one on primes},
+  pdfauthor={neibc},pdfsubject={Working paper in analytic number theory}}
+\renewcommand{\sectionmark}[1]{}
+\makeatletter
+\def\ps@research{\let\@oddfoot\@empty\let\@evenfoot\@empty
+  \def\@oddhead{\small\color{ink}\sffamily Goldbach\enspace/\enspace Research note\hfill
+  \normalfont\small\textit{Bounded divisor sums}\qquad\thepage}\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{research}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\M}{\mathcal M}
+\newcommand{\I}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\vp}{\varphi}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Prob}{\Pr}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Sx}{\mathcal S}
+\DeclareMathOperator{\dist}{dist}
+\setlength{\parskip}{2.5pt plus 1pt minus 1pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.7em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{ocean}\sffamily\bfseries WORKING PAPER \hfill 2 JANUARY 2027}
+\par\smallskip\noindent{\color{ink}\rule{\linewidth}{1.3pt}}
+\begin{flushleft}
+{\fontsize{24}{28}\selectfont\bfseries\color{ink}
+The cost of bounded divisor sums\\[3pt] that equal one on primes\par}
+\medskip
+{\large\href{https://github.com/neibc/goldbach}{neibc}}\quad
+{\small AI-assisted research draft \enspace$\cdot$\enspace Theorem 2 verified in Lean 4}
+\end{flushleft}
+
+\begin{abstract}
+Let $F$ take values in $[0,1]$ on the odd squarefree integers of
+$(X,2X]$, with value one at all primes. We ask how little mass it can
+have if a sum over divisors up to $X^\alpha$ approximates it with total
+absolute error $o(X/\log X)$. For each fixed $0<\alpha<1/2$ take the
+infimum, over such families, of the lower limit of the mass in units
+of $X/\log X$. We prove that this infimum has order $\alpha^{-2}$ as
+$\alpha\downarrow0$. An exact divisor sum gives the upper bound.
+We also prove a uniform obstruction to using finitely many values.
+When the mass on products of two distinct primes stays bounded in
+these units, a positive multiple of $X/\log X$ values must stay a
+fixed distance away from any prescribed number of real levels.
+Conversely, any number of levels tending to infinity suffices for
+bounded mass. The obstruction has been verified in Lean~4.
+\end{abstract}
+
+\section{The problem and the bounds}
+
+Put $L=\log X$ and let $\Sx_X$ be the odd squarefree integers in
+$(X,2X]$. Fix $0<\alpha<1/2$. For every sufficiently large $X$, let
+$F_X\colon\Sx_X\to[0,1]$ satisfy $F_X(p)=1$ at every prime in the
+interval. Letters $p,q$ denote primes. Write
+\begin{equation}\label{eq:definition}
+ P(n)=P_X(n)=\sum_{\substack{d\mid n\\d\le X^\alpha}}c_d,\qquad
+ K_X=\frac{L}{X}\sum_{n\in\Sx_X}F_X(n),\qquad
+ e_X=\frac{L}{X}\sum_{n\in\Sx_X}|F_X(n)-P(n)|.
+\end{equation}
+The coefficients are real and may change with $X$. One list must work
+on the whole interval. We impose no bound on their size. Since only odd
+squarefree divisors matter on $\Sx_X$, we set all other coefficients to
+zero. With this convention $P$ is defined on all positive integers.
+
+\begin{theorem}[Bounded weights]\label{thm:cost}
+If $e_X\to0$, then
+\begin{equation}\label{eq:main}
+ \liminf_{X\to\infty} K_X\ \ge\
+       \max\left\{\frac{2}{\alpha},\frac{1}{7\alpha^2}\right\}.
+\end{equation}
+Conversely, there is an absolute $C$ such that for every fixed $\alpha$
+as above and all sufficiently large $X$ one can take $F_X=P$ on
+$\Sx_X$ with $K_X\le C\alpha^{-2}$.
+\end{theorem}
+
+The cost of approximating a function with few distinct values is much
+higher. Define its normalized mass on products of two primes by
+\[
+ S_X=\frac{L}{X}\sum_{\substack{2<p<q\\X<pq\le2X}} F_X(pq).
+\]
+We always have $0\le S_X\le K_X$.
+
+\begin{theorem}[Separation from finitely many levels]\label{thm:bits}
+For each $M>0$ and integer $h\ge1$ there is an
+$\varepsilon=\varepsilon(\alpha,M,h)>0$ such that for all sufficiently
+large $X$, if $S_X\le M$ and $e_X<\varepsilon$, then
+\begin{equation}\label{eq:gap}
+ \frac{L}{X}\#\{n\in\Sx_X:\dist(F_X(n),A)\ge\varepsilon\}
+ \ \ge\ \varepsilon
+\end{equation}
+for every nonempty $A\subset\mathbb R$ of cardinality at most $h$.
+In particular, if $e_X\to0$ and $F_X$ takes at most $h$ distinct values
+then $S_X\to\infty$, even when the levels vary with $X$.
+\end{theorem}
+
+For a prime-containing subset $U_X\subset\Sx_X$ of size $O(X/L)$,
+it follows that $\inf_{(c_d)}e_X$ for $F_X=\I_{U_X}$ has positive
+lower limit. The bound is uniform at a fixed implied constant.
+This is a statement about an entire space of divisor sums, including
+ones with coefficients of unrestricted size.
+The conclusion for indicators also has a short separate proof in
+Section~\ref{sec:indicators}.
+
+\begin{corollary}[Where the number of levels matters]\label{cor:levels}
+Let $h_X\ge1$ be integers. There exist families as above with $e_X\to0$,
+$K_X=O_\alpha(1)$ and at most $h_X$ values on $\Sx_X$ if and only if
+$h_X\to\infty$. In the positive direction we can take
+$e_X\ll_\alpha1/(h_X-1)$ for large $X$.
+\end{corollary}
+
+All lower bounds apply along arbitrary sequences $X\to\infty$.
+The necessity in Corollary~\ref{cor:levels} thus follows by applying
+Theorem~\ref{thm:bits} along a subsequence on which $h_X$ is bounded.
+We prove sufficiency in Section~\ref{sec:upper}.
+
+\paragraph{Why the square occurs.}
+Prime factors between $X^t$ and $X^{bt}$ for fixed $b>1$ cost at least $t$ each in
+the exponent of a divisor. Thus $P$ has degree at most $\alpha/t$ in
+the indicators of these factors. We can test it on products containing on the order of
+$1/t$ such factors. Bounded polynomial interpolation then limits the
+mean loss from adding a single factor to order $\alpha^2/t$. Summing
+over geometric bands down to $t\asymp\alpha^2$ leaves a positive
+fraction of the starting weight. Reciprocal weighting of the products
+turns this into the second term of \eqref{eq:main}. For indicators,
+Ramsey's theorem and an integer finite difference force much stronger
+persistence of the value one.
+
+The distinction between a bounded weight and an indicator arises in
+the companion draft \emph{Composite colors for the binary Goldbach
+correlation}. Section~\ref{sec:application} explains which cost is
+forced by the choice of divisor length there. Our proofs concern a
+single integer variable and are independent of any assertion about
+representations by primes.
+
+\section{Moving the approximation to shorter intervals}\label{sec:transfer}
+
+We record the classical estimates used below. For each fixed $A>0$,
+\begin{equation}\label{eq:inputs}
+ \sum_{p\le y}\log p=y+O_A\big(y(\log y)^{-A}\big),\qquad
+ \sum_{m\le y}\mu(m)\ll_A y(\log y)^{-A}\qquad(y\ge2).
+\end{equation}
+The first follows, for example, from the modulus-one case of
+Bombieri--Vinogradov \cite[Theorem~1]{bv}, removing proper prime powers
+at cost $O(\sqrt y\log^2 y)$. The second is Davenport's estimate at
+frequency zero \cite[eq.~(1.1)]{gt}. We use $\mu$ for the M\"obius
+function and $\tau$ for the divisor function. Partial summation gives
+$\pi(y)\sim y/\log y$ and, for fixed $0<u<v$,
+\begin{equation}\label{eq:mertens}
+ \sum_{X^u<p\le X^v}\frac1p=\log(v/u)+o(1),\qquad
+ \sum_{X^u<p\le X^v}\frac{\log p}{p}=(v-u+o(1))L.
+\end{equation}
+In particular $\sum_{p\le y}1/p=\log\log y+C_0+o(1)$, by integrating
+the first error in \eqref{eq:inputs} against the derivative of
+$1/(y\log y)$. Hence $\prod_{p\le y}(1-1/p)\asymp1/\log y$.
+
+\begin{lemma}[Adjoining a prime]\label{lem:transfer}
+Suppose $e_X\to0$. Let $\mathcal A=[0,1]$, or take
+$\mathcal A=\{0,1\}$ in the indicator case. For every fixed
+$0<\rho<1-\alpha$,
+\begin{equation}\label{eq:dist}
+ P(1)=1+o(1),\qquad
+ \sum_{\substack{m\le X^\rho\\2\not\mid m}}\frac{\mu^2(m)}{m}
+       \dist(P(m),\mathcal A)=o(1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The primes in $(X,2X]$ have $P(p)=P(1)$, proving the first assertion.
+For each odd squarefree $m\le X^\rho$ there are $\gg X/(mL)$ primes
+$q\not\mid m$ in $(X/m,2X/m]$. This follows uniformly from the prime
+number theorem since $X/m\ge X^{1-\rho}$, and excluding divisors of
+$m$ removes only $O(L)$ choices. Each $q$ exceeds $X^\alpha$, so
+$P(mq)=P(m)$. A given $n=mq$ occurs $O_\alpha(1)$ times by the size
+of $q$. Summing $\dist(P(m),\mathcal A)\le |P(mq)-F_X(mq)|$ over
+the pairs proves \eqref{eq:dist}.
+\end{proof}
+
+\subsection{The parity bound}
+
+We first prove the bound $2/\alpha$. Here we use multiplication by
+a large prime to recover near-positivity just above the divisor cutoff.
+
+\begin{proof}[Proof of the first bound in \eqref{eq:main}]
+With $\rho=\alpha$ in \eqref{eq:dist}, M\"obius inversion gives
+\begin{equation}\label{eq:coeff}
+ \sum_{d\le X^\alpha}\frac{|c_d|}{d}
+ \le (1+\log X)\sum_{\substack{u\le X^\alpha\\2\not\mid u}}
+           \frac{\mu^2(u)|P(u)|}{u}\ll L^2 .
+\end{equation}
+Indeed, $c_d=\sum_{u\mid d}\mu(d/u)P(u)$ for odd squarefree
+$d\le X^\alpha$, and $|P(u)|\le1+\dist(P(u),[0,1])$.
+
+Fix $\alpha<\sigma<\rho<1-\alpha$. Uniformly for $X^\sigma\le Z\le X$
+we claim that, for a number $A_X$ independent of $Z$,
+\begin{equation}\label{eq:parity}
+ \frac1Z\sum_{m\in\Sx_Z}P(m)=A_X+O(L^{-3}),\qquad
+ \frac1Z\sum_{m\in\Sx_Z}\mu(m)P(m)=O(L^{-3}).
+\end{equation}
+For each odd squarefree $d\le X^\alpha$ write $m=du$ and $Y=Z/d$.
+Expansion of $\mu^2(u)=\sum_{v^2\mid u}\mu(v)$ yields
+\[
+ \sum_{\substack{Y<u\le2Y\\(u,2d)=1}}\mu^2(u)
+ =Y a_d+O(\tau(2d)\sqrt Y),\qquad
+ a_d=\frac{\vp(2d)}{2d}\prod_{p\not\mid 2d}(1-p^{-2}).
+\]
+The coprimality condition costs $O(\tau(2d))$ in rounding for each
+$v\le\sqrt{2Y}$, and the reciprocal-square tail costs $O(\sqrt Y)$.
+This gives the first formula with $A_X=\sum_d c_d a_d/d$ by
+\eqref{eq:coeff}, $Y\ge X^{\sigma-\alpha}$ and
+$\tau(2d)\ll_\eps X^\eps$ for each fixed $\eps>0$.
+
+The inner sum for the second formula is
+$\mu(d)\sum_{Y<u\le2Y,\,(u,2d)=1}\mu(u)$. Use the identity
+\[
+ \mu(u)\I_{(u,2d)=1}=\sum_{\substack{v\mid u\\v\mid(2d)^\infty}}\mu(u/v),
+\]
+where all prime divisors of $v$ must divide $2d$. This follows prime
+by prime. For $v\le\sqrt Y$, \eqref{eq:inputs} bounds the total by
+$O_A(YL^{1-A})$, since $\prod_{p\mid2d}(1-1/p)^{-1}\ll L$.
+For $v>\sqrt Y$ sum $2Y/v$ to get at most
+$2Y^{3/4}\prod_{p\mid2d}(1-p^{-1/2})^{-1}\ll_\eps Y^{3/4} X^\eps$.
+The last product bound and the divisor bound above follow by absorbing
+each local factor at $p^j$ into $p^{j\eps}$ for large $p$, with a
+constant at each of the remaining finitely many primes. Taking $\eps$
+small and $A$ large, \eqref{eq:coeff} gives \eqref{eq:parity}.
+
+There are $\gg_{\sigma,\rho}L$ disjoint dyadic intervals $(Z,2Z]$
+inside $[X^\sigma,X^\rho]$. By \eqref{eq:dist}, one satisfies
+$\sum_{m\in\Sx_Z}\dist(P(m),[0,1])=o(Z/L)$. On this interval the
+sum of $P$ over the terms with $\mu(m)=-1$ is at least
+$(1-o(1))Z/\log Z$. The primes alone contribute this much, and the
+negative part costs $o(Z/L)$. By \eqref{eq:parity} the same sum is
+$ZA_X/2+O(ZL^{-3})$. Applying \eqref{eq:parity} at $Z=X$ gives
+$K_X=L A_X+o(1)$, whence $\liminf K_X\ge 2/\rho$. Now take
+$\rho\downarrow\alpha$.
+\end{proof}
+
+\section{A quadratic lower bound}\label{sec:quadratic}
+
+The argument uses two polynomial estimates on integer grids.
+
+\begin{lemma}[Averaging subsets]\label{lem:symm}
+Let $p_1,\ldots,p_\ell>X^t$ be distinct primes, all coprime to $r$.
+For $0\le k\le \ell$, average $P(rs)$ over the products $s$ of uniformly
+chosen $k$-subsets of these primes. The averages are the values at $k$
+of a polynomial of degree at most $\lfloor\alpha/t\rfloor$.
+\end{lemma}
+\begin{proof}
+A divisor in \eqref{eq:definition} which divides $rp_1\cdots p_\ell$
+requires a specified subset of $j\le\alpha/t$ of the primes.
+Its inclusion probability is $\binom{k}{j}/\binom{\ell}{j}$.
+All other divisors contribute zero.
+\end{proof}
+
+\begin{lemma}[A difference on the integer grid]\label{lem:interp}
+Let $G(0),\ldots,G(\ell)\in[0,1]$, where $\ell\ge1$. Let $H$
+be a real polynomial of degree at most $d\ge1$ and put
+\[
+ x=d^2/\ell,\qquad E=\max_{0\le j\le\ell}|G(j)-H(j)|
+\]
+with integer $j$. Assume $x\le0.9$, and when $d=2$ assume also
+$x\le0.3$. For integers $0\le k\le\ell$,
+\begin{equation}\label{eq:one-sided}
+ G(0)-G(k)\le k(x-0.14\I_{d\ge2}\,x^2)(1+2E)+2E .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The linear case follows from the endpoint values. Take $d\ge2$,
+$\kappa=1-1/d^2$, and write $M$ for the oscillation of $H$ on
+$[0,\ell]$. Apply the sharp second-derivative inequality of
+V.\,A.~Markov \cite{markov} to $H$ minus the midpoint of its range.
+Rescaling gives
+\[
+ \|H''\|_\infty\le\frac{2M}{\ell^2}\frac{d^2(d^2-1)}3.
+\]
+At an interior extremum the value differs from that at the nearest
+integer by at most $\|H''\|_\infty/8$. Both endpoints are on the
+grid. Thus $M\le1+2E+\kappa x^2 M/6$.
+
+Write $y=kx$. If $y\ge1.2$ the result is trivial, so suppose
+$0<y<1.2$. Interpolate at the $d+1$ points
+$z_j=\ell\sin^2(j\pi/(2d))$, $0\le j\le d$. We have
+$z_1\ge2\ell/d^2>k$ by concavity of sine on $[0,\pi/4]$.
+The Lagrange basis polynomial for $z_0$ takes a value between
+zero and one at $k$, while that for $z_j$ has sign $(-1)^{j-1}$
+there for $j\ge1$. Thus the coefficients of $H(z_j)$ in
+$H(0)-H(k)$ alternate in sign starting with a positive one.
+Their sum is zero. For a given oscillation the upper bound is
+attained by the alternating values of a scaled Chebyshev polynomial,
+so
+\[
+ H(0)-H(k)\le \frac M2\{1-T_d(1-2k/\ell)\}.
+\]
+The Taylor coefficients follow by differentiating
+$(1-z^2)T_d''-zT_d'+d^2 T_d=0$ at one. The ratio of successive
+absolute terms, starting at order $j\ge1$, is
+$2y(1-j^2/d^2)/((j+1)(2j+1))<1$ until termination. Keeping
+three terms, with missing terms zero, gives
+\[
+ H(0)-H(k)\le M y
+     \left(1-\kappa y\left(\frac13-\frac{2y}{45}\right)\right).
+\]
+The function $y(1/3-2y/45)$ increases up to $1.2$, so we can
+replace $y$ inside the parentheses by $x$. Now
+\[
+ \kappa\left(\frac13-\frac{19x}{90}+\frac{0.14 x^2}6\right)
+       \ge0.14 .
+\]
+Indeed the bracket decreases here, and one checks the pairs
+$(\kappa,x)=(3/4,0.3)$ and $(8/9,0.9)$. Combining this with the
+bound on $M$ gives $H(0)-H(k)\le y(1-0.14x)(1+2E)$.
+This proves \eqref{eq:one-sided}.
+\end{proof}
+
+\subsection{Keeping the part supported on small primes}
+
+The parity bound suffices when $\alpha\ge1/14$. For the rest of
+this section assume $0<\alpha<1/14$. Set
+\[
+ B=1.0001,\qquad \rho=5\alpha,\qquad \beta=2\alpha^2,\qquad
+ \lambda=1-1.01\alpha .
+\]
+Put $g(v)=\min(1,\max(0,P(v)))$ and $e(v)=|g(v)-P(v)|$.
+We isolate the hypotheses used in this step,
+\begin{equation}\label{eq:shorttest}
+ g(1)=1+o(1),\qquad
+ \sum_{\substack{r\le X^\lambda\\2\nmid r}}
+       \frac{\mu^2(r)e(r)}r=o(1).
+\end{equation}
+These follow from Lemma~\ref{lem:transfer} since $\lambda<1-\alpha$.
+
+Use the bands $(X^t,X^{bt}]$, where $t=\beta B^j<\alpha$ for
+integers $j\ge0$ and $b=\min(B,\alpha/t)$. Reveal them from the
+bottom up. At the start of a band we use the size of the product
+already selected to choose how many grid points are available.
+The number of bands depends only on $\alpha$.
+Select each prime in these bands independently with probability
+$1/(p+1)$ and let $m$ be the product. On the set $\M$ of possible
+products we have
+\begin{equation}\label{eq:law}
+ \Prob(m=v)=\frac{1}{v Z_X},\qquad
+ Z_X=\prod_{X^\beta<p\le X^\alpha}(1+1/p)
+       \longrightarrow\alpha/\beta=\frac1{2\alpha}.
+\end{equation}
+For $V=\log m/L$, independence and \eqref{eq:mertens} give
+\[
+ \E V=\alpha-\beta+o(1),\qquad
+ \operatorname{Var}V=(\alpha^2-\beta^2)/2+o(1).
+\]
+We also have $\E(V-\E V)^4\le\alpha^4+o(1)$. Indeed,
+write $V-\E V$ as a sum of independent centered variables $Y_p$.
+In expanding the fourth moment, the terms involving two different
+primes contribute at most $3(\operatorname{Var}V)^2$, and
+\[
+ \sum_p\E Y_p^4
+ \le\sum_{X^\beta<p\le X^\alpha} \frac{(\log p/L)^4}{p}
+ =(\alpha^4-\beta^4)/4+o(1).
+\]
+Here the centered fourth moment of a Bernoulli variable is at most
+its variance. All three moment sums use partial summation, giving
+$\int_\beta^\alpha u^{j-1}\dd u$ for powers $j=1,2,4$ with weight
+$1/p$. Errors from $O(p^{-2})$ are $o(1)$. Since
+$\rho-\E V\ge4\alpha-o(1)$,
+\begin{equation}\label{eq:stop}
+      \Prob(V>\rho)\le 1/256+o(1).
+\end{equation}
+
+\begin{lemma}[Loss in one band]\label{lem:band}
+Assume \eqref{eq:shorttest}. Let $r$ be the product already selected
+and $s$ the product selected in the current band $(X^t,X^{bt}]$. Put
+\[
+ R=\min(\log r/L,\rho),\qquad
+ u_t=\frac{B\alpha^2}{t(\lambda-R-Bt)},\qquad d=\lfloor\alpha/t\rfloor .
+\]
+Then
+\begin{equation}\label{eq:step}
+ \E[\I_{r\le X^\rho}\{g(r)-g(rs)\}]
+ \le \E[u_t-0.14\I_{d\ge2}u_t^2]\log b+o(1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For each $r$, take $\ell=\lfloor(\lambda-R)/(Bt)\rfloor$.
+We have $\lambda-R-Bt\ge1-(6.01+B)/14>0.499$ and
+\[
+ x=d^2/\ell\le u_t
+ \le\frac{B}{2(\lambda-\rho-2B\alpha^2)}<0.9.
+\]
+The second inequality holds because $t(\lambda-\rho-Bt)$
+increases throughout $[\beta,\alpha]$. If $d=2$ then
+$t\le\alpha/2$ and $x\le4Bt/0.499<0.3$.
+The number $K$ selected in the band has mean $\log b+o(1)$. Given
+$K=k$, the law on products $s$ of $k$ distinct primes in the band
+assigns mass $1/(b_k s)$, where
+\[
+ b_k=\sum_{\omega(s)=k}\frac1s
+                   \longrightarrow\frac{(\log b)^k}{k!}\quad(0\le k\le\ell).
+\]
+The sum is restricted to such products and $\omega$ counts distinct
+prime factors. To see the limit, draw $k$ primes independently with
+probabilities proportional to $1/p$. The probability of a repetition
+is $O_{\ell,b}(X^{-t})$. Conditional on distinctness one obtains the
+stated law. Write $G_r(k)$ for the conditional mean of $g(rs)$.
+
+To apply Lemma~\ref{lem:symm} at all $0\le k\le\ell$ with the same
+polynomial, draw $\ell$ primes in this manner, condition on all $\ell$
+being distinct, then take a uniform $k$-subset. The resulting mean
+$H_r(k)$ of $P(rs)$ is a polynomial of degree at most $d$. Indeed,
+we can condition first on the whole list, then average the polynomials
+given by the lemma.
+
+By exchangeability this subset has the law of the first $k$ draws
+given distinctness of all $\ell$. Conditional on distinctness of the
+first $k$, the extra condition fails with probability
+$O_{\ell,b}(X^{-t})$. Thus the mean of the bounded function $g$ changes
+by $O_{\ell,b}(X^{-t})$. For the nonnegative error $e$ the new mean
+is at most twice the old one for large $X$. In particular
+\[
+ E_r:=\max_{0\le k\le\ell}|G_r(k)-H_r(k)|
+ \ll_{\ell,b} X^{-t}+\sum_{k=0}^{\ell}\frac1{b_k}
+                         \sum_{\omega(s)=k}\frac{e(rs)}s .
+\]
+For $r\le X^\rho$ all products on the right have
+$rs\le X^{R+bt\ell}\le X^\lambda$. For fixed $\alpha,t$ the
+possible values of $\ell$ lie in a fixed finite set. Each $r$ has
+probability at most $1/r$, and factorization in the disjoint bands
+recovers $r,s$ from $rs$. Thus \eqref{eq:shorttest} gives
+$\E[\I_{r\le X^\rho}E_r]=o(1)$.
+
+We have $G_r(0)=g(r)$. For $k>\ell$ the trivial loss bound $1$
+is at most $k(x-0.14\I_{d\ge2}x^2)$ since $\ell x=d^2$.
+Average this bound and \eqref{eq:one-sided} over $K$ for fixed $r$.
+We may replace $x$ by $u_t$ in the nonnegative increasing loss
+factor. The mean of $K$ is independent of $r$. Average over $r$,
+dropping the stopping indicator on the main upper bound, to obtain
+\eqref{eq:step}.
+\end{proof}
+
+\begin{lemma}[Mass before completion]\label{lem:retained}
+Under \eqref{eq:shorttest}, uniformly over integers $1\le h\le X^2$,
+\begin{equation}\label{eq:mass}
+ \sum_{\substack{m\in\M,\ m\le X^\rho\\(m,h)=1}}\frac{g(m)}m
+ \ge \frac{0.511-o(1)}{2\alpha}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Because we use the smallest primes first, $\E R\le t-\beta+o(1)$
+at the current band by partial summation. Thus
+\[
+ \E\frac{1}{\lambda-R-Bt}
+ \le\frac1\lambda\left(1+\frac{(1+B)t-\beta}{0.499}\right)+o(1).
+\]
+Integrate against $\dd v/v$ over $t\le v\le bt$, using
+$1/t\le B/v$ and $(1+B)t-\beta\le(1+B)v-\beta$. Summing gives
+\begin{align*}
+ \sum_t\E[u_t]\log b
+ &\le\frac{B^2}{\lambda}
+ \left(\frac12-\alpha+\frac{\alpha^2}{0.499}
+   \left((1+B)\log\frac{1}{2\alpha}-1+2\alpha\right)\right)+o(1)\\
+ &\le B^2/2+o(1).
+\end{align*}
+For the last step use $\log 7<2$ and $\log v\le v-1$ at
+$v=1/(14\alpha)$ to get $\alpha\log(1/(2\alpha))\le\alpha+1/14$.
+Hence
+\[
+ \alpha\big((1+B)\log(1/(2\alpha))-1+2\alpha\big)
+ \le B\alpha+(1+B)/14+2\alpha^2 < 0.495\cdot0.499 .
+\]
+
+For $d\ge2$ we gain a quadratic correction to this loss.
+These bands cover the interval $[\beta,\alpha/2]$ up to endpoints.
+For $t\le v\le bt$ we have $u_t\ge\alpha^2/v$, so
+\[
+ \sum_{t:\ d\ge2}\E[u_t^2]\log b
+ \ge\alpha^4\int_\beta^{\alpha/2}\frac{\dd v}{v^3}
+ =\frac18-2\alpha^2 .
+\]
+
+Stop after the first entire band taking the product above $X^\rho$,
+or after the last band. The left sides of \eqref{eq:step} telescope
+from $g(1)=1+o(1)$ to the expected stopped value. On crossing, the stopped value is at most one.
+The probability that a selected prime divides $h$ is
+$O(L X^{-\beta})$. Removing both events and using
+\eqref{eq:stop} leaves expected weight at least
+\[
+ 1-B^2/2+0.14(1/8-2/14^2)-1/256-o(1)>0.511-o(1).
+\]
+Equation~\eqref{eq:law} gives the claim.
+\end{proof}
+
+\subsection{Completing by numbers without small prime factors}
+
+We give the needed lower bound from Buchstab's recursion. Allow the
+interval to vary since the same estimate also applies to reflected
+sums at a prescribed target.
+
+\begin{lemma}[Rough completions]\label{lem:rough}
+Fix $D>0$. Let $I\subset[0,2X]$ be any real interval of length
+$H\ge X/L^D$. Uniformly for $1\le m\le X^\rho$ and $1\le h\le X^2$,
+the number of squarefree $w$ with $mw\in I$, $(w,h)=1$ and every
+prime factor of $w$ greater than $X^\alpha$ is at least
+\[
+ (0.56-o(1))\frac{H}{m\alpha L}.
+\]
+Only positive integers $w>1$ are counted.
+\end{lemma}
+\begin{proof}
+Let $J\subset[0,W]$ have length $U\ge W/(\log W)^{D'}$ with
+$D'>0$ fixed. Write $R(J,z)$ for the number of squarefree integers
+greater than one in $J$ whose prime factors all exceed $z$.
+For $u=\log W/\log z$ in any compact subinterval of $(1,\infty)$
+we have, uniformly as $W\to\infty$,
+\[
+ R(J,z)\ge (w_0(u)-o(1))\,U/\log z,\qquad
+ u w_0(u)=
+ \begin{cases}
+  1,&1\le u\le2,\\
+  1+\displaystyle\int_1^{u-1}w_0(v)\dd v,&u\ge2.
+ \end{cases}
+\]
+Indeed the primes greater than $z$ provide at least
+$(1-o(1))U/\log W$ by the prime number theorem with logarithmic
+savings. This suffices for $u\le2$. Induct on an integer upper
+bound for $u$, proving the assertion at each stage for every $D'$.
+Fix $0<\xi<1$. For each prime $z<p\le W^{1/(2+\xi)}$ adjoin $p$
+to the numbers counted by $R(J/p,p)$. Then $p$ is the unique
+smallest prime factor. Apply induction at scale $W/p$ with exponent
+parameter $\log(W/p)/\log p\in[1+\xi,u-1]$ and length exponent
+$D'+1$. The additional count divided by $U/\log W$ is at least
+\[
+ \sum_{z<p\le W^{1/(2+\xi)}}
+     \frac{\log W}{p\log p}\,
+        w_0\!\left(\frac{\log W}{\log p}-1\right)-o(1)
+ =\int_{1+\xi}^{u-1}w_0(v)\dd v-o(1),
+\]
+where an empty range gives zero. The equality follows by partial
+summation, with $v=\log W/\log p-1$. Indeed $w_0$ is continuous
+and piecewise smooth on the compact range, and the prime reciprocal
+sum has uniform $o(1)$ error at fixed positive powers of $W$.
+Letting $\xi\downarrow0$ proves the assertion.
+
+For $5/2\le u\le3$ the formula
+$w_0(u)=(1+\log(u-1))/u$ gives $w_0(u)\ge0.56$ by concavity
+of the numerator and checking the endpoints. Here
+$\log(3/2)>0.4$ and $\log2>0.693$ follow, for instance,
+from the series for $2\operatorname{arctanh}((v-1)/(v+1))$
+at $v=3/2,2$. For $0\le x\le1/2$ the same series gives
+\[
+ w_0(2+x)\ge\frac{2+3x}{(2+x)^2}.
+\]
+The right side is concave and has values at least
+$0.50,0.54,0.56$ at $0,1/4,1/2$. Integrating the deficit
+of the two successive chords below $0.56$ costs at most
+$(0.06+0.02)/8+0.02/8=0.0125$. Thus for $3\le u\le7/2$,
+\[
+ u w_0(u)-0.56u
+ =1+\log 2-1.68+\int_2^{u-1}(w_0(v)-0.56)\dd v
+ \ge 1+0.693-1.68-0.0125>0 .
+\]
+The recursion now propagates this lower bound in unit steps.
+
+Take $W=2X/m,\ J=I/m,\ z=X^\alpha$ and $D'=D+1$. Then
+$5/2\le u\le2/\alpha$ for large $X$. Removing multiples of the
+$O(L)$ primes dividing $h$ which exceed $z$ costs
+$O(L(U/z+1))=o(U/\log z)$. This proves the lemma.
+\end{proof}
+
+\begin{proposition}[Uniform mass on an interval]\label{prop:uniform}
+Assume \eqref{eq:shorttest} and $0<\alpha<1/14$. For $I,H,h$ as in
+Lemma~\ref{lem:rough} one has
+\begin{equation}\label{eq:uniform}
+ \frac L H\sum_{\substack{n\in I,\ n\ge1\\(n,2h)=1}}\mu^2(n)g(n)
+       \ge \frac{0.511\cdot0.56-o(1)}{2\alpha^2}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+For each $m$ in \eqref{eq:mass} use all completions $w$ from
+Lemma~\ref{lem:rough}. The product $mw$ is odd and squarefree.
+It determines $m$ by retaining precisely the prime factors at most
+$X^\alpha$. Since $P(mw)=P(m)$, it contributes $g(m)$.
+Sum the lower bound over $m$ and apply \eqref{eq:mass}.
+\end{proof}
+
+\begin{proof}[Proof of the quadratic bound in Theorem~\ref{thm:cost}]
+For $0<\alpha<1/14$, take $I=(X,2X]$, $h=1$. On $\Sx_X$ the
+projection to $[0,1]$ gives $|F_X-g|\le |F_X-P|$. Hence
+\[
+ \liminf K_X\ge \frac{0.511\cdot0.56}{2\alpha^2}>
+ \frac{1}{7\alpha^2}.
+\]
+For $\alpha\ge1/14$ use the parity bound already proved.
+\end{proof}
+
+\section{Separation from finitely many levels}\label{sec:indicators}
+
+For each finite nonempty $A\subset[0,1]$ put
+\[
+ J_X(A,\eta)=\frac{L}{X}\#\{n\in\Sx_X:\dist(F_X(n),A)\ge\eta\},
+ \qquad x_+=\max(x,0).
+\]
+Suppose along some sequence of $X$ that $e_X\to0$ and that
+$J_X(A,\eta_X)\to0$ for some $\eta_X\to0$ with $\eta_X>0$.
+We will show that $S_X\to\infty$.
+
+\begin{lemma}[Putting the tolerance inside the sum]\label{lem:inside}
+For these data one has
+\[
+ \sum_{\substack{m\le\sqrt X\\2\nmid m}}\frac{\mu^2(m)}m
+             \big(\dist(P(m),A)-\eta_X\big)_+=o(1).
+\]
+\end{lemma}
+\begin{proof}
+Adjoin primes $X/m<q\le2X/m$ as in Lemma~\ref{lem:transfer}.
+The largest prime factor $q$ identifies the completion uniquely.
+For each pair, $P(m)=P(mq)$ and
+\[
+ \big(\dist(P(m),A)-\eta_X\big)_+
+ \le |P(mq)-F_X(mq)|+\I_{\{\dist(F_X(mq),A)\ge\eta_X\}},
+\]
+since both the levels and the weights lie in $[0,1]$. Summation
+bounds the left side of the lemma by $O(e_X+J_X(A,\eta_X))$.
+\end{proof}
+This placement of the tolerance matters. Subtracting a uniform
+approximation error after summing could cost a factor $\log X$.
+
+\begin{lemma}[Finite levels on a grid]\label{lem:rigid}
+Fix a finite $A\subset\mathbb R$ and $0<a<1$. For all sufficiently
+large integers $\ell$, every polynomial of degree at most $a\ell$
+with values in $A$ at $0,\ldots,\ell$ is constant.
+For each such $\ell$ there is $r=r(A,a,\ell)>0$ such that if
+$b_k\in A$ and $|H(k)-b_k|<r$ on the same grid, with
+$\deg H\le a\ell$, the $b_k$ are all equal.
+\end{lemma}
+\begin{proof}
+Choose a basis over $\mathbb Q$ of the span of $A$. After clearing
+denominators each coordinate is an integer on $A$, bounded in
+absolute value by a constant depending only on $A$ and this choice.
+If $\deg H\le d=\lfloor a\ell\rfloor$, the $(d+1)$st differences
+of the grid values vanish. They vanish coordinatewise as well.
+Interpolating the first $d+1$ coordinates in each row gives a
+polynomial of degree at most $d$ throughout the row, by this
+recurrence. Translate each row to nonnegative integers. For large
+$\ell$ the image is contained in a proper subset of
+$\{0,\ldots,\ell\}$. The integer-valued theorem of Cohen, Shpilka
+and Tal \cite[Corollary~1.1 of the report]{cst} forces each row to be
+constant, since a nonconstant row has degree at least $\ell-o(\ell)$.
+The first claim follows by counting roots. For the second, the finitely
+many nonconstant patterns of length $\ell+1$ have positive distance
+from the closed linear space of evaluations of degree at most $d$.
+If there are no such patterns, any $r>0$ works.
+\end{proof}
+
+\begin{lemma}[Selection in one band]\label{lem:select}
+Fix $0<u<v$, and positive integers $\ell,R$ with $\ell v\le1/2$.
+Let $Z$ be any subset of the primes in $(X^u,X^v]$ such that
+$\sum_{p\in Z}1/p\ge\delta>0$. For any fixed $r>0$ and all large
+$X$ there are $R$ distinct primes in $Z$ for which
+$\dist(P(s),A)<r$ for every product $s$ of at most $\ell$ of them.
+\end{lemma}
+\begin{proof}
+Draw $R$ primes independently from $Z$ with probabilities proportional
+to $1/p$. The probability of a repetition is $O_{R,\delta}(X^{-u})$.
+For fixed $k\le\ell$ positions the probability that these draws are
+distinct and their product $s$ violates the conclusion is at most
+\[
+ \frac{2 k!}{r\delta^k}
+ \sum_{\substack{m\le\sqrt X\\2\nmid m}}\frac{\mu^2(m)}m
+             \big(\dist(P(m),A)-\eta_X\big)_+=o(1)
+\]
+by Lemma~\ref{lem:inside}, once $\eta_X<r/2$. There are $k!$
+orders per product. This includes $k=0$ with product one.
+The union of the finitely many failure events has probability $o(1)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bits}]
+First consider the fixed $A$ above. Choose $\alpha<\beta<1/2$
+and any sufficiently large fixed $\ell$ for Lemma~\ref{lem:rigid}
+with $a=\alpha/\beta$. We claim that
+\begin{equation}\label{eq:nozero}
+ \sum_{\substack{X^{\beta/\ell}<p\le X^{1/(2\ell)}\\P(p)<1/2}}\frac1p=o(1).
+\end{equation}
+If this failed, take a subsequence and let $Z$ consist of the displayed
+primes with reciprocal sum at least $\delta>0$.
+Choose $R$ so that any coloring with $|A|$ colors of the subsets
+of sizes $1,\ldots,\ell$ of an $R$-element set has an $\ell$-element
+subset on which the color depends only on cardinality. This follows
+by iterating the finite Ramsey theorem \cite[Theorem~B]{ramsey},
+choosing the required sizes backwards.
+
+Use Lemma~\ref{lem:select} with $u=\beta/\ell$, $v=1/(2\ell)$ and
+the tolerance in Lemma~\ref{lem:rigid}, decreased to at most $1/8$.
+Color each subset by a nearest level to $P$ of its product, resolving
+ties consistently. On the selected homogeneous $\ell$-set let
+$b_k$ be the level at size $k$, including $k=0$. The mean of $P$
+at each size is within $r$ of $b_k$. Lemma~\ref{lem:symm} with
+base integer one gives a polynomial of degree at most
+$\lfloor\alpha\ell/\beta\rfloor$ for these means.
+Lemma~\ref{lem:rigid} forces $b_0=b_1$. This contradicts
+$P(1)=1+o(1)$ and $P(p)<1/2$ on the singletons.
+
+By \eqref{eq:mertens}, the reciprocal mass of the entire band is
+$\log(1/(2\beta))+o(1)$. For every prime there, all completions
+$X/p<q\le2X/p$ satisfy $q>\sqrt X>p$ and $P(pq)=P(p)$.
+Using the primes with $P(p)\ge1/2$ yields a contribution to $S_X$ of
+at least
+\[
+ \frac12\log(1/(2\beta))-o(1)
+\]
+by the uniform prime number theorem and $e_X=o(1)$.
+Use arbitrarily many fixed disjoint bands, taking each new index
+larger than the preceding one divided by $2\beta$.
+There is no overlap of products since $p$ is the smaller prime factor.
+Sending $X$ to infinity after the choices gives $S_X\to\infty$.
+
+For the uniform assertion, suppose \eqref{eq:gap} fails with
+$\varepsilon=1/j$ along $X_j\to\infty$, $S_{X_j}\le M$ and
+$e_{X_j}<1/j$. Project the proposed levels to $[0,1]$, which
+only decreases distances, and pad to $h$ coordinates by repetition.
+Pass to a subsequence of these vectors converging in $[0,1]^h$.
+Let $A$ consist of the limiting coordinates. The maximum coordinate
+displacement plus $1/j$ is a tolerance $\eta_{X_j}\to0$ giving
+$J_{X_j}(A,\eta_{X_j})<1/j$. The fixed-set result contradicts
+$S_{X_j}\le M$.
+\end{proof}
+
+\subsection{A shorter argument for indicators}
+
+For $A=\{0,1\}$ one can bypass Lemma~\ref{lem:rigid} and use
+$\beta=\alpha$ on an infinite sequence of indices.
+Take $\ell+1$ prime. On any $\ell$ distinct primes of the band
+their product exceeds $X^\alpha$. Every divisor in $P$ therefore
+misses at least one of them or contributes nothing. Toggling a
+missing prime cancels its contribution to the alternating sum of
+$P$ over the subsets. Apply the selection argument above with
+$r=2^{-\ell}$, taking $\ell\ge3$. The resulting pattern satisfies
+\[
+ \left|\sum_{k=0}^\ell(-1)^k\binom{\ell}{k} b_k\right|<2^\ell r=1.
+\]
+This integer is zero. Since $(-1)^k\binom{\ell}{k}\equiv1$
+modulo $\ell+1$, the number of ones is a multiple of $\ell+1$.
+Thus all bits agree, which gives the same contradiction.
+This is the prime-grid argument of von zur Gathen and Roche
+\cite[Theorem~2.6]{gr}. The recent degree-deficit bound of Sun
+and Wang \cite{sw} addresses the more delicate case of arbitrary
+Boolean grid lengths.
+
+\subsection{A local consequence for semiprimes}
+
+There is also a sharper statement for a fixed band using the uniform
+grid result in \cite[Corollary~2]{few}. Suppose $e_X\to0$ and that
+$J_X(A_X,\eta_X)\to0$ for some $\eta_X\to0$ and nonempty
+$A_X\subset[0,1]$ of size at most $h$. For some $v_0=v_0(\alpha,h)>0$
+and all fixed $0<u<v\le v_0$,
+\begin{equation}\label{eq:bandlimit}
+ \frac{L}{X}\sum_{X^u<p\le X^v}\sum_{X/p<q\le2X/p}F_X(pq)
+          =\log\frac{v(1-u)}{u(1-v)}+o(1).
+\end{equation}
+
+To see this, fix $1<B<1/(2\alpha)$. For all small enough $t>0$,
+put $\ell=\lfloor1/(2Bt)\rfloor$ and $d=\lfloor\alpha/t\rfloor$.
+Then $d/\ell\le(1+2B\alpha)/2<1$ and the uniform theorem forces
+every degree-$\le d$ polynomial taking at most $h$ values on the
+grid to be constant. Take $v_0<1/2$ small enough for all $t\le v_0$.
+For fixed such $t$,
+\[
+       \sum_{X^t<p\le X^{Bt}}\frac{|P(p)-1|}p=o(1).
+\]
+Indeed, by Lemma~\ref{lem:transfer} the cost of clipping $P(p)$ to
+$[0,1]$ is $o(1)$ in this sum. If the claim fails, for some fixed
+$\xi>0$ the primes with $P(p)<1-\xi$ have positive reciprocal mass
+along a subsequence. Take converging level vectors as above. Apply
+the selection argument on this band with the limiting levels,
+using the positive distance of the nonconstant patterns from the
+polynomial space and tolerance less than $\xi/3$. This again
+contradicts the common color at sizes zero and one.
+
+Cover $[u,v]$ by finitely many intervals $[t,Bt]$. For the resulting
+primes the normalized total cost of replacing $F_X(pq)$ by one
+is at most $e_X+O(\sum_p |P(p)-1|/p)=o(1)$.
+The normalized count of $q$ for each $p$ is uniformly
+$(1+o(1))/(p(1-\log p/L))$. By partial summation the limiting
+integral is $\int_u^v \dd z/(z(1-z))$, proving \eqref{eq:bandlimit}.
+Here the exponents are fixed before $X$ tends to infinity.
+Theorem~\ref{thm:bits} itself uses only fixed-set rigidity.
+
+
+\section{An exact construction of matching order}\label{sec:upper}
+
+We give the construction for a general length parameter $0<c<1/2$,
+then take $c=\alpha$. It uses the separation of primes into bands in
+the Brun--Hooley sieve \cite[\S2]{ford} and a Chebyshev polynomial
+with prescribed zeros, as in Sherstov \cite[Lemma~4.4]{sherstov}.
+We give all estimates needed here.
+
+Let $Y=2X$. Define
+\[
+ M_0=\lceil(100/c)^2\rceil,\quad M_j=2^jM_0,\quad R_j=2M_j,\quad
+ z_j=Y^{1/M_j}\qquad(j\ge0).
+\]
+Let $K_j(n)$ count the distinct prime factors in $(z_{j+1},z_j]$.
+Write $T_d(\cos u)=\cos(du)$ and define
+\begin{align*}
+ d_{jr}&=\lceil\sqrt{R_j/r}\rceil,\qquad
+ a_{jr}=T_{d_{jr}}(1-2r/R_j),\\
+ Q_j(t)&=\prod_{r=1}^{j+1}
+ \left(\frac{T_{d_{jr}}(1-2t/R_j)-a_{jr}}{1-a_{jr}}\right)^2,
+ &P_i(n)&=\prod_{j\ge i}Q_j(K_j(n)).
+\end{align*}
+Only finitely many bands contain primes. We keep the starting index
+$i$ to allow interpolation between two weights in the next section.
+
+\begin{lemma}\label{lem:upper}
+For $1\le n\le Y$ we have $0\le P_0(n)\le P_i(n)\le1$, and
+$P_i(p)=1$ for primes $p>z_i$. There is an expansion
+\[
+ P_i(n)=\sum_{d\mid n}\beta_{i,d},\qquad
+ |\beta_{i,d}|\le\tau(d),\qquad
+ \beta_{i,d}=0\quad(d>Y^{3c/4}).
+\]
+Only squarefree $d$ have nonzero coefficients.
+For each fixed $c,i$ and all sufficiently large $Y$, the mean
+$g_i=\sum_d\beta_{i,d}/d$ satisfies, with absolute constants
+$C_1,C_2>0$,
+\begin{equation}\label{eq:upper}
+ C_1 M_i\le g_i\log Y\le C_2 M_i,\qquad
+ \sum_{n\in\Sx_X}P_i(n)=Xg_i+o(X/L).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $x=\sqrt{r/R_j}$ with $1\le r\le j+1$, then $x\le1/\sqrt8$ and
+\[
+ 2\le2d_{jr}\arcsin x\le\frac{2(1+x)}{\sqrt{1-x^2}}<3 .
+\]
+Hence $a_{jr}\in[-1,0]$. Each $Q_j$ lies in $[0,1]$ on $[0,R_j]$,
+equals one at zero and vanishes at $1,\ldots,j+1$.
+For $n\le Y$ we have $K_j(n)\le R_j$ by the sizes of the primes.
+The degrees $D_j$ satisfy
+\begin{align*}
+ D_j&=2\sum_{r=1}^{j+1}d_{jr}
+       \le4\sqrt{R_j(j+1)}+2(j+1)\le R_j,\\
+ \sum_{j\ge0}\frac{D_j}{M_j}
+    &\le \frac{4\sqrt{2/M_0}}{(1-2^{-1/2})^2}
+                              +\frac8{M_0}<\frac{3c}4 .
+\end{align*}
+Here we used $\sqrt{j+1}\le j+1$. In the Newton expansion
+$Q_j(t)=\sum_{r=0}^{D_j}u_{jr}\binom tr$, the coefficient
+$u_{jr}$ is the $r$th forward difference at zero, so
+$|u_{jr}|\le2^r$. A choice of $r$ prime factors from band $j$
+has product at most $z_j^r$. Since different bands are disjoint,
+the choices making up a given divisor are unique. This proves the
+claimed expansion and shows that $0\le Q_j(t)\le3^t$ at every
+nonnegative integer, including $t>R_j$.
+
+Select each prime $p\le z_i$ independently with probability $1/p$.
+The expected product of $Q_j$ evaluated at the selected counts is
+$g_i$, by the same subset expansion. In each band the expected count
+is bounded by an absolute constant $C_3$, by the reciprocal prime
+estimate following \eqref{eq:mertens}. Thus for the count $K$ in
+band $j$, the probability $v_j$ of selecting none is at least
+$\exp(-2C_3)$, and $\Prob(K=t)\le C_3^t/t!$ by counting $t$-subsets.
+The prescribed zeros give
+\[
+  1\le\frac{\E Q_j(K)}{v_j}
+       \le1+e^{2C_3}\sum_{t\ge j+2}\frac{(3C_3)^t}{t!}.
+\]
+The product of the upper bounds converges since the sum of the tails
+is finite. As $\prod_{j\ge i}v_j=\prod_{p\le z_i}(1-1/p)
+\asymp1/\log z_i$, this proves the estimate for $g_i$.
+
+Over all $X<n\le2X$, the expansion gives the sum $Xg_i$ with error
+$O(\sum_{d\le Y^{3c/4}}\tau(d))=O(Y^{3c/4}\log Y)$.
+To restrict to $\Sx_X$, first consider a prime factor
+$p\le(\log Y)^3$. For large $Y$ it belongs to a band $j\ge i$
+with
+$j\ge\log_2\log Y-O_c(\log\log\log Y)$.
+If $P_i(n)>0$, there must be at least $j+2$ distinct prime factors
+in that band. Summing the number of multiples of each such product
+bounds the count by $Y C_3^{j+2}/(j+2)!$ for this $j$. The sum over
+these bands is $o(Y/\log Y)$ by the factorial bound. This also
+removes even integers. The remaining integers with a square factor
+number at most $Y\sum_{p>(\log Y)^3}p^{-2}=O(Y/(\log Y)^3)$.
+Boundedness of $P_i$ finishes \eqref{eq:upper}.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:cost}]
+Use $c=\alpha$ and $F_X=P_0$ on $\Sx_X$. The coefficients with
+even index may be dropped on this domain.
+For $X\ge8$ we have $(2X)^{3\alpha/4}\le X^\alpha$.
+The primes of the interval exceed $z_0$ for large $X$.
+Equation~\eqref{eq:upper} gives $K_X\ll M_0\ll\alpha^{-2}$
+with absolute constants, and $e_X=0$.
+\end{proof}
+
+\subsection{Arbitrarily slowly growing level counts}
+
+\begin{proof}[Sufficiency in Corollary~\ref{cor:levels}]
+We first show that $P_0$ is positive at only $O_\alpha(X/L)$ points
+of the interval. This needs a support estimate, since positive values
+can be arbitrarily small. For an even integer $r\ge0$ set
+\[
+ B_r(k)=\sum_{s=0}^{r}(-1)^s\binom ks,\qquad
+ B_r(0)=1,\qquad B_r(k)=\binom{k-1}{r}\quad(k\ge1).
+\]
+By Pascal's identity, $0\le B_r(k)-\I_{\{k=0\}}\le\binom{k}{r+1}$.
+With $r_j=2\lfloor(j+1)/2\rfloor$, the zeros of $Q_j$ give
+\[
+     \I_{\{P_0(n)>0\}}\le\prod_{j\ge0}B_{r_j}(K_j(n)).
+\]
+The right side has divisor coefficients of absolute value at most
+one supported up to $Y^{4/M_0}$, since
+$\sum_{j\ge0}r_j/M_j\le4/M_0$. In the independent selection model
+of Lemma~\ref{lem:upper}, the mean of each factor is at most
+$v_j+C_3^{r_j+1}/(r_j+1)!$. As $v_j\ge e^{-2C_3}$, their product is
+$O(\prod v_j)=O_\alpha(1/L)$. The floor error is $O(Y^{4/M_0})$,
+which proves the support estimate. Put
+\[
+ F_X(n)=\frac{\lfloor(h_X-1)P_0(n)\rfloor}{h_X-1}
+\]
+for $h_X\ge2$. The prime values and zeros are unchanged. Taking
+$P=P_0$, we have $K_X=O_\alpha(1)$ and $e_X\ll_\alpha1/(h_X-1)$,
+as claimed.
+\end{proof}
+
+\section{Application to a fractional color}\label{sec:application}
+
+Here is the calculation relevant to the companion draft. Fix
+$1/2<b<1$ and set $c=(1-b)/16$. Use the preceding construction
+with $Y=2X$ a power of two. Choose a fixed $k>2C_2M_0$, then a fixed
+$s$ with $C_1 M_s>4k$. With $\Delta=P_s-P_0$ and $g=g_s-g_0$,
+consider the function on $\Sx_X$ given by
+\begin{equation}\label{eq:color}
+ F_X(n)=P_0(n)+\frac{k/\log n-g_0}{g}\,\Delta(n).
+\end{equation}
+This is the fractional weight of the color containing the primes,
+after division by $\log n$. For large $Y$ the coefficient of $\Delta$
+lies in $[0,1]$ by \eqref{eq:upper}, and $g\gg_{c,k}1/\log Y$.
+Both polynomials equal one at the primes in the interval.
+
+Replace $\log n$ in \eqref{eq:color} by $\log Y$, obtaining
+a divisor sum $P$ with fixed coefficients on this block and length
+at most $X^c$. The pointwise change is
+$O_{c,k}(\Delta(n)/\log Y)$. Since $\Delta\ge0$ and
+$\sum_{\Sx_X}\Delta(n)=Xg+o(X/L)\ll_{c,k,s}X/L$, we have $e_X=o(1)$.
+Also \eqref{eq:upper} gives $\sum_{\Sx_X} P(n)=kX/\log Y+o(X/L)$.
+Hence $K_X=k+o(1)$.
+
+More generally, whenever the mass tends to $k$ and an approximation
+as in \eqref{eq:definition} has length at most $X^{(1-b)/16}$ and
+$e_X=o(1)$, Theorem~\ref{thm:cost} forces
+\[
+               k\ge\max\left\{\frac{32}{1-b},
+                               \frac{256}{7(1-b)^2}\right\}.
+\]
+Taking $k$ just above $2C_2M_0$ attains this order in \eqref{eq:color}
+as $b\uparrow1$. The parameter $b$ enters this deduction solely through
+the prescribed divisor length. No such length restriction has been
+derived here from estimates for reflected sums.
+
+Rounding can preserve sums over intervals while changing individual
+values. Theorem~\ref{thm:bits} shows that a rounded set of bounded
+relative mass containing all the primes must incur a positive lower
+limit for the normalized absolute error in \eqref{eq:definition}.
+This leaves open the possibility of cancellation when errors are
+summed before taking absolute values. Neither theorem yields a lower
+bound for the number of representations of a given even integer as
+a sum of two primes.
+
+\paragraph{Related questions.}
+The companion paper \cite{exact} studies the smallest possible $S_X$
+under tighter error budgets, including exact representation.
+The positive direction of Corollary~\ref{cor:levels} permits
+a vanishing approximation error.
+
+\paragraph{AI assistance and verification.}
+OpenAI Codex was used in proof search, literature review, drafting,
+formalization and internal checks. The public
+\href{https://github.com/neibc/goldbach}{Lean project} proves
+Theorem~\ref{thm:bits} in \texttt{Goldbach.finite\_level\_gap}
+and \texttt{Goldbach.finite\_level\_divergence}. Its separate
+\texttt{indicator\_theorem} uses the prime-sized grid argument.
+The formal proofs select a good subset by a deterministic weighted
+Ramsey lemma. They prove the needed fixed-set rigidity by a three-prime
+argument recorded in \cite{few}. They use a natural divisor cutoff
+$D\le X^\alpha$, the prime number theorem in Mathlib, and real $X$.
+Theorem~\ref{thm:cost}, the sufficiency in Corollary~\ref{cor:levels}
+and \eqref{eq:bandlimit} are paper results. For the quadratic lower
+bound, \texttt{grid\_drop\_from\_bounds} checks the algebra after the
+oscillation and Chebyshev estimates. The finite loss budget and
+the numerical implication for $1/(7\alpha^2)$ are checked in
+\texttt{band\_partition\_budget} and \texttt{band\_cost\_constant}.
+These checks leave the prime estimates and averaging to the paper.
+For Lemma~\ref{lem:upper},
+Lean checks the bounded polynomials, the divisor expansion and the
+cutoffs $Y^{3c/4}$ and $X^c$ for $Y=2X$, $X\ge8$. The mean estimates
+remain on paper. These internal checks do not establish priority or
+replace external review.
+
+\begin{thebibliography}{99}
+\bibitem{cst}
+G.~Cohen, A.~Shpilka and A.~Tal,
+\href{https://doi.org/10.1007/s00493-015-2987-0}
+{On the degree of univariate polynomials over the integers},
+\emph{Combinatorica} \textbf{37} (2017), 419--464.
+\href{https://eccc.weizmann.ac.il/report/2011/002/download\#page=3}
+{ECCC TR11-002}, 2011.
+
+\bibitem{few}
+neibc, \href{https://github.com/neibc/goldbach/blob/main/papers/few-values.pdf}
+{\emph{Polynomials taking few values on consecutive integers}}.
+Working paper, 2027.
+
+\bibitem{exact}
+neibc, \href{https://github.com/neibc/goldbach/blob/main/papers/exact-covers.pdf}
+{\emph{Exact divisor sums on a dyadic interval}}. Working paper, 2027.
+
+\bibitem{sw}
+X.~Sun and C.~Wang,
+\href{https://arxiv.org/abs/2611.26446}{Degree lower bounds for
+symmetric Boolean functions: breaking the prime-gap barrier},
+arXiv:2611.26446, 2026.
+
+\bibitem{markov}
+\href{https://encyclopediaofmath.org/wiki/Markov-Bernstein-type_inequalities}
+{\emph{Markov--Bernstein-type inequalities}}.
+Encyclopedia of Mathematics, higher-derivative inequality of V.~A.~Markov.
+
+\bibitem{ns}
+N.~Nisan and M.~Szegedy,
+\href{https://web.vu.lt/mif/s.jukna/boolean/Nisan-Szegedy.pdf\#page=8}
+{On the degree of Boolean functions as real polynomials},
+\emph{Comput. Complexity} \textbf{4} (1994), 301--313.
+
+\bibitem{ford}
+K.~Ford, \href{https://ford126.web.illinois.edu/sieve2023.pdf\#page=16}
+{\emph{Sieve methods}}, lecture notes, University of Illinois, 2023, \S2.
+
+\bibitem{gr}
+J.~von zur Gathen and J.~R.~Roche,
+\href{https://cosec.bit.uni-bonn.de/fileadmin/user_upload/publications/pubs/gatroc97.pdf}
+{Polynomials with two values}, \emph{Combinatorica} \textbf{17}
+(1997), 345--362.
+
+\bibitem{gt}
+B.~Green and T.~Tao,
+\href{https://arxiv.org/pdf/0807.1736\#page=2}{The M\"obius function
+is strongly orthogonal to nilsequences},
+\emph{Ann. of Math.} (2) \textbf{175} (2012), 541--566.
+
+\bibitem{bv}
+K.~S.~Kedlaya,
+\href{https://kskedlaya.org/18.785/bombieri.pdf}
+{The Bombieri--Vinogradov theorem (statement)},
+MIT 18.785 lecture notes, 2007.
+
+\bibitem{ramsey}
+F.~P.~Ramsey, \href{https://doi.org/10.1112/plms/s2-30.1.264}
+{On a problem of formal logic}, \emph{Proc. London Math. Soc.} (2)
+\textbf{30} (1930), 264--286.
+
+\bibitem{sherstov}
+A.~A.~Sherstov, \href{https://doi.org/10.1137/19M1278831}
+{Algorithmic polynomials}, \emph{SIAM J. Comput.} \textbf{49}
+(2020), 1173--1231.
+\end{thebibliography}
+\end{document}

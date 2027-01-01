@@ -1,0 +1,666 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in,top=.94in,bottom=1.04in,headheight=15pt,headsep=19pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[unicode,pdfencoding=auto]{hyperref}
+\definecolor{ink}{HTML}{163856}
+\definecolor{ocean}{HTML}{05655F}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ocean,urlcolor=ocean,
+  pdftitle={Prime gaps and the rank of a divisibility matrix},
+  pdfauthor={neibc},pdfsubject={Working paper in analytic number theory}}
+\renewcommand{\sectionmark}[1]{}
+\makeatletter
+\def\ps@research{\let\@oddfoot\@empty\let\@evenfoot\@empty
+  \def\@oddhead{\small\color{ink}\sffamily Goldbach\enspace/\enspace Research note\hfill
+  \normalfont\small\textit{Prime gaps and divisibility}\qquad\thepage}\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{research}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Sx}{\mathcal S}
+\newcommand{\Dc}{\mathcal D}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\I}{1}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\setlength{\parskip}{2.5pt plus 1pt minus 1pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.7em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{ocean}\sffamily\bfseries WORKING PAPER \hfill 2 JANUARY 2027}
+\par\smallskip\noindent{\color{ink}\rule{\linewidth}{1.3pt}}
+\begin{flushleft}
+{\fontsize{24}{28}\selectfont\bfseries\color{ink}
+Prime gaps and the rank of\\[3pt] a divisibility matrix\par}
+\medskip
+{\large\href{https://github.com/neibc/goldbach}{neibc}}\quad
+{\small AI-assisted research draft \enspace$\cdot$\enspace Partial Lean 4 verification}
+\end{flushleft}
+
+
+
+\begin{abstract}
+Consider the matrix with entries $\I_{d\mid n}$, with rows and
+columns restricted to odd squarefree integers in $(X,2X]$ and
+$[1,D]$, respectively. For every fixed $\eps>0$ and all sufficiently
+large $X$ it has an integer left inverse whenever
+$D\le X/(\log X)^{20/19+\eps}$.
+The proof eliminates the largest prime in the support of a relation.
+Successive eliminations use distinct gaps between consecutive primes.
+This makes a theorem of Jia on primes in almost all short intervals
+applicable to every column. For any $X/D$ tending to infinity we
+bound the number of columns that must be discarded to obtain an
+integer left inverse. We also count zero columns, including the
+additional cost of blocking composite multiples. The results hold
+with any fixed ratio greater than one in place of two.
+\end{abstract}
+
+\section{The recovery problem}
+
+Let $\rho>1$, $1\le D\le X$ and put
+\[
+ \Sx=\{n\in(X,\rho X]: n\text{ odd and squarefree}\},\qquad
+ \Dc=\{d\in[1,D]: d\text{ odd and squarefree}\}.
+\]
+We study the integer matrix
+\[
+ M=M_\rho(X,D)=(\I_{d\mid n})_{n\in\Sx,\,d\in\Dc}.
+\]
+Equivalently, one observes a divisor sum $A(n)=\sum_{d\mid n}a_d$
+on $\Sx$ and wants to recover the coefficients, which vanish off
+$\Dc$. An integer left inverse recovers every $a_d$ by addition and
+subtraction of observed values. In particular, the coefficients may
+lie in any abelian group. All logarithms are natural and $L=\log X$.
+
+\begin{theorem}[Recovery]\label{th:main}
+Fix $\rho>1$ and $\eps>0$. For all sufficiently large real $X$,
+if
+\begin{equation}\label{eq:length}
+ 1\le D\le \frac{X}{L^{20/19+\eps}},
+\end{equation}
+then $M_\rho(X,D)$ has an integer left inverse.
+More generally, with $Y=X/D$ sufficiently large in terms of $\rho$
+and $\eps$, an integer left inverse exists after discarding at most
+\begin{equation}\label{eq:almost}
+        D\exp\big(-Y^{19/20-\eps}\log Y\big)
+\end{equation}
+columns.
+\end{theorem}
+
+Thus \eqref{eq:almost} also bounds the column rank deficiency over
+every field. At $D=X/(cL)$ for fixed $c>0$ the fraction lost is
+smaller than any fixed negative power of $L$ when $0<\eps<19/20$.
+Here $|\Dc|\gg D$ follows by excluding at most
+$D\sum_{m\ge3}m^{-2}<D/2$ nonsquarefree odd integers from the
+odd candidates.
+
+If the rows included the whole indexing set $\Dc$, ordering the
+divisors by size would give a unit triangular submatrix directly.
+Here every observation is above the cutoff. In the companion draft
+\cite[Section~8]{exact}, for $\rho=2$, a supply of primes in
+\emph{every} suitable short interval gives full real column rank up
+to $D=X/(C(L/\log L)^{40/19})$ for a sufficiently large constant $C$.
+The proof here is independent of that criterion. A finite test in
+Section~\ref{sec:finite} asks for one prime after accounting for a
+sum of distinct logarithmic gaps. Section~\ref{sec:analytic} bounds
+that sum uniformly using a short-interval theorem of Jia \cite{jia}.
+
+For comparison, on the complete families of $j$-subsets and
+$(j+1)$-subsets of a $v$-set, the inclusion matrix with the larger
+sets as rows has full real column rank for $v\ge2j+1$
+\cite[Corollary~1]{gottlieb}. Its integral diagonal form is given,
+up to transposition, by Wilson \cite[Theorem~2]{wilson}.
+The constant vector gives a kernel in any prime characteristic
+dividing $j+1$. In our argument both the support of a relation and
+the range of tested rows are constrained by products. We order the
+prime factors to produce integer row combinations with unit pivots.
+
+There is a separate obstruction from columns without a single
+nonzero entry. Write $Y=X/D$ and $\vartheta(v)=\sum_{p\le v}\log p$,
+where $p$ runs over primes. For large $Y$ put
+\begin{equation}\label{eq:Phi}
+ \Phi_\rho(Y)=\inf_{u\ge Y}
+ \big(\log u+\vartheta(\rho u)-\vartheta(u)+\sqrt{\rho u}\big).
+\end{equation}
+
+\begin{theorem}[Zero columns]\label{th:zero}
+Fix $\rho>1$ and $A>0$. Write $E(Y)=\sqrt Y/(\log Y)^A$ and
+let $N_0$ count the zero columns of $M$. There is a constant
+$C=C_{\rho,A}>0$ such that for all sufficiently large $Y=X/D$,
+\begin{align}
+   N_0 &\le \exp\big(L-\Phi_\rho(Y)+C E(Y)\big),\label{eq:upper}\\
+   N_0 &\ge \exp\big(L-\Phi_\rho(Y)-C E(Y)\big)
+         \qquad\big(L\ge\Phi_\rho(Y)+C E(Y)\big).\label{eq:lower}
+\end{align}
+In particular, with $v_+=\max(v,0)$,
+\[
+   \log(1+N_0)=\big(L-\Phi_\rho(Y)\big)_++O_{\rho,A}(E(Y)).
+\]
+\end{theorem}
+
+For fixed $c>0$ and $D=X/(cL)$, we obtain
+$N_0=X^{1-c(\rho-1)+o(1)}$ if $c<1/(\rho-1)$, and $N_0=0$
+for all large $X$ if $c>1/(\rho-1)$.
+The term $\sqrt{\rho u}$ in \eqref{eq:Phi}
+comes from products of two primes. We retain the actual prime sum
+in this formula. Replacing it by its leading asymptotic could
+conceal the cost of the composite multiples. The absence of zero
+columns alone gives no rank assertion here.
+
+\section{A finite criterion}\label{sec:finite}
+
+For this section only, let $Y\ge2$ be an arbitrary parameter.
+Write $\Pp=\{p\text{ prime}:p>Y\}$ and, for finite
+$V\subset\Pp$, write $q_V=\prod_{v\in V}v$ with $q_\varnothing=1$.
+For each $x\in\Pp$ choose a prime $s(x)>x$.
+Factor $d\in\Dc$ uniquely as
+\[
+ d=r(d)q_{I(d)},\qquad I(d)=\{p\in\Pp:p\mid d\},
+ \qquad h(d)=\prod_{x\in I(d)}\frac{s(x)}x.
+\]
+Order the columns by increasing $r(d)$, then by increasing $|I(d)|$.
+Break the remaining ties by listing $I(d)$ in decreasing order and
+placing the lexicographically larger lists first.
+
+\begin{theorem}[Prime test]\label{th:test}
+Suppose that for every $d\in\Dc$ there is a prime $p>Y$ satisfying
+\begin{equation}\label{eq:test}
+       \frac Xd < p \le \frac{\rho X}{d h(d)}.
+\end{equation}
+Then $Ma=0$ implies $a=0$ for coefficients in any additive
+commutative monoid. Moreover there is an integer matrix $C$ such
+that $CM$ is lower triangular with every diagonal entry equal to
+one, and
+\begin{equation}\label{eq:norm}
+        \sum_{n\in\Sx}|C_{d,n}|\le 2^{|I(d)|}
+        \qquad(d\in\Dc).
+\end{equation}
+In particular $(CM)^{-1}C$ is an integer left inverse of $M$.
+\end{theorem}
+
+\paragraph{Fixed power cutoffs.}
+To illustrate the test, take fixed $0<\gamma<1$ and
+$D\le X^\gamma$. Put $u=(1-\gamma)/2$, $Y=X^u$, and choose
+an integer $K$ with $uK>\gamma$ and a number $t>1$ with
+$t^K\le\rho$. Each $d\le D$ has fewer than $K$ prime factors
+above $Y$. For large $X$ the prime number theorem gives a prime
+in $(v,tv]$ for every $v\ge Y$. Choose $s(x)$ in $(x,tx]$
+and take $p$ in $(X/d,tX/d]$, where $X/d\ge X^{2u}>Y$.
+Then $h(d)\le t^{K-1}$, so \eqref{eq:test} holds.
+This proves integer left inversion at every fixed power cutoff
+without a quantitative short-interval theorem.
+
+No coprimality condition is imposed on $p$ and $d$ in
+\eqref{eq:test}. We prove this point explicitly.
+For a function $b$ on the $k$-subsets of $\Pp$, define
+\[
+        (\partial b)(V)=\sum_{v\in V}b(V\setminus\{v\})
+              \qquad (|V|=k+1).
+\]
+All sums in the next lemma are finite.
+
+\begin{lemma}[Removing one prime]\label{lem:remove}
+Let $k\ge1$, $T,U>0$, $x\in\Pp$, and $y=s(x)$.
+Suppose $b$ takes values in an additive commutative monoid
+and $b(J)=0$ whenever $J$ contains a prime greater than $x$.
+On the $(k-1)$-subsets put
+\[
+ b'(J)=\begin{cases}
+ b(J\cup\{x\}) & x\notin J,\\
+ 0 & x\in J.
+ \end{cases}
+\]
+If $\partial b$ vanishes on $T<q_W\le U$, then $\partial b'$
+vanishes on $T/x<q_V\le U/y$. For values in an abelian group,
+each $\partial b'(V)$ in this latter range is a signed sum of at
+most two $\partial b(W)$ in the former range, even without the
+vanishing hypothesis on $\partial b$.
+\end{lemma}
+\begin{proof}
+Fix $|V|=k$ in the indicated range. If $y\in V$, then $b(V)=0$.
+Otherwise $T<yq_V\le U$ and
+$b(V)=(\partial b)(V\cup\{y\})$, since every other term contains $y$.
+Thus $b(V)$ is zero under the vanishing hypothesis. If $x\in V$,
+only the deletion of $x$ contributes to $\partial b'(V)$ and the
+result is $b(V)$. If $x\notin V$, then $T<xq_V\le U$ and
+\[
+       (\partial b')(V)+b(V)=(\partial b)(V\cup\{x\}).
+\]
+This proves the vanishing claim without cancellation. For the
+signed sum, substitute the expression for $b(V)$ and subtract.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:test}]
+Fix a column $d$ and suppose all earlier coefficients are zero.
+As before set $a_m=0$ for $m\notin\Dc$. Write
+$r=r(d)$ and $I(d)=\{x_1>\cdots>x_j\}$. Start with
+\[
+ b_0(J)=a_{r q_J}\quad(|J|=j),\qquad
+ T_0=X/r,\qquad U_0=\rho X/r.
+\]
+For $|W|=j+1$ with $T_0<q_W\le U_0$, the number $n=rq_W$
+belongs to $\Sx$. Every divisor of $n$ whose part supported
+on primes at most $Y$ is a proper divisor of $r$ contributes
+zero. The same holds when that part is $r$ and fewer than $j$
+large primes occur. The term $n$ itself is beyond $D$. Consequently
+\begin{equation}\label{eq:start}
+           (\partial b_0)(W)=A(rq_W).
+\end{equation}
+
+At step $i=1,\ldots,j$, form $b_i$ from $b_{i-1}$ by
+Lemma~\ref{lem:remove} with $x=x_i$, and put
+\[
+       T_i=T_{i-1}/x_i,\qquad U_i=U_{i-1}/s(x_i).
+\]
+Indeed, for $B=\{x_1,\ldots,x_{i-1}\}$, the value $b_{i-1}(J)$
+is zero if $J$ meets $B$, and otherwise equals $a_{r q_{B\cup J}}$.
+If $J$ contains a prime greater than $x_i$ and misses $B$, the
+decreasing list for $B\cup J$ is lexicographically larger than
+that for $I(d)$. The coefficient is thus either earlier or outside
+the cutoff. This proves the support hypothesis at each step.
+
+At the end $T_j=X/d$ and $U_j=\rho X/(d h(d))$. The singleton
+$\{p\}$ from \eqref{eq:test} gives
+\[
+                 (\partial b_j)(\{p\})=b_j(\varnothing)=a_d .
+\]
+This also handles $j=0$. If $Ma=0$, equation~\eqref{eq:start}
+and the lemma give $a_d=0$. Induction in the column order proves
+the monoid assertion.
+
+For the integer assertion, work for this $d$ in the free abelian
+group $\Z^{\Dc}$ modulo the span of the earlier coordinate vectors.
+Take each $a_m$, $m\in\Dc$, to be the image of its coordinate vector.
+Then $A(n)$ is the image of row $n$ of $M$. Starting at the
+singleton and using the signed sum statement $j$ times expresses
+$a_d$ as a signed sum of at most $2^j$ such images. Lifting this
+combination gives row $d$ of $C$ with \eqref{eq:norm}, and row $d$
+of $CM$ differs from the $d$th coordinate vector only at earlier
+columns. A lower unit triangular integer matrix has an integer
+inverse.
+\end{proof}
+
+The same conclusions hold for any subfamily of columns satisfying
+\eqref{eq:test}, without imposing a test on the others. Extend the
+coefficients by zero on all discarded columns and run the proof in
+the induced order. For the signed sums take the free abelian group
+on just the retained columns.
+
+\begin{remark}
+At $X=24$, $\rho=2$, $D=5$, $Y=3$, take $s(5)=7$.
+The primes $29,11,5$ pass the test for $d=1,3,5$, respectively.
+Although $5\cdot5$ is inadmissible, the lemma uses $5\cdot7$
+for the last column. In general all sets remain subsets of the
+same $\Pp$ throughout. A prime used as $s(x)$ may itself be a prime
+removed earlier.
+\end{remark}
+
+The bound \eqref{eq:norm} applies before inverting the triangular
+matrix. It gives no corresponding bound for the norm of the left
+inverse. The monoid assertion concerns the preimage of zero.
+Subtraction in the recovery formula requires group coefficients.
+
+\section{From exceptional intervals to full rank}\label{sec:analytic}
+
+We use the prime number theorem in the forms
+\begin{equation}\label{eq:pnt}
+ \vartheta(v)=v+O_H(v/\log^H v),\qquad
+ \pi(v)=\operatorname{Li}(v)+O_H(v/\log^H v)
+\end{equation}
+for every fixed $H>0$, with $\operatorname{Li}(v)=\int_2^v\dd t/\log t$.
+For example, the modulus-one case of \cite[Theorem~1]{pnt} gives
+the corresponding estimate for the von Mangoldt sum. Removing prime
+powers of exponent at least two costs $O(\sqrt v\log^2 v)$, and
+partial summation gives the second estimate.
+
+Henceforth $Y=X/D$ and $s(x)=x^+$ is the next prime after $x$.
+Fix $0<\theta<1$ and $B>1$. Assume that, for all sufficiently large
+$Z$, all but $O(Z/\log^B Z)$ integers $n\in(Z,2Z)$ have a prime in
+$[n,n+n^\theta]$. The same argument works if the hypothesis uses
+$[n-n^\theta,n]$ throughout.
+
+\begin{lemma}[Sum of gaps]\label{lem:gap}
+Under this hypothesis, uniformly in $d\in\Dc$ for $Y$ large,
+\begin{equation}\label{eq:gaps}
+       \log h(d)
+         \le \frac{4 L}{Y^{1-\theta}\log Y}
+              +O\big((\log Y)^{1-B}\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $G(x)=x^+-x$. There are at most $L/\log Y$ primes in $I(d)$.
+For those with $G(x)\le4x^\theta$ use
+$\log(x^+/x)\le G(x)/x\le4Y^{\theta-1}$.
+
+For the rest, \eqref{eq:pnt} gives $x^+\le2x$ for large $Y$.
+Every integer $n$ with $x<n\le x+G(x)/2$ is exceptional for the
+forward interval. Indeed, $n^\theta\le2x^\theta<G(x)/2$.
+For the backward interval use $x+G(x)/2\le n<x^+$ instead.
+Either choice gives a set $E_x$ of $G(x)/2$ integers and
+\[
+        \log(x^+/x)\le G(x)/x\le4\sum_{n\in E_x}\frac1n.
+\]
+These sets are disjoint for distinct $x$, as they lie strictly
+between consecutive primes. Summing over all exceptional $n>Y$
+and splitting at $2^iY$ bounds this contribution by
+\[
+     O\left(\frac1Y+\sum_{i\ge0}\frac1{(\log Y+i\log2)^B}\right)
+        =O\big((\log Y)^{1-B}\big).
+\]
+The first term accounts for possible integer endpoints.
+\end{proof}
+
+\begin{corollary}\label{cor:general}
+Under the same hypothesis, for fixed $\rho>1$, some sufficiently
+large constant $C$ and all large $X$, the conclusion of
+Theorem~\ref{th:test} holds if
+\[
+        Y\ge C\left(\frac L{\log L}\right)^{1/(1-\theta)} .
+\]
+\end{corollary}
+\begin{proof}
+At the lower endpoint the first term in \eqref{eq:gaps} tends to
+$4(1-\theta)C^{-(1-\theta)}$ and it decreases as $Y$ increases.
+Choose $C$ so that $\log h(d)\le\tfrac12\log\rho$ for all $d$
+and large $X$. By \eqref{eq:pnt} every interval $(u,\sqrt\rho\,u]$
+with $u\ge Y$ then contains a prime. Taking $u=X/d$ gives
+\eqref{eq:test}.
+\end{proof}
+
+\begin{proposition}[Number of failed tests]\label{prop:fail}
+Under the hypothesis of Lemma~\ref{lem:gap}, for all sufficiently
+large $Y$, at most
+\begin{equation}\label{eq:exceptional}
+        D\exp\left(-\frac{\log\rho}{16}Y^{1-\theta}\log Y\right)
+\end{equation}
+columns fail \eqref{eq:test}.
+\end{proposition}
+\begin{proof}
+For primes $x>Y$ put $g(x)=\log(x^+/x)$ if $x^+-x\le4x^\theta$
+and $g(x)=0$ otherwise. Write $f(d)=\sum_{x\in I(d)}g(x)$ and
+$b=4Y^{\theta-1}$. We have $0\le g(x)\le b$ and
+\[
+    \sum_{x>Y}\frac{g(x)}x
+       \le 2\sum_{x>Y}\left(\frac1x-\frac1{x^+}\right)
+       \le\frac2Y ,
+\]
+where the sums are over primes. This uses $x^+\le2x$.
+The omitted large gaps contribute $o(1)$ to $\log h(d)$
+uniformly by the proof of Lemma~\ref{lem:gap}. If
+$f(d)\le\tfrac12\log\rho$, then $h(d)\le\rho^{3/4}$ for large
+$Y$ and \eqref{eq:pnt} gives a prime in
+$(X/d,\rho^{1/4}X/d]$. Hence a failed test requires $f(d)>\tfrac12\log\rho$.
+
+For $\lambda>0$ expand the finite product defining $e^{\lambda f(d)}$
+as a sum over divisors, using factors
+$1+(e^{\lambda g(x)}-1)$. A product $m$ of distinct primes divides
+at most $D/m$ candidates. All terms are nonnegative, so
+\[
+ \frac1D\sum_{d\in\Dc}e^{\lambda f(d)}
+ \le\prod_{Y<x\le D}\left(1+\frac{e^{\lambda g(x)}-1}{x}\right)
+ \le\exp\left(\frac{2(e^{\lambda b}-1)}{bY}\right).
+\]
+The last inequality uses convexity on $[0,b]$ and the telescoping
+bound. Take $\lambda=(\log Y)/b$. The number of failed tests is
+at most
+\[
+      D\exp\left(\frac{2-\tfrac12\log\rho\log Y}{b}\right),
+\]
+which gives \eqref{eq:exceptional}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Jia \cite[p.~21, Theorem]{jia} gives the forward hypothesis
+for $\theta=1/20+\eta$ with any sufficiently small fixed $\eta>0$
+and any sufficiently large fixed $B$. Choose $\eta<\eps$ so that
+$1/(1-\theta)<20/19+\eps$ and apply Corollary~\ref{cor:general}.
+For \eqref{eq:almost} apply Proposition~\ref{prop:fail} and
+retain all columns passing the test. The constant $\log\rho/16$
+is absorbed since $Y^{\eps-\eta}\to\infty$.
+\end{proof}
+
+\begin{remark}
+If one assumes the backward estimate stated in the working paper
+of Li \cite[Theorem~1.1]{li} for $\theta=1/24+\eta$, the identical
+argument gives $24/23+\eps$ in \eqref{eq:length}. We record this
+implication separately. Theorem~\ref{th:main} uses only the
+published short-interval result of Jia.
+\end{remark}
+
+\section{The cost of a zero column}\label{sec:cost}
+
+For large real $u$, let $\mathcal B_\rho(u)$ be the least $\log r$
+over odd squarefree integers $r$ satisfying
+\[
+       \gcd(m,r)>1\qquad
+       \text{for every odd squarefree }m\in(u,\rho u].
+\]
+For the column $d$ take $u=X/d$. Its possible rows are precisely
+$dm$ for the $m$ in this display with $\gcd(m,d)=1$. This explains
+the condition on $r$.
+
+\begin{proposition}\label{prop:block}
+For fixed $\rho>1$ and $A>0$,
+\begin{equation}\label{eq:block}
+       \mathcal B_\rho(u)=
+        \vartheta(\rho u)-\vartheta(u)+\sqrt{\rho u}
+            +O_{\rho,A}\!\left(\frac{\sqrt u}{(\log u)^A}\right).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Put $z=\sqrt{\rho u}$. Every prime in $(u,\rho u]$ must divide
+$r$. Including also all odd primes up to $z$ suffices, since each
+composite in the interval has a prime factor at most $z$. This gives
+the upper bound by \eqref{eq:pnt}.
+
+For the lower bound we pair distinct primes $p\le z$ with distinct
+primes $q$ in $(z,u)$ so that $u<pq\le\rho u$. These pairs force
+disjoint additional choices of prime divisors of $r$, each costing
+at least $\log p$. We construct enough pairs to account for
+$z+O_{\rho,A}(z/(\log z)^A)$ in total.
+
+Choose a fixed integer $k>A+1$ and set
+$N=\lceil(\log z)^k\rceil$, $w=1/N$. Fix an integer $m_0\ge2$
+with $(\rho-1)m_0>2$. For $m_0+1\le i\le N-1$, write
+$b=iw$, $a=b-w$ and pair the primes in
+\begin{equation}\label{eq:match}
+        (az,bz]\qquad\text{with primes in}\qquad
+        \left(\frac z{b+w},\frac z b\right].
+\end{equation}
+The intervals on the right are disjoint and lie in $(z,u)$ for
+large $u$, since $z/w=o(u)$. The product of any such choice
+exceeds $z^2 a/(b+w)>z^2/\rho=u$ and is at most $z^2$.
+
+It remains to verify that the right interval always has enough
+primes. Every endpoint lies in $[wz,z/w]$. By \eqref{eq:pnt},
+the count on the right minus that on the left is at least
+\[
+ zw\left(\frac1{b(b+w)\log(z/b)}-\frac1{\log(za)}\right)
+      -O_H\big(z(\log z)^{k-H}\big).
+\]
+The numerator of the difference in parentheses over a common
+denominator equals
+\[
+    (1-b(b+w))\log z+\log a+b(b+w)\log b .
+\]
+For $b\le1/2$ this is $\gg\log z$ since $a\ge w$.
+For $b>1/2$ the last two terms are $O(1-b+w)=O(1-b)$, and
+$1-b(b+w)\ge1-b\ge w$. Thus the numerator is always
+$\gg w\log z$ and the denominator is $O(\log^2 z)$.
+The main term is $\gg zw^2/\log z$, so $H>3k+2$ suffices.
+
+All the primes in the pairs are distinct and smaller than $u$.
+The required additional cost is therefore at least
+\[
+      \vartheta((1-w)z)-\vartheta(m_0wz)
+               =z+O_{\rho,A}\big(z/(\log z)^A\big),
+\]
+again by \eqref{eq:pnt}. This proves \eqref{eq:block}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:zero}]
+Put $F(u)=\log u+\vartheta(\rho u)-\vartheta(u)+\sqrt{\rho u}$.
+By \eqref{eq:pnt}, $F(u)\sim(\rho-1)u$ and
+$\Phi_\rho(Y)\sim(\rho-1)Y$.
+
+\smallskip\noindent\emph{Upper bound.}
+Group the zero columns by $u=X/d\in[t,t+1)$, with
+$t=Y+j$ for integers $j\ge0$. Every such $d$ is at most $X/t$
+and shares a prime factor with every odd squarefree
+$m\in(t+1,\rho t]$. In particular $d$ is divisible by the product
+of all primes in this interval. If $t>2Y$ this product is at least
+$\exp(\tfrac34(\rho-1)t)$ by \eqref{eq:pnt}. Summing the resulting
+geometric bound for the number of multiples over $t>2Y$ gives
+$O_\rho(X\exp(-\tfrac32(\rho-1)Y))$.
+
+For $t\le2Y$ use the intervals of \eqref{eq:match} with
+$z=\sqrt{\rho t}$. Choose $m_0$ as in Proposition~\ref{prop:block}.
+The lower bound on the product of any left and right primes in
+the same pair of intervals is
+\[
+          z^2\frac a{b+w}\ge \rho t\,\frac{m_0}{m_0+2}>t+1
+\]
+for large $Y$. Thus \emph{every} pair of primes across these intervals
+must be met by $d$. For each index $i$ either all primes on the left
+or all primes on the right must divide $d$, since otherwise two
+omitted primes give a multiplier coprime to $d$.
+
+There are at most $2^N$ choices of sides. All chosen primes are
+distinct, below $t$, and disjoint from the mandatory primes in
+$(t+1,\rho t]$. The right side has at least as many primes as the
+left and each is larger. Consequently for every choice the product
+$R$ of the chosen and mandatory primes satisfies
+\begin{align*}
+  \log R
+    &\ge\vartheta(\rho t)-\vartheta(t+1)
+        +\vartheta((1-w)z)-\vartheta(m_0wz)\\
+    &\ge F(t)-\log t-O_{\rho,A}(E(Y)).
+\end{align*}
+Each choice accounts for at most $X/(tR)$ columns. Since
+$N=O((\log Y)^k)=o(E(Y))$ and there are $O(Y)$ values of
+$t\le2Y$, this proves \eqref{eq:upper}, including the smaller
+contribution of $t>2Y$.
+
+\smallskip\noindent\emph{Lower bound.}
+Choose $u\ge Y$ with $F(u)\le\Phi_\rho(Y)+1$, so $u\le2Y$ for
+large $Y$. Let $H=\rho(u+1)$ and take $r$ to be the product of
+all odd primes up to $\sqrt H$ and all primes in $(u,H]$.
+Every odd squarefree $m\in(u,H]$ shares a prime with $r$.
+Extending the upper endpoint from $\rho u$ to $H$ costs
+$O_\rho(\log Y)$ in the prime sum. Hence
+\[
+          \log(ur)\le F(u)+O_{\rho,A}(E(Y)).
+\]
+If $L\ge\Phi_\rho(Y)+C E(Y)$ with $C$ sufficiently large,
+$Z=X/(ur)$ satisfies $\log Z\ge E(Y)$.
+For every squarefree $q$ with
+\begin{equation}\label{eq:manyq}
+       \frac{Zu}{u+1}<q\le Z,\qquad
+       \gcd(q,P)=1,\qquad P=\prod_{p\le H}p ,
+\end{equation}
+$d=rq$ is odd and squarefree, $d\le X/u\le D$ and $u\le X/d<u+1$.
+Every odd squarefree $m\in(X/d,\rho X/d]$ shares a prime with $r$.
+Thus these $q$ give distinct zero columns.
+
+We show that \eqref{eq:manyq} has $\gg_\rho Z/Y^3$ solutions.
+If $\log Z\le Y^2$ use primes $q$. The interval in
+\eqref{eq:manyq} has length $Z/(u+1)$ and lies above $H$ for
+large $Y$.
+The logarithmic integral over the interval is
+$\gg Z/(Y\log Z)$ and the error in \eqref{eq:pnt} with exponent
+four is smaller since $Y/\log^3 Z=o(1)$.
+
+If $\log Z>Y^2$ count all squarefree $q$ in \eqref{eq:manyq}.
+Let $\mu$ be the M\"obius function and $\omega(P)$ the number of
+distinct prime divisors of $P$. Inserting
+$\mu^2(q)=\sum_{a^2\mid q}\mu(a)$, the count is
+\[
+ \sum_{\substack{a\le\sqrt Z\\(a,P)=1}}
+ \mu(a)\left(\frac{Z}{(u+1)a^2}\frac{\varphi(P)}P
+                    +O(2^{\omega(P)})\right)
+ =
+ \frac Z{u+1}\frac{\varphi(P)}P
+ \prod_{p\nmid P}(1-p^{-2})
+      +O\big(2^{\omega(P)}\sqrt Z\big).
+\]
+Here inclusion-exclusion gives the first error and completing the
+sum on $a$ adds $O(\sqrt Z)$. The product is at least
+$\prod_{m\ge2}(1-m^{-2})=1/2$ and
+$\varphi(P)/P\ge\prod_{2\le m\le H}(1-1/m)\ge1/H$.
+Since $\omega(P)\le H=O_\rho(Y)$, the count is $\gg_\rho Z/Y^2$.
+
+In either case $\log N_0\ge\log Z-O_\rho(\log Y)$, giving
+\eqref{eq:lower} after enlarging $C$. The assertion for
+$\log(1+N_0)$ follows from both bounds, including the range
+$|L-\Phi_\rho(Y)|\le C E(Y)$.
+\end{proof}
+
+The gap between the sufficient range of Theorem~\ref{th:main}
+and the obstruction in Theorem~\ref{th:zero} remains open here.
+In particular, the second theorem locates a specific obstruction,
+without excluding dependencies involving several nonzero columns.
+
+\paragraph{Provenance and verification.}
+OpenAI Codex assisted with proof search, literature comparison,
+writing, checks and formalization. The
+\href{https://github.com/neibc/goldbach/tree/main/Goldbach}{Lean project}
+verifies the monoid implication of Theorem~\ref{th:test} in
+\texttt{divisor\_recovery\_gaps}. Applying it in the quotient by the
+integer span of the rows gives \texttt{integer\_inverse\_of\_gaps}.
+The fixed power application above is formalized in
+\texttt{integer\_inverse\_at\_power}, including the use of the
+prime number theorem. The explicit triangular construction with
+\eqref{eq:norm} and the quantitative results of
+Theorems~\ref{th:main} and~\ref{th:zero} are paper proofs.
+There has been no independent expert review or determination
+of priority. These one-variable
+recovery results do not establish a representation of even
+integers as sums of primes.
+
+\begin{thebibliography}{99}\small
+\bibitem{gottlieb}
+D.~H.~Gottlieb,
+\href{https://www.math.purdue.edu/~gottlieb/Bibliography/Incidence.pdf}
+{\emph{A certain class of incidence matrices}}.
+Proceedings of the American Mathematical Society \textbf{17} (1966),
+1233--1237.
+
+\bibitem{jia}
+C.~Jia,
+\href{https://matwbn.icm.edu.pl/ksiazki/aa/aa76/aa7613.pdf}
+{\emph{Almost all short intervals containing prime numbers}}.
+Acta Arithmetica \textbf{76} (1996), 21--84.
+\href{https://doi.org/10.4064/aa-76-1-21-84}{DOI 10.4064/aa-76-1-21-84}.
+
+\bibitem{pnt}
+K.~S.~Kedlaya,
+\href{https://kskedlaya.org/18.785/bombieri.pdf}
+{\emph{The Bombieri--Vinogradov theorem (statement)}}.
+MIT 18.785 lecture notes, Spring 2007.
+
+\bibitem{li}
+R.~Li,
+\href{https://runbolicarey.com/assets/downloads/Primes_in_almost_all_short_intervals_III.pdf}
+{\emph{Primes in almost all short intervals III}}.
+\href{https://doi.org/10.33774/coe-2026-cvr4f}
+{Working paper, version 1, 9 November 2026}.
+
+\bibitem{exact}
+neibc, \emph{Exact divisor sums on a dyadic interval}.
+Companion working paper, 2027, Section~8.
+
+\bibitem{wilson}
+R.~M.~Wilson,
+\href{https://www.sciencedirect.com/science/article/pii/S0195669813800467/pdf}
+{\emph{A diagonal form for the incidence matrices of $t$-subsets
+vs.\ $k$-subsets}}.
+European Journal of Combinatorics \textbf{11} (1990), 609--615.
+\end{thebibliography}
+\end{document}

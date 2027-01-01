@@ -1,0 +1,203 @@
+[
+  {
+    "X": 24,
+    "Z": 48,
+    "Y": 3,
+    "D": 5,
+    "total_columns": 3,
+    "accepted": 3,
+    "missed_by_test": 0,
+    "first_missed": null,
+    "accepted_by_large_factor_count": {
+      "0": 2,
+      "1": 1
+    },
+    "repeated_final_prime": 1,
+    "max_norm_triangular": 1,
+    "max_norm_inverse": 2,
+    "used_rows": 3,
+    "inverse": {
+      "1": {
+        "29": 1
+      },
+      "5": {
+        "35": 1,
+        "29": -1
+      },
+      "3": {
+        "33": 1,
+        "29": -1
+      }
+    }
+  },
+  {
+    "X": 64,
+    "Z": 128,
+    "Y": 3,
+    "D": 21,
+    "total_columns": 10,
+    "accepted": 9,
+    "missed_by_test": 1,
+    "first_missed": 21,
+    "accepted_by_large_factor_count": {
+      "0": 2,
+      "1": 7
+    },
+    "repeated_final_prime": 1,
+    "max_norm_triangular": 2,
+    "max_norm_inverse": 8,
+    "used_rows": 9
+  },
+  {
+    "X": 256,
+    "Z": 512,
+    "Y": 6,
+    "D": 65,
+    "total_columns": 27,
+    "accepted": 25,
+    "missed_by_test": 2,
+    "first_missed": 35,
+    "accepted_by_large_factor_count": {
+      "0": 4,
+      "1": 21
+    },
+    "repeated_final_prime": 2,
+    "max_norm_triangular": 2,
+    "max_norm_inverse": 16,
+    "used_rows": 26
+  },
+  {
+    "X": 4096,
+    "Z": 8192,
+    "Y": 16,
+    "D": 500,
+    "total_columns": 204,
+    "accepted": 186,
+    "missed_by_test": 18,
+    "first_missed": 391,
+    "accepted_by_large_factor_count": {
+      "0": 24,
+      "1": 161,
+      "2": 1
+    },
+    "repeated_final_prime": 6,
+    "max_norm_triangular": 2,
+    "max_norm_inverse": 84,
+    "used_rows": 186
+  },
+  {
+    "X": 65536,
+    "Z": 131072,
+    "Y": 80,
+    "D": 800,
+    "total_columns": 327,
+    "accepted": 327,
+    "missed_by_test": 0,
+    "first_missed": null,
+    "accepted_by_large_factor_count": {
+      "0": 153,
+      "1": 174
+    },
+    "repeated_final_prime": 3,
+    "max_norm_triangular": 2,
+    "max_norm_inverse": 148,
+    "used_rows": 327
+  },
+  {
+    "X": 65536,
+    "Z": 131072,
+    "Y": 22,
+    "D": 3000,
+    "total_columns": 1214,
+    "accepted": 1214,
+    "missed_by_test": 0,
+    "first_missed": null,
+    "accepted_by_large_factor_count": {
+      "0": 68,
+      "1": 1062,
+      "2": 84
+    },
+    "repeated_final_prime": 26,
+    "max_norm_triangular": 4,
+    "max_norm_inverse": 998,
+    "used_rows": 1214
+  },
+  {
+    "X": 262144,
+    "Z": 524288,
+    "Y": 52,
+    "D": 5000,
+    "total_columns": 2027,
+    "accepted": 2027,
+    "missed_by_test": 0,
+    "first_missed": null,
+    "accepted_by_large_factor_count": {
+      "0": 295,
+      "1": 1712,
+      "2": 20
+    },
+    "repeated_final_prime": 17,
+    "max_norm_triangular": 4,
+    "max_norm_inverse": 1046,
+    "used_rows": 2027
+  },
+  {
+    "X": 131072,
+    "Z": 393216,
+    "Y": 19,
+    "D": 6500,
+    "total_columns": 2635,
+    "accepted": 2635,
+    "missed_by_test": 0,
+    "first_missed": null,
+    "accepted_by_large_factor_count": {
+      "0": 80,
+      "1": 2233,
+      "2": 322
+    },
+    "repeated_final_prime": 58,
+    "max_norm_triangular": 4,
+    "max_norm_inverse": 2504,
+    "used_rows": 2635
+  },
+  {
+    "X": 262144,
+    "Z": 393216,
+    "Y": 38,
+    "D": 6500,
+    "total_columns": 2635,
+    "accepted": 2635,
+    "missed_by_test": 0,
+    "first_missed": null,
+    "accepted_by_large_factor_count": {
+      "0": 221,
+      "1": 2299,
+      "2": 115
+    },
+    "repeated_final_prime": 29,
+    "max_norm_triangular": 4,
+    "max_norm_inverse": 1388,
+    "used_rows": 2635
+  },
+  {
+    "X": 262144,
+    "Z": 1048576,
+    "Y": 6,
+    "D": 17100,
+    "total_columns": 6931,
+    "accepted": 6931,
+    "missed_by_test": 0,
+    "first_missed": null,
+    "accepted_by_large_factor_count": {
+      "0": 4,
+      "1": 3378,
+      "2": 3158,
+      "3": 390,
+      "4": 1
+    },
+    "repeated_final_prime": 198,
+    "max_norm_triangular": 8,
+    "max_norm_inverse": 62768,
+    "used_rows": 8667
+  }
+]

@@ -1,0 +1,575 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in,top=.94in,bottom=1.04in,headheight=15pt,headsep=19pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[unicode,pdfencoding=auto]{hyperref}
+\definecolor{ink}{HTML}{163856}
+\definecolor{ocean}{HTML}{05655F}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ocean,urlcolor=ocean,
+  pdftitle={Two short divisor sums on a fixed additive reflection},
+  pdfauthor={neibc},pdfsubject={Working paper in analytic number theory}}
+\renewcommand{\sectionmark}[1]{}
+\makeatletter
+\def\ps@research{\let\@oddfoot\@empty\let\@evenfoot\@empty
+  \def\@oddhead{\small\color{ink}\sffamily Goldbach\enspace/\enspace Research note\hfill
+  \normalfont\small\textit{Two short divisor sums}\qquad\thepage}\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{research}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\C}{\mathcal C}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Si}{\mathfrak S}
+\newcommand{\I}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\vp}{\varphi}
+\newcommand{\pL}{\vartheta}
+\setlength{\parskip}{2.5pt plus 1pt minus 1pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.7em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{ocean}\sffamily\bfseries WORKING PAPER \hfill 2 JANUARY 2027}
+\par\smallskip\noindent{\color{ink}\rule{\linewidth}{1.3pt}}
+\begin{flushleft}
+{\fontsize{24}{28}\selectfont\bfseries\color{ink}
+Two short divisor sums\\[3pt] on a fixed additive reflection\par}
+\medskip
+{\large\href{https://github.com/neibc/goldbach}{neibc}}\quad
+{\small AI-assisted research draft \enspace$\cdot$\enspace Paper proof}
+\end{flushleft}
+
+\begin{abstract}
+For a fixed large even integer $N$, put separate weights on $n$ and
+$N-n$. Each weight is a divisor sum on odd squarefree integers, takes
+values in $[0,1]$ and equals one at the primes. The two lists of
+coefficients may depend on $N$. If the second sum has length $N^b$,
+replacing the primes on that side by the weight increases the
+coprime correlation with the first weight by a factor of at least
+$\max\{2/b,1/(7b^2)\}-o(1)$. Both lengths must be bounded by a
+fixed power of $N$ below the square root. We transfer a one-variable
+estimate to the reflection by keeping the local mean at modulus $Nn$
+inside a positive average. This gives a negative upper bound for a
+three-term lower estimate of the binary Goldbach sum.
+\end{abstract}
+
+\section{The comparison at one even integer}
+
+Let $N$ be even, $L=\log N$ and $I$ a real interval in $[1,N-1]$
+with either convention at each endpoint. Write $H=|I|$ for its length
+and $J=N-I$. For fixed $D>0$ assume $H\ge N/L^D$. We use ordered pairs
+and put
+\[
+ \C_I(f,g)=\sum_{\substack{n+m=N,\ n\in I\\n,m\ge1,\ (n,m)=1}}
+ f(n)g(m),\qquad \pL(n)=\I_{\PP}(n)\log n,\qquad R=\C_I(\pL,\pL).
+\]
+Here $\PP$ is the set of primes. All pairs in the sum are odd, since
+$(n,m)=(n,N)=1$. On prime pairs the coprimality condition omits at
+most the diagonal. For any positive even $h$ define
+\[
+ \Si(h)=\prod_{p\mid h}\frac p{p-1}
+        \prod_{p\nmid h}\left(1-\frac1{(p-1)^2}\right),
+ \qquad \M=H\Si(N),\qquad
+ K(a)=\max\left\{\frac2a,\frac1{7a^2}\right\}.
+\]
+Letters $p,q$ denote primes. In particular $\Si(h)\asymp h/\vp(h)$
+with absolute constants, by convergence of the product over odd primes.
+
+Fix $0<a,b<1/2$. Take a sum of length at most $N^a$ and set
+\begin{equation}\label{eq:sum}
+ P(n)=\sum_{\substack{d\mid n\\d\le N^a}}c_d,\qquad
+ F(n)=\I_{2\nmid n}\mu^2(n)P(n),\qquad S(n)=F(n)\log n .
+\end{equation}
+The $c_d$ are real and we set them to zero at even and nonsquarefree
+indices, which are invisible in $F$. Impose
+\begin{equation}\label{eq:cond}
+ 0\le F(n)\le1\quad(n\in I),\qquad F(p)=1\quad(p\in I,\ p>2).
+\end{equation}
+Define $Q,G,T$ by the same rules with $b,J$ in place of $a,I$.
+The lists need only work on their respective intervals. They can be
+chosen jointly for each $N,I$, with no prior coefficient bound.
+
+\begin{theorem}[Two independent lists]\label{thm:pair}
+Write
+\[
+ X=\C_I(S,\pL),\qquad Y=\C_I(\pL,T),\qquad Z=\C_I(S,T).
+\]
+Uniformly in the intervals and both lists, as $N$ tends to infinity
+through even integers,
+\begin{align}
+ X&\ge (K(a)-o(1))\M, &Y&\ge(K(b)-o(1))\M,\label{eq:mixed}\\
+ Z&\ge (K(b)-o(1))X, &Z&\ge(K(a)-o(1))Y.\label{eq:ratio}
+\end{align}
+In particular $Z\ge (K(a)K(b)-o(1))\M$, and
+\begin{equation}\label{eq:negative}
+ X+Y-Z\le -\left(1-\frac1{K(a)}-\frac1{K(b)}-o(1)\right)Z .
+\end{equation}
+The leading constant in parentheses is at least $1-(a+b)/2>1/2$.
+\end{theorem}
+
+\paragraph{The three estimates.}
+On the pairs being summed, $S,T$ majorize $\pL$. The elementary bound
+$R\ge X+Y-Z$ follows from the identity
+\begin{equation}\label{eq:gap}
+ \C_I(S-\pL,T-\pL)=R+Z-X-Y .
+\end{equation}
+Theorem~\ref{thm:pair} rules out any simultaneous estimates
+\[
+ Z\le st\M+E,\qquad X\ge s\M-E,\qquad Y\ge t\M-E,\qquad
+ 3E<(s+t-st)\M
+\]
+in this class at any sufficiently large even $N$. Indeed these would
+give $X+Y-Z>0$, even if $s,t,E$ were chosen anew for each instance.
+The theorem gives no upper bound on $R$ from this negative value.
+
+\paragraph{Relation to one-variable estimates.}
+The one-variable problem in \cite{cost} allows approximation with
+total error $o(N/L)$ on a dyadic interval. Its two lower bounds lead
+to the constants in $K$. Such a mass estimate alone does not compare
+two sums at a prescribed reflection. Here the second local mean must
+still be bounded from below after imposing coprimality to $Nn$.
+We prove the parity bound below and use the uniform interval
+estimate from \cite[Proposition 10]{cost} for the quadratic bound. The main comparison uses no estimate for $R$.
+
+\section{The local mean on two intervals}
+
+Write $\tau$ for the divisor function and $[d,u]$ for the least common
+multiple. We use $\tau(r)=N^{o(1)}$ for $r\le N^{O(1)}$ and, for fixed
+positive $j$,
+\[
+ \sum_{d\le N}\frac{\tau(d)^j}d\ll_j L^{O_j(1)}.
+\]
+The second estimate follows by bounding the sum by the Euler product
+over $p\le N$, with local factors $1+O_j(1/p)$. We use the classical
+prime number theorem with arbitrary logarithmic savings, also a
+consequence of \cite[Theorem 1]{bv} at modulus one. All constants
+may depend on the fixed exponents. The notation $O_A(L^{-A})$ allows
+each fixed $A>0$.
+
+\begin{lemma}[Completion by a prime]\label{lem:complete}
+For fixed $0<\rho<1-a$ and every odd squarefree $r\le N^\rho$,
+one has $0\le P(r)\le1$. Also $P(1)=1$ and
+$|c_d|\le\tau(d)$ for all $d\le N^a$.
+\end{lemma}
+\begin{proof}
+In the upper half of $I/r$ the integers have size between $H/(2r)$
+and $N/r$. There are $\gg H/(rL)$ primes there uniformly, by taking
+a saving of more than $D+2$ powers of the logarithm at the two
+endpoints. Their logarithms are comparable to $L$ and
+$H/(2r)>N^a$ for large $N$. Discarding the $O(L)$ prime factors of
+$r$ still leaves a prime $q$. Then $P(r)=P(rq)=F(rq)$, and for $r=1$
+this value is one. Take $\rho=a$ and apply M\"obius inversion on the
+divisors of each odd squarefree $d\le N^a$.
+\end{proof}
+
+For all positive $r$ put
+\[
+ v(r)=\prod_{\substack{p\mid r\\p>2}}\frac{p-1}{p-2}
+     =\sum_{t\mid r} z_t,\qquad
+ z_t=\I_{2\nmid t}\mu^2(t)\prod_{\substack{p\mid t\\p>2}}\frac1{p-2}.
+\]
+We have $v(r)\ge1$, $z_t\ll_\eps t^{-1+\eps}$ for any $\eps>0$,
+and $\sum_{t\le N}z_t\ll L^{O(1)}$ by the same product estimate.
+For even $2\le h\le N^2$, define
+\begin{equation}\label{eq:B}
+ B_F(h)=\frac{\Si(h)}H\sum_{\substack{n\in I\\(n,h)=1}}v(n)F(n).
+\end{equation}
+In $B_G$ use $J$ in place of $I$. The identity
+\begin{equation}\label{eq:v}
+ \Si(Nn)=\Si(N)v(n)\qquad ((n,N)=1)
+\end{equation}
+follows by taking the ratio at each new prime factor. In particular
+$\Si(h)$ and all $v(n)$ used below are $\ll L^{O(1)}$.
+
+Fix $\delta>0$ and replace the squarefree factor, on odd inputs, by
+the first terms of its divisor expansion. Write
+\begin{equation}\label{eq:trunc}
+ P^\sharp(n)=P(n)\sum_{\substack{u^2\mid n,\ u\le N^\delta\\2\nmid u}}\mu(u)
+            =\sum_{d\mid n}A_d,\qquad
+ A_d=\sum_{\substack{[r,u^2]=d\\r\le N^a,\ u\le N^\delta,\ 2\nmid u}}
+                     c_r\mu(u).
+\end{equation}
+Only odd $d\le N^{a+2\delta}$ occur and $|A_d|\le\tau(d)^3$.
+Both $P$ and $P^\sharp$ are $N^{o(1)}$ up to $2N$. For $1\le W\le 2N$,
+\begin{equation}\label{eq:tail}
+ \sum_{\substack{n\le W\\2\nmid n}}|F(n)-P^\sharp(n)|
+ \le N^{o(1)}\sum_{u>N^\delta}\lfloor W/u^2\rfloor
+ \ll W N^{-\delta+o(1)}.
+\end{equation}
+This uses $\mu^2(n)=\sum_{u^2\mid n}\mu(u)$. There is no count of
+incomplete progressions in this tail.
+
+\begin{lemma}[Change of scale]\label{lem:transfer}
+Suppose $a+2\delta<1$. Uniformly for even $h\le N^2$,
+\begin{equation}\label{eq:profile}
+ B_F(h)=\sum_{(d,h)=1}\frac{A_d}{\vp(d)}+O_A(L^{-A}).
+\end{equation}
+If $a+2\delta<\sigma<1$, the same formula holds for
+\[
+ \frac{\Si(h)}{N^\sigma}
+     \sum_{\substack{N^\sigma<r\le2N^\sigma\\(r,h)=1}}v(r)F(r)
+\]
+with the same $A_d$.
+\end{lemma}
+\begin{proof}
+Write $U$ for either interval and take $W=N$ or $2N^\sigma$,
+respectively. In both cases $W/|U|\ll L^D+1$.
+Use \eqref{eq:tail} and expand $P^\sharp$ and $v$. For $(dt,h)=1$,
+the number of multiples of $[d,t]$ in $U$ coprime to $h$ is
+\[
+ |U|\frac{\vp(h)}{h[d,t]}+O(\tau(h)),
+\]
+by inclusion and exclusion over divisors of $h$. For $(dt,h)>1$
+there are none. After dividing by $|U|$ the total endpoint error,
+including the factor $\Si(h)$, is
+$O(N^{a+2\delta+o(1)}/|U|)$. Extending the main term to all $t>0$
+costs $O(N^{a+2\delta+o(1)}/W)$ since $[d,t]\ge t$ and
+$\sum_{t>W}z_t/t\ll W^{-1+o(1)}$. These errors save fixed powers
+of $N$. For $(d,h)=1$ the resulting coefficient of $A_d$ is
+\begin{align*}
+ \Si(h)\frac{\vp(h)}h\sum_{(t,h)=1}\frac{z_t}{[d,t]}
+ &=\frac1d\prod_{p\mid d}
+       \frac{1+1/(p-2)}{1+1/(p(p-2))}=\frac1{\vp(d)}.
+\end{align*}
+Indeed the product at $d=1$ is one, and each prime dividing $d$
+changes the factor only once, whatever its exponent.
+\end{proof}
+
+\section{Two uniform lower bounds}
+
+\begin{proposition}\label{prop:lower}
+For every even $h\le N^2$, uniformly in all the data,
+\begin{equation}\label{eq:lower}
+ B_F(h)\ge (K(a)-o(1))\frac{\Si(h)}L .
+\end{equation}
+\end{proposition}
+
+\subsection{The parity bound}
+
+Fix $a<\sigma<1-a$ and put $U=N^\sigma$. We first show
+\begin{equation}\label{eq:mob}
+ \frac1U\sum_{\substack{U<r\le2U\\(r,h)=1}}v(r)\mu(r)P(r)
+       =O_A(L^{-A}).
+\end{equation}
+The form of M\"obius cancellation needed here is
+\begin{equation}\label{eq:mertens}
+ \sum_{\substack{x<k\le2x\\(k,H_0)=1}}\mu(k)\ll_A x L^{-A}
+ \qquad(N^\eta\le x\le N,\quad 1\le H_0\le N^3)
+\end{equation}
+for each fixed $\eta>0$. Without the coprimality condition this follows
+from Davenport's bound at frequency zero \cite[eq.~(1.1)]{gt}.
+For the general form use
+\[
+ \mu(k)\I_{(k,H_0)=1}
+   =\sum_{\substack{u\mid k\\u\mid H_0^\infty}}\mu(k/u),
+\]
+where $u\mid H_0^\infty$ allows only prime factors dividing $H_0$.
+The identity follows on prime powers. For $u\le\sqrt x$ apply the
+unrestricted bound at $x/u$ with extra logarithmic savings, since
+$\sum_{u\mid H_0^\infty}u^{-1}=H_0/\vp(H_0)\ll L^{O(1)}$.
+The remaining contribution divided by $x$ is at most
+\[
+ 2x^{-1/4}\prod_{p\mid H_0}(1-p^{-1/2})^{-1}
+ \le x^{-1/4}\exp(O(\sqrt L)).
+\]
+There are $O(L)$ distinct primes and the sum of their inverse square
+roots is $O(\sqrt L)$. This proves \eqref{eq:mertens}.
+
+Truncate $v$ at $t\le N^\xi$, with $0<\xi<\sigma-a$. After division
+by $U$, the tail is bounded by
+$N^{o(1)}\sum_{t>N^\xi}z_t/t\ll N^{-\xi+o(1)}$.
+On expanding $P$ and this truncated sum, put $l=[d,t]$. Terms with
+$(l,h)>1$ or nonsquarefree $l$ vanish. For the others the inner sum
+is
+\[
+ \mu(l)\sum_{\substack{U/l<k\le2U/l\\(k,hl)=1}}\mu(k).
+\]
+In \eqref{eq:mertens} we may take $\eta=\sigma-a-\xi>0$. The sum of
+$|c_d|z_t/[d,t]$ over these indices is $\ll L^{O(1)}$ by
+$[d,t]\ge d$ and Lemma~\ref{lem:complete}. This gives \eqref{eq:mob}.
+
+For large $N$, $F\ge0$ on $(U,2U]$ by Lemma~\ref{lem:complete} with
+$\sigma<\rho<1-a$. Moreover $\mu(r)P(r)=\mu(r)F(r)$ for the odd
+inputs in \eqref{eq:mob}. We may therefore replace $F$ in the
+shorter average of Lemma~\ref{lem:transfer} by $(1-\mu)F$ with error
+$O_A(L^{-A})$, choosing $a+2\delta<\sigma$. Every remaining term is
+nonnegative. A prime in the interval has $F(p)=P(1)=1$, so each
+prime coprime to $h$ contributes at least two. Only $O(L)$ primes
+are excluded. The prime number theorem gives
+\[
+ \frac{L B_F(h)}{\Si(h)}\ge \frac2{\sigma}-o(1).
+\]
+The left side is independent of $\sigma,\delta$. Given any fixed
+slack first choose $\sigma$ sufficiently close to $a$, then fix
+$\delta$ and let $N$ grow. This proves the uniform bound with $2/a$.
+
+\subsection{The quadratic bound}
+
+For $a\ge1/14$ the bound $2/a$ already suffices. For $a<1/14$ we
+use the uniform interval form of the band argument in the companion
+paper \cite[Proposition 10]{cost}. We record precisely where its
+hypotheses come from. Put
+\[
+ \lambda=1-1.01a,\qquad g(n)=\min(1,\max(0,P(n))).
+\]
+Then $0<\lambda<1-a$. By Lemma~\ref{lem:complete}, $g(1)=1$ and
+\[
+ \sum_{\substack{r\le N^\lambda\\2\nmid r}}
+              \frac{\mu^2(r)}{r}|P(r)-g(r)|=0.
+\]
+In particular, the short-range test of \cite[\S 3]{cost} holds with
+zero error. Apply that proposition with $X=N$, $\alpha=a$, the
+given $I$ and modulus $h$. It yields
+\[
+ \frac{L}{H}\sum_{\substack{n\in I\\(n,2h)=1}}\mu^2(n)g(n)
+ \ge\frac{0.511\cdot0.56-o(1)}{2a^2}.
+\]
+The estimate is uniform in $h\le N^2$. Its proof keeps a reciprocal
+mass of $(0.511-o(1))/(2a)$ on products of primes in
+$(N^{2a^2},N^a]$, then adjoins factors with no prime divisor at most
+$N^a$. Since $h$ is even, $\mu^2(n)g(n)=F(n)$ on the indicated
+inputs. The factor $v(n)$ is at least one. This proves
+$L B_F(h)/\Si(h)\ge 1/(7a^2)-o(1)$, completing
+Proposition~\ref{prop:lower}.
+
+\section{From local means to correlations}
+
+Fix a common $\delta>0$ so small that
+\[
+ a'=a+2\delta<1/2,\qquad b'=b+2\delta<1/2.
+\]
+In particular $a'+b'<1$. Use $A_d$ as in \eqref{eq:trunc} and
+$D_e$ for the corresponding coefficients of $Q^\sharp$.
+
+\begin{lemma}[One prime]\label{lem:mixed}
+Uniformly in the data,
+\begin{equation}\label{eq:prime}
+ \frac1H\C_I(F,\pL)=B_F(N)+O_A(L^{-A}),\qquad
+ \frac1H\C_I(\pL,G)=B_G(N)+O_A(L^{-A}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Consider the first formula. Use \eqref{eq:tail} with $W=N$, at a
+cost $O(N^{1-\delta+o(1)}/H)$ after division by $H$. Expand $P^\sharp$.
+Only $(d,N)=1$ is possible, and each remaining condition on the prime
+$m=N-n$ reads $m\equiv N\bmod d$, a reduced residue class. We can
+now drop $(m,N)=1$. The primes dividing $N$ contribute at most
+$N^{o(1)}$ before normalization, since there are $O(L)$ of them
+and $\sum_{d\mid n}|A_d|\le\tau(n)^4$.
+
+For $x\in[1,N]$ let $\Delta_d(x)$ denote the maximum absolute error
+over reduced classes modulo $d$ in the sum of $\pL$ up to $x$, with
+main term $x/\vp(d)$. We need
+\begin{equation}\label{eq:bv}
+ \sum_{d\le N^{a'}}\tau(d)^3\Delta_d(x)\ll_A NL^{-A}
+\end{equation}
+at each endpoint of $J$. For $x\ge N/L^C$, $C$ fixed, the range of
+$d$ is below $\sqrt x/(\log x)^{B_0}$ for every fixed $B_0$ when $N$
+is large. The unweighted bound follows with any logarithmic saving
+from Bombieri--Vinogradov \cite[Theorem 1]{bv}. Replacing the von
+Mangoldt function by $\pL$ there costs at most
+$O(N^{a'+1/2}L^2)$ in the unweighted sum, by counting proper prime
+powers. Cauchy--Schwarz gives \eqref{eq:bv}, since the trivial bound
+\[
+ \Delta_d(x)\le (x/d+1)L+x/\vp(d)
+\]
+gives $\sum_{d\le N^{a'}}\tau(d)^6\Delta_d(x)\ll NL^{O(1)}$.
+For $x<N/L^C$ the same trivial bound proves \eqref{eq:bv} directly
+by choosing $C$ large in terms of $A$. Endpoint inclusion can change
+the weighted sum by at most $O(N^{a'+o(1)})$. We have used two endpoint
+estimates, with no need to sum a maximum over all endpoints.
+
+Taking enough savings to allow for $N/H\le L^D$, we get
+$\sum_{(d,N)=1} A_d/\vp(d)$ up to $O_A(L^{-A})$ after normalization.
+Apply Lemma~\ref{lem:transfer} at $h=N$. The second formula follows
+by reflection in $N/2$.
+\end{proof}
+
+\begin{lemma}[Two divisor sums]\label{lem:double}
+Uniformly in the same range,
+\begin{equation}\label{eq:double}
+ \frac1H\C_I(F,G)
+ =\frac1H\sum_{\substack{n\in I\\(n,N)=1}}F(n)B_G(Nn)
+       +O_A(L^{-A}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We give both evaluations of the main term to keep the coprimality
+conditions explicit. In the left side use \eqref{eq:tail} on both
+factors, with the other factor bounded by $N^{o(1)}$. For $d\mid n$
+and $e\mid N-n$ we must have $(de,N)=(d,e)=1$. Conversely these
+conditions give one class modulo $de$ by the Chinese remainder
+theorem. Counting in that class with $(n,N)=1$ gives
+$H\vp(N)/(Nde)+O(\tau(N))$. Thus the normalized main term is
+\begin{equation}\label{eq:crt}
+ \frac{\vp(N)}N
+ \sum_{\substack{(de,N)=1\\(d,e)=1}}\frac{A_dD_e}{de}.
+\end{equation}
+The normalized endpoint error is $O(N^{a'+b'+o(1)}/H)$.
+
+In the right side of \eqref{eq:double} use
+Lemma~\ref{lem:transfer} for $B_G(Nn)$, which is uniform since
+$2\le Nn\le N^2$ is even. The error remains $O_A(L^{-A})$ after
+averaging against $0\le F(n)\le1$. The main expression becomes
+\[
+ \sum_{(e,N)=1}\frac{D_e}{\vp(e)}
+          \frac1H\sum_{\substack{n\in I\\(n,eN)=1}} F(n).
+\]
+Here $\sum_e |D_e|/\vp(e)\ll L^{O(1)}$ by the divisor moment bound,
+so \eqref{eq:tail} still gives a power saving on replacing $F$ by
+$P^\sharp$. For each $d$ coprime to $eN$ the inner count of multiples
+of $d$ is $H\vp(eN)/(deN)+O(\tau(eN))$, and all other counts vanish.
+Since $(e,N)=1$ we have
+\[
+ \frac1{\vp(e)}\frac{\vp(eN)}{deN}=\frac{\vp(N)}{Nde}.
+\]
+The result is \eqref{eq:crt} with normalized endpoint error
+$O(N^{a'+o(1)}/H)$. Both computations save a fixed power of $N$ in
+the endpoint and truncation errors. No sign condition on the
+coefficients was used in matching the two expressions.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pair}]
+Set $x=\C_I(F,\pL)/H$, $y=\C_I(\pL,G)/H$ and $z=\C_I(F,G)/H$.
+By Lemma~\ref{lem:mixed} and Proposition~\ref{prop:lower},
+\[
+ x=(1+o(1))B_F(N)\gg 1/L,\qquad
+ y=(1+o(1))B_G(N)\gg 1/L .
+\]
+Now apply Proposition~\ref{prop:lower} to $B_G(Nn)$ in
+\eqref{eq:double}. The outside weight $F(n)$ is nonnegative.
+Using \eqref{eq:v} and \eqref{eq:B} gives
+\begin{align*}
+ z&\ge\frac{K(b)-o(1)}{L}
+       \frac{\Si(N)}H\sum_{\substack{n\in I\\(n,N)=1}}v(n)F(n)
+       -O_A(L^{-A})\\
+  &=\frac{K(b)-o(1)}L B_F(N)-O_A(L^{-A}).
+\end{align*}
+Thus $z\gg L^{-2}$, and $Lz\ge(K(b)-o(1))x$. Interchanging the
+two lists and reflecting the interval gives $Lz\ge(K(a)-o(1))y$.
+All additive errors can be absorbed in these comparisons, for example
+by taking $A=6$. This is where the lower bounds for the denominators
+are needed.
+
+To restore logarithms omit pairs with either entry less than
+$N/L^{D+8}$. There are $O(H/L^8)$ such pairs. Both with the original
+logarithms and with each restored logarithm replaced by $L$, their
+contribution to each of $X,Y,Z$ is $O(H/L^6)$. On every remaining pair
+both logarithms are $L+O_D(\log L)$. By nonnegativity and the lower
+bounds just proved,
+\[
+ X=(1+o(1))HLx,\qquad Y=(1+o(1))HLy,\qquad Z=(1+o(1))HL^2z .
+\]
+This yields \eqref{eq:mixed} and \eqref{eq:ratio}. Inverting the two
+inequalities in \eqref{eq:ratio} and adding proves \eqref{eq:negative}.
+\end{proof}
+
+\section{Scope of the comparison}
+
+\begin{corollary}[Fixed kernels]\label{cor:kernel}
+Let $w\colon[0,1]\to[0,\infty)$ be fixed and Lipschitz, with positive
+integral. Assume the two lists satisfy their hypotheses on the full
+interval $[1,N-1]$. The conclusions of Theorem~\ref{thm:pair} hold
+for correlations weighted by $w(n/N)$, with
+$\M=N\Si(N)\int_0^1 w(t)\,\mathrm dt$.
+\end{corollary}
+\begin{proof}
+Partition $[1,N-1]$ into $\lceil L^6\rceil$ equal intervals with no
+shared endpoints in the sums. Apply the theorem with $D=7$ on each,
+using the reflected interval on the second side. Multiply by the
+nonnegative value of $w$ at the scaled midpoint and sum. The constants
+and the $o(1)$ terms are uniform. Replacing the step function by $w$
+costs $O_w(NL^{-4})$ in each correlation by the pointwise bound $L^2$.
+The sum of the weighted lengths is
+$N\int_0^1 w(t)\,\mathrm dt+O_w(NL^{-6}+1)$. The mixed sums and
+the double sum for the step function are all $\gg_w N$, so the
+errors are absorbed.
+\end{proof}
+
+\paragraph{Stability and the scale of an edit.}
+In Theorem~\ref{thm:pair} one may replace $F,G$ in the correlations by
+functions $\widetilde F,\widetilde G$ bounded between zero and one
+and equal to one on the respective odd primes, provided
+\[
+ \sum_{n\in I}|\widetilde F(n)-F(n)|
+ +\sum_{m\in J}|\widetilde G(m)-G(m)|=o(\M/L^2).
+\]
+Indeed each change costs at most $L^2$ times the displayed sum,
+and all three denominators are $\gg\M$.
+
+There is a reason for the extra logarithm compared with the
+one-variable question. Suppose exact examples on $(U,2U]$ have
+support $O(U/\log U)$ there, with length $U^c$ for some
+$0<c<\min(a,b)$. Use one such example on both sides. This support
+hypothesis is the one supplied by the construction in \cite{cost},
+in the proof of sufficiency for a growing number of levels.
+For even $5U/2\le N\le7U/2$ use the interval
+\[
+ I=(U,2U]\cap[N-2U,N-U),\qquad J=I,\qquad H\ge U/2.
+\]
+Summing the number of ordered pairs of support points over these
+$N$ gives $O(U^2/\log^2 U)$. Hence for some such $N$ there are
+$O(U/\log^2 U)$ pairs. For that $N$ set the first weight to zero
+at each composite $n$ for which $N-n$ is also composite and both
+points belong to the support. This costs $O(H/L^2)$ in absolute
+error and preserves both mixed sums. The two excesses now have
+zero correlation. By \eqref{eq:gap} the new three-term expression
+equals $R\ge0$, violating the strict negative conclusion. Thus even
+edits much smaller than $H/L$ can matter at a selected reflection.
+This example uses the stated support input only for this observation.
+
+\paragraph{The remaining prime-pair question.}
+For a common cover with $X,Y$ each within $E$ of $k\M$ and $Z$
+within $E$ of $k^2\M$, equation \eqref{eq:gap} gives
+\[
+ \big|\C_I(S-\pL,S-\pL)-k(k-2)\M-R\big|\le3E .
+\]
+This is the composite entry of the correlation table in \cite{colors}.
+For fixed large $k$, a positive lower bound for that entry can coexist
+with $R=0$. The present comparison forces a large overlap of the two
+excesses in the exact divisor class. It gives no strict improvement
+over $k(k-2)\M+3E$ for the common cover of \cite{colors}. In
+particular, the theorem makes no assertion that the rounded sets
+constructed there admit the short representations assumed here.
+It does not settle binary Goldbach.
+
+\paragraph{Provenance and verification.}
+OpenAI Codex assisted with proof search, literature checks, writing
+and internal review. The accompanying Lean project proves the elementary
+three-term implication in \texttt{Goldbach.pair\_of\_three} under
+explicit hypotheses. The analytic comparisons in this paper are
+paper proofs. Internal checks do not establish priority or replace
+independent expert review.
+
+\begin{thebibliography}{99}
+\bibitem{gt}
+B.~Green and T.~Tao,
+\href{https://arxiv.org/pdf/0807.1736\#page=2}{The M\"obius function
+is strongly orthogonal to nilsequences},
+\emph{Ann. of Math.} (2) \textbf{175} (2012), 541--566.
+
+\bibitem{bv}
+K.~S.~Kedlaya,
+\href{https://kskedlaya.org/18.785/bombieri.pdf}
+{The Bombieri--Vinogradov theorem (statement)},
+MIT 18.785 lecture notes, 2007.
+
+\bibitem{colors}
+neibc, \emph{Composite colors for the binary Goldbach correlation}.
+Companion working paper, 2027.
+
+\bibitem{cost}
+neibc, \href{https://github.com/neibc/goldbach/blob/main/papers/divisor-cost.pdf}
+{\emph{The cost of bounded divisor sums that equal one on primes}}.
+Companion working paper, 2027.
+
+\end{thebibliography}
+\end{document}

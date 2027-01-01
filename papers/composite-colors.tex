@@ -1,0 +1,1048 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in,top=.94in,bottom=1.04in,headheight=15pt,headsep=19pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[unicode,pdfencoding=auto]{hyperref}
+\definecolor{ink}{HTML}{163856}
+\definecolor{ocean}{HTML}{05655F}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ocean,urlcolor=ocean,
+  pdftitle={Composite colors for the binary Goldbach correlation},
+  pdfauthor={neibc},pdfsubject={Working paper with partial Lean verification}}
+\renewcommand{\sectionmark}[1]{}
+\makeatletter
+\def\ps@research{\let\@oddfoot\@empty\let\@evenfoot\@empty
+  \def\@oddhead{\small\color{ink}\sffamily Goldbach\enspace/\enspace Research note\hfill
+  \normalfont\small\textit{Composite colors}\qquad\thepage}\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{research}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\SSg}{\mathfrak S}
+\newcommand{\M}{\mathcal M}
+\newcommand{\I}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\err}{\mathcal E}
+\newcommand{\prim}{\vartheta}
+\newcommand{\C}{\mathcal C}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\vp}{\varphi}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eqe}{\mathrel{\overset{*}{=}}}
+\DeclareMathOperator{\Var}{Var}
+\setlength{\parskip}{2.5pt plus 1pt minus 1pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.7em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{ocean}\sffamily\bfseries WORKING PAPER \hfill 2 JANUARY 2027}
+\par\smallskip\noindent{\color{ink}\rule{\linewidth}{1.3pt}}
+\begin{flushleft}
+{\fontsize{24}{28}\selectfont\bfseries\color{ink}
+Composite colors for the binary\\[3pt] Goldbach correlation\par}
+\medskip
+{\large\href{https://github.com/neibc/goldbach}{neibc}}\quad
+{\small AI-assisted research draft \enspace$\cdot$\enspace Partial Lean 4 verification}
+\end{flushleft}
+
+\begin{abstract}
+We construct two disjoint sets of squarefree composites whose signed
+indicator reproduces the ordered prime-pair count for every sufficiently
+large even sum $N$, with additive error $O_A(N/(\log N)^A)$ for every
+fixed $A>0$. The sets are chosen once. The total number of contributing
+pairs is $O(\SSg(N)N/\log^2 N)$, where $\SSg$ is the binary singular
+series. The order of this bound after dyadic summation is necessary.
+The same sets work for reflected prime sums with an interval chosen
+separately for each multiplier $a\le N^b$, for any one prescribed $b<1$.
+The construction uses short divisor sums with exact zeros, two elementary
+means of their coefficients, the Bombieri--Vinogradov theorem and
+deterministic rounding on dyadic blocks. We identify the precise
+composite-pair excess in which the unknown prime-pair count survives.
+We obtain no positive lower bound for that excess. Binary Goldbach
+remains open.
+\end{abstract}
+
+\section{Two colors and a missing lower bound}\label{sec:main}
+Write $\PP$ for the primes, $\prim(n)=\I_{\PP}(n)\log n$ for $n\ge1$,
+and $L=\log N$. For even $N$ put
+\[
+ H(N)=\frac{N}{\vp(N)},\qquad
+ \SSg(N)=\prod_{p\mid N}\frac{p}{p-1}
+          \prod_{p\nmid N}\bigg(1-\frac{1}{(p-1)^2}\bigg).
+\]
+Thus $\SSg(N)\asymp H(N)$. Throughout, $p$ denotes a prime.
+For any interval $I\subset[1,N-1]$ let
+\[
+ \C_I(F,G)=\sum_{\substack{n+m=N,\ n\in I\\ n,m\ge1,\ (n,m)=1}}F(n)G(m),
+ \qquad R_I=\C_I(\prim,\prim),\quad \M_I=\SSg(N)|I|.
+\]
+Throughout, $I$ and $J$ range over real intervals, open or closed at
+either end. The symbols $|I|$ and $|J|$ denote their lengths.
+We count ordered pairs throughout. The coprimality condition omits at most
+the diagonal from a count of prime pairs. For quantities at scale $N$,
+$F\eqe G$ means $F-G=O_A(NL^{-A})$ for \emph{every} fixed $A>0$,
+uniformly in the displayed free parameters. Constants may depend on the
+fixed construction parameters. We use $\err(N)$ for an error of this
+kind, with values that may change between occurrences.
+
+\begin{theorem}[Composite colors]\label{th:colors}
+Fix $1/2<b<1$. There is a positive integer $k_0\ll(1-b)^{-2}$ such
+that for each integer $k\ge k_0$ there are pairwise disjoint sets
+$A_1,\ldots,A_k,B$ of squarefree composite numbers. Set
+\[
+ A=\bigcup_{j=1}^k A_j,\qquad D_j=\I_{A_j}\log,\qquad
+ D=\I_A\log,\qquad T=\I_{\PP\cup B}\log,\qquad W=D-\I_B\log .
+\]
+The notation $\I_S\log$ means the function $n\mapsto\I_S(n)\log n$.
+The sets are independent of $N$, the intervals and the error exponent.
+Give $\prim,D_j,D,T$ the respective intensities $1,1,k,k$, denoted by
+$s_F$. For all large even $N$ and all $I$ we have
+\begin{equation}\label{eq:table}
+ \C_I(F,G)\eqe s_F s_G \M_I
+ \quad (F,G\in\{\prim,D_1,\ldots,D_k,D,T\},\ (F,G)\ne(\prim,\prim)).
+\end{equation}
+In particular $\C_I(W,W)\eqe R_I$. More generally the sets satisfy the
+row estimates of Theorem~\ref{th:rows}. A deterministic choice is possible
+with running time polynomial in the length of the desired prefix, with
+constants depending on the construction.
+\end{theorem}
+
+
+To see what \eqref{eq:table} says about primes, put $B_*=\I_B\log=T-\prim$.
+Bilinearity gives the following entries up to $\err(N)$.
+\begin{equation}\label{eq:cells}
+\begin{array}{c|cc}
+ \C_I & D & B_* \\ \hline
+ D & k^2\M_I & k(k-1)\M_I\\
+ B_* & k(k-1)\M_I & k(k-2)\M_I+R_I
+\end{array}
+\end{equation}
+The entry at the bottom right follows by subtracting the two mixed
+prime sums from $\C_I(T,T)$ and adding $R_I$ once. If each of the eight
+errors for $\prim,D,T$ in \eqref{eq:table} has magnitude at most $E$,
+the errors in this array are bounded by $E,2E,2E,3E$ respectively.
+Consequently the signed error is at most $8E$.
+A useful distinction is that $D_j$ alone has the predicted prime-pair
+main term with itself and with the primes, whereas the \emph{signed}
+weight $W$ reproduces the actual prime sum, including any deficit.
+
+\begin{corollary}[Unit coefficients]\label{cor:counts}
+Let $r_I$ count the ordered coprime prime pairs in $I$, and let $K_I$
+count the ordered coprime pairs in $I$ with both entries in $A\cup B$.
+Write $v=\I_A-\I_B$ and
+\[
+ J_I=\int_{I\cap[2,N-2]}\frac{\dd t}{\log t\log(N-t)}.
+\]
+Uniformly in $I$,
+\begin{equation}\label{eq:unit}
+ \C_I(v,v)\eqe r_I,\qquad
+ K_I\eqe 4k(k-1)\SSg(N)J_I+r_I .
+\end{equation}
+For the full interval $I=[1,N-1]$ one has
+$K_I\asymp_k\SSg(N)N/L^2$ at every sufficiently large even $N$.
+\end{corollary}
+\begin{proof}
+On $[2,N-2]$ the two reciprocal logarithms are monotone and bounded.
+Their product has bounded variation uniformly in $N$. Partial summation
+in \eqref{eq:cells}, followed by subtraction or addition of the four
+entries, proves \eqref{eq:unit}. On the full interval
+$J_I\sim N/L^2$, for example by removing both end pieces of length
+$N/L^4$. The same partial summation gives
+$\C_I(\I_{\PP\cup B},\I_{\PP\cup B})\eqe k^2\SSg(N)J_I$,
+which bounds $r_I$ from above up to that error. The lower bound uses
+$k>1$ and $r_I\ge0$.
+\end{proof}
+
+\paragraph{Where positivity is lost.}
+If a particular $N$ has no representation by two primes, the last
+entry in \eqref{eq:cells} equals $k(k-2)\M_I$ within $3E$. For our
+large $k$ this is positive on any fixed interval of positive relative
+length once $N$ is large enough. Thus even many $B$--$B$ pairs are
+compatible with a missing prime pair. A sufficient inequality would be
+\begin{equation}\label{eq:gap}
+        \C_I(B_*,B_*)>k(k-2)\M_I+3E .
+\end{equation}
+Under \eqref{eq:table}, an excess bounded below by a fixed positive
+multiple of $\SSg(N)N$ for all large even $N$ is equivalent, up to
+changing the constant, to such a lower bound for $R_I$. There is no
+argument for either bound here. If the three estimates involving only
+$T,\prim$ other than the prime self-correlation held for some fixed
+$0<k<2$, nonnegativity would suffice on full intervals. Our method
+uses larger $k$.
+
+There is a version with two different pointwise majorants
+$S,T\ge\prim$. Nonnegativity of
+$\C_I(S-\prim,T-\prim)$ gives
+\begin{equation}\label{eq:three}
+ R_I\ge\C_I(S,\prim)+\C_I(\prim,T)-\C_I(S,T).
+\end{equation}
+Lower bounds $s\M_I-E$ and $t\M_I-E$ for the two mixed terms
+and an upper bound $st\M_I+E$ for the last would give a prime
+pair if $3E<(s+t-st)\M_I$. This is the conditional test
+\texttt{Goldbach.pair\_of\_three}.
+
+\begin{theorem}[Rows]\label{th:rows}
+Fix the parameters and sets of Theorem~\ref{th:colors} and let $F$ be
+$D_j,D$ or $T$. For $(a,N)=1$, a real interval $J$ and a function
+$f=f_a$ define
+\[
+ \mathcal R_a(f,F;J)=\sum_{\substack{u\in J\cap\NN\\(u,N)=1}}
+                      f_a(u)F(N-au),\qquad
+ J\subset[1,(N-1)/a].
+\]
+For each of the following tests use the indicated main term $m_a(f,F)$
+per unit length.
+\[
+\begin{array}{c|ccc}
+ f_a(u) & 1 & \prim(u) & \mu(u),\ \lambda(u),\ \mu(au),\ \lambda(au) \\ \hline
+ m_a(f,F) & s_F H(a) & s_F\SSg(Na) & 0
+\end{array}
+\]
+Here $H(a)=a/\vp(a)$ also for odd $a$, $\mu$ is the M\"obius function
+and $\lambda$ is the Liouville function. For every fixed $C\ge0$,
+\begin{equation}\label{eq:rows}
+ \sum_{\substack{a\le N^b\\(a,N)=1}}\tau(a)^C
+  \sup_J\Bigl|\mathcal R_a(f,F;J)-m_a(f,F)\,\lvert J\rvert\Bigr|
+       \eqe 0 ,
+\end{equation}
+where $\tau$ counts divisors and the supremum is over such intervals.
+In particular, since $W-\prim=D-T$, the same sum for $W-\prim$ with
+zero main term is $\err(N)$ for every listed test.
+\end{theorem}
+
+
+For $b\le 1/2$ the same conclusions follow by choosing, for example,
+$b'=3/4$. The absolute value in \eqref{eq:rows} is taken \emph{after}
+summing within the row. Replacing it by a sum of absolute values of
+individual summands would be a different assertion.
+
+\paragraph{Scope of the comparison.}
+Signed transfer to composites has precedents. In particular the public
+notes \cite{desk-dual} and Wakid \cite[Theorem 1.1]{wakid} use a fixed
+weight on squarefree composites with an even number of prime factors.
+Wakid also studies combined and separated prime rows
+\cite[Theorem 1.3]{wakid}. The constructions in
+\cite{desk-transfer,desk-growing} involve a reflected prime test or a
+nonnegative composite comparison with a growing parameter. The
+comparison in \cite[eqs.~(22)--(25)]{desk-growing} already addresses
+arbitrary logarithmic precision. Other related questions concern
+preserving divisor data in a target-dependent sieve model \cite{aquila},
+prime-producing sieves \cite{fm} and probabilistic models of prime
+patterns \cite{bft}. A fixed additive reflection and a test against
+genuine primes pose different requirements from ordinary multiple sums.
+
+Our focus is the conjunction of disjoint sets, unit coefficients after
+removing logarithms, pointwise interval estimates, and one choice of
+sets for all error exponents. The signs here carry no restriction on
+the parity of the number of prime factors. Section~\ref{sec:comparison}
+records two direct checks showing why the older fixed weight does not
+by itself give the size conditions. We use the recent manuscripts as
+context only. We make no priority claim.
+
+\paragraph{Proof strategy.}
+On each dyadic block two short divisor polynomials have different means
+and both take the value one at primes. We interpolate them to get a
+prime-containing fractional color, and use their difference for the
+other colors. A mean with denominator $d$ controls progressions of
+integers. A mean with denominator $\vp(d)$ controls prime rows.
+Conditioning on one divisor converts the first mean into the second
+in a pair sum. Finally, a single deterministic rounding preserves all
+these estimates across block boundaries. No statistical independence of
+the primes is assumed.
+
+\section{Short polynomials with exact zeros}\label{sec:poly}
+Fix
+\[
+ c=(1-b)/16,\qquad M_0=\lceil(100/c)^2\rceil,\qquad
+ M_j=2^j M_0,\qquad R_j=2M_j \quad (j\ge0).
+\]
+Let $Y$ be a power of two. We construct the colors of $Y/2<n\le Y$
+using the following polynomials. Put $z_j=Y^{1/M_j}$ and let $K_j(n)$
+count distinct prime divisors of $n$ in $(z_{j+1},z_j]$. For
+$1\le n\le Y$ we have $K_j(n)\le R_j$. Denote by $T_d$ the Chebyshev
+polynomial $T_d(\cos x)=\cos(dx)$ and set
+\begin{align}
+ d_{jr}&=\lceil\sqrt{R_j/r}\rceil,\qquad
+ a_{jr}=T_{d_{jr}}(1-2r/R_j),\nonumber\\
+ Q_j(t)&=\prod_{r=1}^{j+1}
+ \left(\frac{T_{d_{jr}}(1-2t/R_j)-a_{jr}}{1-a_{jr}}\right)^2,
+ &P_i(n)&=\prod_{j\ge i}Q_j(K_j(n)).\label{eq:poly}
+\end{align}
+Empty bands give the factor one. This is a variant of the low-degree
+exact-zero construction in \cite[Lemma 4.4]{sherstov}. The use of
+separate bands with increasing truncation orders is related to the
+Brun--Hooley sieve \cite[\S 2]{ford}.
+
+\begin{lemma}\label{lem:expansion}
+For $0\le t\le R_j$ we have $0\le Q_j(t)\le1$, with $Q_j(0)=1$ and
+$Q_j(1)=\cdots=Q_j(j+1)=0$. For $1\le n\le Y$,
+\[
+ 0\le P_0(n)\le P_i(n)\le1,\qquad
+ P_i(n)=\sum_{d\mid n}\beta_{i,d},\quad
+ \beta_{i,1}=1,\quad |\beta_{i,d}|\le\tau(d).
+\]
+Nonzero coefficients are supported on squarefree $d\le Y^c$ whose
+prime factors are at most $z_i$. In fact $d\le Y^{3c/4}$.
+The expansion also holds on arbitrary
+subsets of the band primes, with $d\mid n$ interpreted as inclusion
+of all prime factors of $d$.
+\end{lemma}
+\begin{proof}
+For $x=\sqrt{r/R_j}\le1/\sqrt8$,
+\[
+ 2\le 2d_{jr}\arcsin x
+    \le\frac{2(1+x)}{\sqrt{1-x^2}}<3.
+\]
+Thus $-1\le a_{jr}\le0$, which gives the bounds and the claimed zeros.
+Since $20(j+1)\le R_j$ in every band, the degree is bounded by
+\[
+ d_j^*=2\sum_{r=1}^{j+1} d_{jr}
+ \le 4\sqrt{R_j(j+1)}+2(j+1)\le R_j,\qquad
+ \sum_{j\ge0}\frac{d_j^*}{M_j}
+ \le\frac{4\sqrt{2/M_0}}{(1-2^{-1/2})^2}+\frac{8}{M_0}<\frac{3c}{4}.
+\]
+In the Newton expansion $Q_j(t)=\sum_{r=0}^{d_j^*}\gamma_{jr}\binom tr$,
+the $r$th forward difference at zero has magnitude at most $2^r$.
+Choosing $r$ primes in a band contributes a squarefree product at most
+$z_j^r$. Disjointness gives a unique contribution for each $d$, proving
+the coefficient bound and the length. For later use,
+$0\le Q_j(t)\le 3^t$ on \emph{all} nonnegative integers $t$ by the
+square in \eqref{eq:poly} and the same expansion.
+\end{proof}
+
+
+\subsection{Two means from one polynomial}
+Write $L_Y=\log Y$. A dimensionless quantity is \emph{negligible} here
+if it is $O_A(L_Y^{-A})$ for every $A>0$. Fixed indices and fixed
+polynomial bounds on parameters are allowed in the constants.
+Put $g_i=\sum_d\beta_{i,d}/d$, a finite rational number depending on
+the block and the construction parameters.
+
+\begin{lemma}[Local means]\label{lem:means}
+For fixed $i$ and sufficiently large $Y$,
+\begin{equation}\label{eq:gsize}
+ c_1 M_i \le L_Y g_i \le c_2 M_i
+\end{equation}
+with absolute positive constants $c_1,c_2$. For fixed $D_0>0$ and
+uniformly for $1\le h\le Y^{D_0}$,
+\begin{align}
+ \sum_{(d,h)=1}\frac{\beta_{i,d}}d
+     &= H(h)g_i+O_A(L_Y^{-A}),\nonumber\\
+ \sum_{(d,h)=1}\frac{\beta_{i,d}}{\vp(d)}
+     &= \SSg(h)g_i+O_A(L_Y^{-A}) \qquad(2\mid h).\label{eq:means}
+\end{align}
+Also, for fixed $B_0>0$, among $n\le Y$ with $P_i(n)>0$, those having
+a prime factor at most $L_Y^{B_0}$, or having a nontrivial square divisor,
+number $O_A(YL_Y^{-A})$.
+\end{lemma}
+\begin{proof}
+Select each prime $p\le z_i$ independently with probability $v_p$.
+The three sums, starting with $g_i$, are expectations by
+Lemma~\ref{lem:expansion} for the respective choices
+\[
+ v_p=1/p,\qquad v_p=\I_{p\nmid h}/p,\qquad
+ v_p=\I_{p\nmid h}/(p-1).
+\]
+In the last case $h$ is even. Thus $v_p\le1/2$.
+Mertens' estimates imply that on each band $\sum_p v_p\le C_0$
+absolutely. Only the reciprocal prime sum and
+$\prod_{p\le z}(1-1/p)\asymp 1/\log z$ are needed. Both follow by
+partial summation from the prime number theorem with a logarithmic
+saving, also a consequence of the modulus-one case used below.
+
+Let $K$ be the number selected in band $j$, $e_j(v)=\Pr(K=0)$ and
+$q_j(v)=\E Q_j(K)$. Then $e_j(v)\ge e^{-2C_0}$,
+$\Pr(K=t)\le C_0^t/t!$ by counting selected $t$-subsets, and
+\begin{equation}\label{eq:tail}
+ 1\le q_j(v)/e_j(v)
+ \le 1+e^{2C_0}\sum_{t\ge j+2}\frac{(3C_0)^t}{t!}.
+\end{equation}
+Every product of these ratios is bounded by an absolute constant.
+Using the first choice of $v_p$ and multiplying the empty-band
+probabilities proves \eqref{eq:gsize}.
+
+
+We compare the products of ratios for the other choices to the first.
+Fix a large $B_1$. Bands with $z_{j+1}\le L_Y^{B_1}$ have
+$j\ge\log_2 L_Y-O_{B_1,M_0}(\log\log L_Y)$. By \eqref{eq:tail} their
+entire product is one up to a negligible error, since the tail of
+$C^t/t!$ past a positive multiple of $\log L_Y$ is
+$\exp(-\Omega(\log L_Y\log\log L_Y))$. For the remaining bands,
+the total change in the prime probabilities is
+\[
+ \ll \sum_{\substack{p\mid h\\p>L_Y^{B_1}}}p^{-1}
+     +\sum_{p>L_Y^{B_1}}p^{-2}\ll_{D_0} L_Y^{1-B_1}.
+\]
+Couple by one uniform variable per prime. In each band the probability
+of any change is at most the sum of the changes there. Since
+$\E 9^K\le e^{8C_0}$, Cauchy--Schwarz bounds the change of $q_j$,
+and hence of the ratio, by a constant times the square root of that
+probability. There are $O(\log L_Y)$ nonempty bands. Telescoping the
+bounded products and choosing $B_1$ large enough proves the assertion
+about the ratios to any prescribed accuracy.
+
+The product of the empty-band probabilities divided by its value for
+$v_p=1/p$ is the product of the local factors of $H(h)$ or $\SSg(h)$
+up to $z_i$. The missing factors give $1+O_{D_0}(L_Y/z_i)$ by the
+same reciprocal sums. As $H(h)\ll_{D_0} L_Y$ by Mertens' estimate,
+\eqref{eq:means} follows.
+
+For actual integers, the presence of a factor at most $L_Y^{B_0}$
+forces at least $j+2$ distinct factors from one of the tail bands if
+$P_i(n)>0$. Mark these factors and count multiples of their product.
+The resulting upper bound in that band is
+$Y C_0^{j+2}/(j+2)!$. This gives the required estimate also with
+$B_0$ replaced by any larger fixed constant. The remaining square
+divisors are covered by $p^2\mid n$ with $p>L_Y^{B_1}$, at total cost
+$O(Y L_Y^{-B_1})$. Increase $B_1$ with the required saving.
+\end{proof}
+
+\subsection{Fractional colors}\label{sec:fractional}
+Choose an integer $k_0\ge3$ larger than $2c_2 M_0$, with
+$k_0\ll M_0$. For a given $k\ge k_0$ choose a fixed $s$ with
+$c_1 M_s>4k$. By \eqref{eq:gsize}, for all sufficiently large
+blocks and $Y/2<x\le Y$,
+\begin{equation}\label{eq:room}
+       g_0\log x<k,\qquad g_s\log x>2k .
+\end{equation}
+Write $\Delta=P_s-P_0$ and $g=g_s-g_0$. Before imposing squarefreeness
+define logarithmic weights by
+\begin{equation}\label{eq:raw}
+  T^0(n)=(\log n)P_0(n)+\frac{k-g_0\log n}{g}\Delta(n),\qquad
+  D_j^0(n)=\frac{\Delta(n)}{g}\quad (1\le j\le k).
+\end{equation}
+Their superscripts designate fractional weights. On primes in the block
+$P_0=P_s=1$ and hence $T^0=\log n$ and $D_j^0=0$. The elementary
+inequality $2k-g_0\log n\le g\log n$ from \eqref{eq:room} gives
+\begin{equation}\label{eq:packing}
+  T^0,D_j^0\ge0,\qquad
+  T^0+\sum_j D_j^0\le(\log n)P_s(n)\le\log n.
+\end{equation}
+On squarefree composites, division by $\log n$ therefore gives
+probabilities for $B,A_1,\ldots,A_k$, with any remainder left
+uncolored. All other composites and $1$ are left uncolored. We also
+leave composites in any exceptional initial blocks uncolored.
+All primes belong to the prime-containing color, including the small
+ones. This convention never changes $\prim$.
+
+
+For $F=T$ or $D_j$ write $F^0(n)=\sum_{d\mid n} b_{F,d}(n)$ in a
+large block, using \eqref{eq:raw} and Lemma~\ref{lem:expansion}. Extend
+the coefficients to real $x$ in the block by the same expressions in
+$\log x$. The following properties hold uniformly there:
+\begin{align}
+ b_{F,d}&=0\quad(d>Y^c),&
+ \sup|b_{F,d}|+\Var b_{F,d}&\ll_k L_Y\tau(d),\label{eq:variation}\\
+ \sum_{(d,h)=1}\frac{b_{F,d}(x)}d
+    &=s_F H(h)+O_A(L_Y^{-A}),&
+ \sum_{(d,h)=1}\frac{b_{F,d}(x)}{\vp(d)}
+    &=s_F\SSg(h)+O_A(L_Y^{-A}) .\label{eq:normal}
+\end{align}
+The last sum requires even $h$ and both allow $h\le Y^{D_0}$.
+Indeed, $g\gg_k 1/L_Y$ by \eqref{eq:room} and the coefficients are
+affine in $\log x$. Replacing $P_i$ by $g_i$ in \eqref{eq:raw} gives
+exactly $k$ and $1$, respectively. Apply Lemma~\ref{lem:means} with
+extra logarithmic saving. This use of $\log x$ rather than $L_Y$ is
+needed for arbitrary logarithmic precision.
+
+\section{Reflected progressions}\label{sec:progressions}
+We give the details of the analytic inputs. For each fixed $C$,
+\begin{equation}\label{eq:div}
+ \sum_{d\le Z}\frac{\tau(d)^C}{d}\ll_C(\log(2Z))^{O_C(1)},\qquad
+ \sum_{d\le Z}\tau(d)^C\ll_C Z(\log(2Z))^{O_C(1)} .
+\end{equation}
+The first estimate follows by taking the Euler product up to $Z$, whose
+local factors are $1+O_C(1/p)$, and the second follows from the first.
+We also use the elementary bound $\tau(d)\ll_\eta d^\eta$ for any
+$\eta>0$, obtained by absorbing each local factor $j+1$ into $p^{j\eta}$
+outside finitely many primes.
+
+\begin{lemma}[Distribution input]\label{lem:bv}
+Take $N^{1-b}\le Z\le N$, $1\le h\le N^3$, and $f=\prim$ or
+$f(u)=g(u)\I_{(u,h)=1}$ with $g=\mu$ or $\lambda$. Put $m=1$ in the
+prime case and $m=0$ otherwise. For fixed $C,A>0$, taking the
+supremum over real intervals $J$,
+\begin{equation}\label{eq:bv}
+ \sum_{d\le Z^{1/8}}\tau(d)^C
+   \max_{(r,d)=1}\sup_{J\subset[1,Z]}
+   \left|\sum_{\substack{u\in J\\ u\equiv r\bmod d}}f(u)
+                -\frac{m|J|}{\vp(d)}\right|
+     \ll_{A,C,b} ZL^{-A}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+First consider $\prim$ and unrestricted $\mu$. At a single upper
+endpoint the Bombieri--Vinogradov theorem for the von Mangoldt function
+\cite[Theorem 1]{bv} gives an unweighted sum of maximal errors
+$O_{A'}(x/\log^{A'}x)$ for moduli up to
+$\sqrt x/\log^{B_{\rm BV}(A')}x$. For the prime indicator we need
+the full logarithmically shortened square-root range in
+\cite[eq.~(1.1)]{gs}. Put $x_0=x/\log^K x$ and $Q=\sqrt x/\log^B x$.
+Given a desired saving, first choose $K,A'$ sufficiently large, then
+$B>B_{\rm BV}(A')+K/2+1$ also large enough to absorb
+$O(Q\sqrt x\log^2 x)$ for prime powers. For every $x_0\le t\le x$,
+$Q\le\sqrt t/\log^{B_{\rm BV}(A')}t$. Subtracting the reduced-class
+average costs at most twice the maximum discrepancy from a common
+main term. Partial summation with $1/\log t$ now applies above $x_0$,
+summing the absolute errors before integration. Below $x_0$ the
+indicator costs $O(x_0\log x+Q)$ summed over the moduli. This proves
+the required prime-indicator input. For $\prim$ itself the prime-power
+removal alone suffices.
+
+
+For $\mu$ we use Granville--Shao \cite[Theorem 1.1(b)]{gs} with
+convolution inverse the constant function one. Their logarithmic
+derivative coefficients are respectively $-\Lambda$ and $\Lambda$,
+and the restriction of $\mu$ to primes is the negative prime indicator.
+Davenport's uniform exponential sum bound \cite[eq.~(1.1)]{gt}
+and additive character orthogonality give the required Siegel--Walfisz
+condition. In fact the sum over any one class is $O_A(ZL^{-A})$.
+To replace the reduced-class average by zero in the sum over moduli,
+one needs the extra factor $1/\vp(d)$. The identity
+\[
+  \mu(u)\I_{(u,h)=1}
+       =\sum_{\substack{v\mid u\\v\mid h^\infty}}\mu(u/v)
+\]
+supplies it. Here $v\mid h^\infty$ means that every prime of $v$
+divides $h$. For $\xi=1/\log L$ and large $N$,
+\begin{equation}\label{eq:smooth}
+ \sum_{v\mid h^\infty}v^{-1+\xi}
+     =\prod_{p\mid h}(1-p^{-1+\xi})^{-1}\ll L^{O(1)} .
+\end{equation}
+Indeed $p^\xi\le e^2$ up to $L^2$, and above $L^2$ there are
+$O(L)$ factors with $p^{-1+\xi}\le e^2/L^2$. Thus $v>Z^\eta$
+has negligible reciprocal sum for any fixed $\eta>0$.
+Taking $h=d$, Davenport at frequency zero for $v\le\sqrt Z$
+and the trivial bound for the tail give
+$\sum_{u\le Z,(u,d)=1}\mu(u)\ll_A ZL^{-A}$ uniformly. Now
+$\sum_{d\le Z}1/\vp(d)\ll L^{O(1)}$ by \eqref{eq:div}.
+
+To pass to intervals, on a grid of mesh $Z/L^K$ sum the endpoint
+estimates with extra saving. For fixed exponent below $1/2$ the
+range of moduli still fits at the smallest positive grid point.
+Between grid points the discrepancy is
+$O(L(Z/(dL^K)+1)+Z/(\vp(d)L^K))$ per modulus. Choose $K$ large.
+For the divisor weights write the unweighted maximum error as $E_d$.
+Cauchy--Schwarz gives
+\[
+ \sum_d \tau(d)^C E_d
+ \le \bigg(\sum_d E_d\bigg)^{1/2}
+      \bigg(\sum_d\tau(d)^{2C}E_d\bigg)^{1/2}.
+\]
+The second sum is $O(ZL^{O_C(1)})$ by the trivial estimate and
+\eqref{eq:div}. These arguments give the unrestricted bounds, in
+particular for $d\le Z^{1/3}$.
+
+For the restricted $\mu$ use the convolution above. For $v\le Z^{1/8}$
+only $(v,d)=1$ occurs and we apply the unrestricted result at $Z/v$,
+using \eqref{eq:smooth} to sum the errors. For larger $v$ sum
+$Z/(vd)+1$. The first part is negligible after \eqref{eq:smooth}.
+There are $N^{o(1)}$ eligible $v\le N$. Indeed, for any fixed
+$0<\eta<1$ their number is bounded by
+$N^\eta\prod_{p\mid h}(1-p^{-\eta})^{-1}$, and the logarithm of
+the product is $O_\eta(L^{1-\eta})$ by summing over $O(L)$ distinct
+integers. This handles the $+1$ term. The same proof gives the
+restricted estimate for $d\le Z^{1/5}$, since
+$Z^{1/5}\le(Z/v)^{1/3}$ on the initial range.
+All these steps work with any fixed positive lower exponent for $Z$
+in terms of $N$, reducing it by a fixed factor as needed.
+
+Finally $\lambda(u)=\sum_{v^2\mid u}\mu(u/v^2)$. For $v\le Z^{1/8}$
+use the restricted estimate at $Z/v^2$ with $(v,dh)=1$ and
+$Z^{1/8}\le(Z/v^2)^{1/5}$. The remaining terms contribute at most
+$O((Z^{7/8}+Z^{1/2+1/8})L^{O_C(1)})$ by summing $Z/(v^2d)+1$.
+\end{proof}
+
+
+\subsection{Removing a negligible set}\label{sec:remove}
+We first prove \eqref{eq:rows} and \eqref{eq:table} for the fractional
+weights of Section~\ref{sec:fractional}. We can work with $F^0$ in
+place of the squarefree restriction. On blocks with $Y\ge\sqrt N$
+the exceptions from Lemma~\ref{lem:means} have total size $\err(N)$.
+Smaller arguments can all be discarded at this stage. In a row sum
+over $a$, the total multiplicity of a given $n=N-au$ including
+$\tau(a)^C$ is bounded by $\tau(N-n)^{C+1}$. By Cauchy--Schwarz
+and \eqref{eq:div}, the cost stays $\err(N)$, even with fixed powers
+of $L$. In pair sums each argument has just one partner. Missing
+main integrals with an argument below $\sqrt N$ also have allowable
+size. For rows this follows by summing
+$O((\sqrt N/a+1)L^{O(1)})$ with the divisor weights.
+Hence we may split the remaining sums into $O(L)$ blocks per
+argument with $Y\in[\sqrt N,2N]$. On each, $L_Y\asymp L$ and all
+parameters bounded by a fixed power of $N$ are bounded by a fixed
+power of $Y$.
+
+\subsection{Proof of the fractional row estimates}
+Fix $a\le N^b$ coprime to $N$, put $Z=N/a$, and restrict $N-au$
+to one block. The resulting part of $J$ is an interval, say $J'$.
+Expand $F^0(N-au)$ using \eqref{eq:variation}. Since $(au,N)=1$,
+a divisor $d$ of $N-au$ satisfies $(d,Na)=1$. For such a $d$ the
+condition is the reduced class $u\equiv Na^{-1}\bmod d$.
+We have $d\le(2N)^c\le Z^{1/8}$ for large $N$.
+
+For $f=\prim$ restore the excluded primes dividing $N$ after restricting
+to these $d$. Regrouping by $u$ and using \eqref{eq:variation} bounds
+the cost by $N^{o(1)}$ per row. Lemma~\ref{lem:bv} and partial summation
+then give, with error $O_A(ZL^{-A})$, the main integral
+\[
+ \int_{J'}\sum_{(d,Na)=1}\frac{b_{F,d}(N-at)}{\vp(d)}\dd t
+     = s_F\SSg(Na)|J'|+O_A(ZL^{-A})
+\]
+by \eqref{eq:normal}. For $f=\mu(u),\lambda(u)$ use $h=N$
+in Lemma~\ref{lem:bv}. For $\mu(au)$ use
+$\mu(a)\mu(u)\I_{(u,a)=1}$ and $h=Na$, and for $\lambda(au)$
+use complete multiplicativity. These four tests have zero main term.
+
+For $f=1$ use inclusion-exclusion over $r\mid N$ to enforce $(u,N)=1$.
+As $(r,d)=1$, the Chinese remainder theorem and partial summation give
+\[
+ \frac{\vp(N)}{N}\int_{J'}\sum_{(d,Na)=1}
+    \frac{b_{F,d}(N-at)}{d}\dd t
+   +O(N^{c+o(1)}).
+\]
+Each progression has interval counting error $O(1)$ before partial
+summation, so \eqref{eq:variation} gives the stated error even after
+the $\tau(N)$ choices of $r$. By \eqref{eq:normal} the main term is
+$s_F H(a)|J'|+O_A(ZL^{-A})$ since $(a,N)=1$.
+These errors sum to $\err(N)$ by \eqref{eq:div}, the freedom in $A$,
+and $b+c<1$. This proves the fractional version of Theorem~\ref{th:rows}.
+
+
+\subsection{Conditioning on a divisor in the first coordinate}
+The mixed prime entries of \eqref{eq:table} follow from the row $a=1$,
+with $I$ or $N-I$. For two fractional colors, let $I'$ be the part of
+$I$ with $n$ and $m=N-n$ each in a specified block. In the expansions
+of $F^0(n),G^0(m)$ we require $(de,N)=1$ and $(d,e)=1$. Conversely,
+given these conditions, $d\mid n$, $e\mid N-n$ and $r\mid n$ for
+$r\mid N$ specify one class modulo $der$. Thus inclusion-exclusion
+for $(n,N)=1$ gives
+\begin{align}
+ \C_{I'}(F^0,G^0)
+ &=\frac{\vp(N)}{N}\int_{I'}
+  \sum_{(d,N)=1}\frac{b_{F,d}(t)}{d}
+  \sum_{(e,Nd)=1}\frac{b_{G,e}(N-t)}{e}\dd t
+  +O(N^{2c+o(1)}).\label{eq:condition}
+\end{align}
+The error follows as above using the product variation bound.
+The inner sum is $s_G H(Nd)+O_A(L^{-A})$. The outer absolute
+coefficient sum with denominator $d$ is at most a fixed power of $L$
+by \eqref{eq:variation} and \eqref{eq:div}. Now the key cancellation is
+\[
+  \frac{\vp(N)}{N}\,\frac{H(Nd)}d=\frac{1}{\vp(d)}
+              \qquad((d,N)=1).
+\]
+The remaining mean is $s_F\SSg(N)+O_A(L^{-A})$ by
+\eqref{eq:normal}. Summing over the blocks proves the fractional
+pair estimates. This calculation also covers $F=G$. The divisor
+polynomials on the two blocks need not use the same cutoff.
+
+
+\section{One deterministic choice of the sets}\label{sec:round}
+To avoid ambiguity, the weights in the preceding section were
+probabilities times logarithms. We now turn them into disjoint sets.
+We control unweighted indicators first and restore logarithms at
+the end.
+
+\begin{lemma}[Finite rounding]\label{lem:round}
+Let finitely many independent variables take values in finite sets
+with rational probabilities. In each of $H_0\ge1$ tests, a sum $S$
+has $m\ge1$ real summands, each centered, bounded in magnitude by
+two, and depending on at most two variables. Within a test the
+sets of variables used by different summands are disjoint.
+The tests themselves may overlap arbitrarily. Given an integer $r\ge1$,
+an outcome in the support exists with
+\begin{equation}\label{eq:disc}
+                  |S|\le 8r H_0^{1/(2r)}\sqrt m
+\end{equation}
+for every test. For rational summands one can find it deterministically
+in time polynomial in $r$, the explicit input length and the number
+of terms.
+\end{lemma}
+\begin{proof}
+Expand $\E S^{2r}$. A term with an index occurring once vanishes.
+At most $r$ distinct indices remain. For each possible number
+$j\le r$ of such indices there are at most $m^j j^{2r}$ words to
+consider, and each expectation has absolute value at most $2^{2r}$.
+Hence $\E S^{2r}\le(8r)^{2r}m^r$. Use the potential
+$\sum_{\rm tests}S^{2r}/m^r$. Fix variables in a prescribed order,
+choosing at each step a supported value minimizing the conditional
+expectation of this potential. It cannot increase because the
+previous value is the probability-weighted average. The final potential
+is at most $H_0(8r)^{2r}$, which gives \eqref{eq:disc}.
+
+After any choices the still random summands in a given test remain
+independent, though they may now have nonzero means. For each summand
+$\zeta$ tabulate the polynomial $\sum_{j=0}^{2r}\E(\zeta^j)t^j/j!$
+under the conditional law by enumerating at most two variables.
+Multiply modulo $t^{2r+1}$ and take $(2r)!$ times the coefficient
+of $t^{2r}$. This computes the conditional moment. The degrees and
+the number of arithmetic operations are polynomial as claimed.
+For bit complexity, a common denominator may be obtained by multiplying
+the probability denominators and the $2r$th powers of the value
+denominators, with a factor $(2r)!$ per polynomial and the factors
+$m^r$ for the tests. The resulting bit length and the logarithms of
+the absolute numerator bounds are polynomial. Reduced rational
+arithmetic therefore suffices.
+\end{proof}
+
+\subsection{Rational probabilities}
+In each block compute rational approximations to the unweighted color
+probabilities with absolute error $O_k(Y^{-10})$ at each integer,
+keeping the prescribed prime values and assigning zero to forbidden
+colors. In particular, on composites keep all probabilities exactly zero
+when $P_s(n)=0$, a rational test. Use clipping to $[0,1]$ and divide the
+vector by the larger
+of one and its sum. On sufficiently large blocks \eqref{eq:packing}
+shows that this increases the approximation error by at most a fixed
+factor. Assign the remainder to the uncolored state. These changes
+give allowable errors by Section~\ref{sec:remove} since arguments
+at least $\sqrt N$ have error $O_k(N^{-5})$.
+
+For completeness this prescription can be made effective without
+knowing a threshold for the prime number theorem. If $g\le0$, leave
+the composites uncolored. Otherwise use the displayed formulas and
+the clipping rule, which can affect whole blocks only finitely often
+apart from the stated approximation error. To compute $g_i$ exactly,
+form the distribution of $K_j$ in each nonempty band using the product
+of the polynomials $1-1/p+t/p$. Average $Q_j$ against it and multiply.
+The band endpoints are tested by integer powers and $d_{jr}$ by
+integer square comparisons. For nonempty bands $M_j=O(\log Y)$,
+and \eqref{eq:poly} uses rational arguments and polynomially many
+bits. More explicitly, a common denominator for evaluations of each
+Chebyshev factor at all relevant integer counts can be obtained by
+clearing $R_j^{d_{jr}}$ before division by $1-a_{jr}$. The distribution
+denominators divide the product of the band primes. Their bit lengths,
+and those of $g_i$ and $1/g$ when defined, are polynomial in $Y$.
+Rational approximation to $\log n$ to any polynomial number of bits
+takes polynomial time, for instance by reduction to $[1,2]$ and the
+power series for the inverse hyperbolic tangent. This gives the
+specified probability precision with polynomial work. Trial division
+is sufficient to determine all prime and squarefree predicates. The
+fixed integers $M_0,s,k$ can be part of the algorithm.
+
+
+\subsection{Block order and tests}
+Process the dyadic blocks in increasing order, starting with $Y=2$.
+At the start of a block use the already chosen indicators on earlier
+blocks and the rational probabilities on the present and later blocks.
+The prime indicator is always fixed. In the present block give each
+integer an independent categorical variable with the stated probabilities.
+Each test is the change caused by moving this block from its
+probabilities to indicators. For each component $T,D_j$ use its
+unweighted version, so that an integer in $T$ has the prime or $B$
+label. Include all the following tests.
+\begin{enumerate}
+\item Sums of each component on every interval in the block.
+\item For $4\le N\le Y^2$ even, $1\le a<N$ with $(a,N)=1$, use
+all intervals of consecutive integers in $[1,(N-1)/a]$ in the row
+of Theorem~\ref{th:rows}. The test functions are the six listed there
+with $\prim$ replaced by $\I_{\PP}$. Retain only terms whose
+argument $N-au$ lies in the block.
+\item For the same $N$, use all intervals in $[1,N-1]$ and every
+ordered pair of unweighted components, also allowing the prime
+indicator. Form the coprime pair sums and retain terms with at least
+one argument in the block.
+\end{enumerate}
+Only integer endpoints matter for these finite tests. In the row
+case $u\mapsto N-au$ is injective. In a pair sum, group the two
+possible orientations of each unordered pair together. The involution
+$n\mapsto N-n$ partitions the indices into disjoint pairs, since
+the diagonal is excluded for $N>2$. A grouped change is centered by
+independence at distinct integers, has magnitude at most two, and
+uses variables disjoint from all other groups of that test. A fixed
+prime indicator causes no difficulty. In particular this reasoning
+does not replace the two orientations by independent random choices.
+
+There are $O_k(Y^8)$ tests by counting $N,a$ and two endpoints.
+Ignore tests with no terms. Use Lemma~\ref{lem:round} with
+$r=\lceil\log_2(2Y)\rceil$ and a fixed tie-breaking order. This
+bounds each change by $O_k(\sqrt m\log(2Y))$ for its own number
+$m$ of groups. All rational probabilities needed through $Y^2$
+are known without looking at any future rounding decisions. The
+procedure is deterministic and uses polynomial time in the last
+block size, hence also in the length of the requested prefix. The
+bound is a complexity statement, with no assertion of practical
+running time.
+
+\subsection{Telescoping}
+For a given $N$ telescope the changes of the row and pair sums as
+blocks are processed. Changes in blocks $Y<\sqrt N$ need no test.
+For pair sums they touch $O(\sqrt N)$ unordered pairs in total.
+For rows use the multiplicity bound from Section~\ref{sec:remove}.
+Every other relevant block satisfies $\sqrt N\le Y\le2N$, so the
+tests above apply. There are at most $N/a$ summands for each row and
+at most $N$ groups for each pair sum. Thus their unweighted total
+changes, uniformly in the interval, are respectively
+\[
+ O_k(\sqrt{N/a}\, L^2),\qquad O_k(\sqrt N\, L^2)
+\]
+on the tested blocks. Multiplication by the missing logarithms costs
+$O(L^2)$ by partial summation, since products of two logarithms of
+the positive affine arguments have supremum and variation $O(L^2)$.
+Finally
+\[
+ \sqrt N\,L^4\sum_{a\le N^b}\frac{\tau(a)^C}{\sqrt a}
+ \ll N^{(1+b)/2} L^{O_C(1)}=\err(N)
+\]
+by \eqref{eq:div}. This proves both theorems for $T,D_j$.
+Linearity gives the estimates for $D$, and \eqref{eq:cells} gives
+the one for $W$. The proof uses the same rounded sets for all rows,
+intervals and error exponents.
+
+\begin{corollary}[Individual sizes]\label{cor:size}
+For $F=T,D_j$ or $D$ and every fixed $A_0>0$,
+\[
+ \sum_{2\le n\le X} F(n)=s_F X+O_{A_0}(X(\log X)^{-A_0}).
+\]
+In particular $|A_j\cap[1,X]|\sim X/\log X$ and
+$|B\cap[1,X]|\sim (k-1)X/\log X$.
+\end{corollary}
+\begin{proof}
+On a block sum the divisor expansion over any subinterval and use
+the first mean of \eqref{eq:normal} with $h=1$. The floor error is
+$O(Y^{c+o(1)})$. Apply Lemma~\ref{lem:means} for the squares and
+the first family of rounding tests with partial summation. Sum the
+blocks, discarding $n\le\sqrt X$ trivially. For $B$ subtract the
+prime number theorem, then remove the logarithms by partial summation.
+\end{proof}
+
+
+\begin{corollary}[Unrestricted ordered pairs]\label{cor:nogcd}
+Equations \eqref{eq:table}, \eqref{eq:cells} and \eqref{eq:unit}
+still hold when all pair counts and correlations omit the coprimality
+condition. In \eqref{eq:rows} one can sum over all $a\le N^b$ and all
+integers $u\in J$, using the same main terms for $(a,N)=1$ and zero
+for $(a,N)>1$.
+\end{corollary}
+\begin{proof}
+For $F=T,D_j,D$ or $\prim$, the number of $n<N$ in its support with
+$(n,N)>1$ is $\err(N)$. Indeed, for a common prime $p\le L^{B_1}$
+use Lemma~\ref{lem:means} on the blocks above $\sqrt N$ with a slightly
+larger logarithmic exponent. The rule for zero probabilities preserves
+the support restriction exactly, and a prime input with such a factor
+is itself small. For larger common primes the bound is
+$N\sum_{p\mid N,\ p>L^{B_1}}1/p\ll NL^{1-B_1}$. The arguments below
+$\sqrt N$ are harmless. Increase $B_1$ for the required saving.
+Every newly counted pair uses such an argument, and in the row
+version every new $n=N-au$ satisfies $(n,N)>1$. Sum with multiplicity
+at most $\tau(N-n)^{C+1}$ as in Section~\ref{sec:remove}. The
+corollary follows, including the possible prime diagonal.
+\end{proof}
+
+\section{How much support is necessary?}\label{sec:support}
+For a real bounded test $w$ on $\mathbb R$, write
+\[
+ C_w(F,G;N)=\sum_{\substack{n+m=N\\n,m\ge1,\ (n,m)=1}}
+                   w(n/N)F(n)G(m),\qquad R_w(N)=C_w(\prim,\prim;N).
+\]
+All interval estimates above give the corresponding estimates for
+fixed bounded-variation tests on $[0,1]$ by partial summation. In the
+pair main term one replaces $|I|$ by $N\int_0^1w(t)\dd t$,
+absorbing the bounded endpoint intervals.
+
+\begin{proposition}[Dyadic lower bound]\label{prop:cost}
+Let $w\ge0$ be bounded, continuous at some $r\in(0,1/2)$ with
+$w(r)>0$. Suppose $|U(n)|\le\log n$ for $n\ge1$ and
+$C_w(U,U;N)=R_w(N)+o(N)$ along the even integers. Denote the number
+of nonzero summands of $C_w(U,U;N)$ by $K_{w,U}(N)$. As
+$X\to\infty$ through integers,
+\[
+ \sum_{\substack{X<N\le2X\\2\mid N}}K_{w,U}(N)
+       \gg_w \frac{X^2}{\log^2 X},\qquad
+ \#\{n\le2X:U(n)\ne0\}\gg_w\frac{X}{\log X}.
+\]
+The constants are independent of $U$. The starting point can depend
+on $U$.
+\end{proposition}
+\begin{proof}
+Choose $0<a<b'<c'<d$, $a+c'\ge1$, $b'+d\le2$, so that
+$w(s/(s+t))\ge h>0$ for $s\in(a,b']$ and $t\in(c',d]$.
+A small rectangle at $(3r/2,3(1-r)/2)$ suffices. The prime number
+theorem gives logarithmic prime sums asymptotic to $(b'-a)X$ and
+$(d-c')X$ on the two dilated intervals. For large $X$ all such
+pairs are distinct odd primes and have even sum in $(X,2X]$.
+Their contribution is $\gg_w X^2$ and all other prime summands are
+nonnegative. The errors sum to $o(X^2)$, while each summand for $U$
+has magnitude at most $\|w\|_\infty\log^2(2X)$. This proves the
+first inequality. An ordered pair has a unique sum, so the cost on
+the left is bounded by the square of the support size, proving the
+second.
+\end{proof}
+
+For the constructed $W$ and any fixed $w$ as in the proposition with
+bounded variation, these orders are attained. Indeed,
+\[
+  \sum_{\substack{N\le 2X\\2\mid N}}\SSg(N)
+  \le \sum_{N\le 2X}\sum_{d\mid N}\frac{\mu^2(d)}{\vp(d)}
+  \le 2X\prod_p\left(1+\frac1{p(p-1)}\right)\ll X .
+\]
+Use Corollary~\ref{cor:counts} on the full interval for the upper
+bound and Corollary~\ref{cor:size} for the individual sizes. This
+establishes optimal orders in $X$ only. It gives no claim about the
+smallest possible $k$ or about pointwise support lower bounds for
+arbitrary $U$.
+
+\subsection{The density parameter and short divisor sums}
+Our intensity $k$ can be chosen $O((1-b)^{-2})$. A separate question
+is how small the prime-containing fractional color could be in this
+particular method. Suppose, on the odd squarefree integers of $(X,2X]$,
+a function with values in $[0,1]$ and equal to one at primes is
+approximated in total absolute error $o(X/\log X)$ by
+$\sum_{d\mid n,\ d\le X^\alpha}c_{X,d}$ with constant coefficients on
+that interval. A companion note \cite{costnote} treats this stronger
+approximation requirement. It does not follow from the reflected row
+estimates.
+
+To check the relevance of this question here, take a dyadic block
+$Y=2X$ and freeze the coefficient of $\Delta$ in $T^0(n)/\log n$
+at $n=Y$. The change in that coefficient is $O_k(1/\log Y)$ by
+\eqref{eq:room}. On the block $\Delta\ge0$ and its sum is
+$O_k(Y/\log Y)$ by Lemma~\ref{lem:means} and the floor error
+$O(Y^{c+o(1)})$. Thus the total change is $O_k(Y/\log^2 Y)$, with
+length at most $Y^{3c/4}\le X^c$ for $X\ge8$. The mass of the frozen
+function on the odd squarefree inputs, in units $X/\log X$, tends to
+$k$ by \cite[\S 6]{costnote}. Hence \cite[Theorem 1]{costnote} gives
+\[
+ k\ge \max\left\{32/(1-b),\,256/(7(1-b)^2)\right\}.
+\]
+This restriction uses the chosen length $c=(1-b)/16$. The rounding
+preserves selected sums and need not preserve individual values in
+absolute mean.
+
+
+\section{A comparison and verification limits}\label{sec:comparison}
+The following checks use only the definition in \cite[eq.~(4)]{wakid}.
+On squarefree composites put
+\[
+ E(n)=2\sum_{d\mid n}\mu(d)\max(0,\log(\sqrt n/d))
+\]
+and set $E=0$ elsewhere. For $n$ a product of $2r$ distinct primes
+in $[Z,2Z]$, with $r$ fixed and $Z\to\infty$,
+\[
+ \frac{E(n)}{\log n}\longrightarrow
+ \frac1r\sum_{j<r}(-1)^j\binom{2r}{j}(r-j)
+   =\frac{(-1)^{r-1}}r\binom{2r-2}{r-1}.
+\]
+Indeed a product of $j<r$ factors contributes $(r-j)\log Z+O_r(1)$
+inside the positive part. For $j\ge r$ the contribution is $O_r(1)$.
+For the last identity take the coefficient of $x^r$ in
+$(1-x)^{2r} x/(1-x)^2$. In particular six factors give limit $2$,
+and there is no uniform bound on $|E(n)|/\log n$.
+
+The difference in support can also be seen without any estimate for
+signed cancellation. Take the two separated intervals in the proof of
+Proposition~\ref{prop:cost}. In each dilated interval count $pq$ with
+$3\le p\le X^{1/4}$ prime and $q$ prime. Here $q\gg X^{3/4}$ so the
+factorization is unique. Each count is of order
+$X\log\log X/\log X$ by the prime number theorem and the reciprocal
+prime sum. Among the resulting pairs, those with a common small
+factor number $O(X^2/\log^2 X)$ by convergence of $\sum_p p^{-2}$.
+A common large factor gives at most $O(X^{3/2})$ choices. All remaining
+pairs have even sum in $(X,2X]$, and $E(pq)=2\log p>0$. The preceding
+mean bound for $\SSg$ now gives some even $N$ in this range with
+\[
+ K_{w,E}(N)\gg_w (\log\log N)^2\SSg(N)N/\log^2 N.
+\]
+This comparison concerns the number of terms. It is consistent with
+a bound for their absolute weighted mass.
+
+\paragraph{Formal verification.}
+The accompanying Lean project checks statements about ordinary primes
+and finite sums, including Proposition~\ref{prop:cost} via the prime
+number theorem in Mathlib, the signed error calculation under explicit
+hypotheses, and the implication from \eqref{eq:gap}. It also treats
+the multiband Chebyshev divisor expansion, including the support and
+coefficient bounds, the finite product identities for its two means,
+and the elementary fractional packing inequalities. The formal
+\texttt{rawBlockPair\_estimate} combines the coprimality condition,
+the Chinese remainder theorem and variation estimates. It assumes
+explicit local mean bounds on each block. The analytic estimates and
+the complete construction of the infinite sets in
+Theorems~\ref{th:colors} and \ref{th:rows} remain paper proofs. In
+particular the Lean predicate for the eight estimates is a hypothesis
+when it is used. No theorem in this work settles binary Goldbach.
+
+\paragraph{Provenance.}
+This working draft, the code and the internal checks were developed
+with AI assistance, including proof search, literature comparison,
+editing and formalization. The repository gives the scope and commands
+of the checks. Internal review does not establish priority or substitute
+for expert review.
+
+
+\begin{thebibliography}{99}\small
+\bibitem{aquila}
+W.~Aquila,
+\href{https://hexagonmath.org/pdf/2612.00985v2}{\emph{M\"obius and Liouville on prime complements in arithmetic progressions}}.
+Hexagon 2612.00985v2, 2026. See Theorem B for the model comparison.
+
+\bibitem{bft}
+W.~Banks, K.~Ford and T.~Tao,
+\href{https://arxiv.org/abs/1908.08613}{\emph{Large prime gaps and probabilistic models}}.
+arXiv:1908.08613.
+
+\bibitem{desk-dual}
+eugenewang5425,
+\href{https://gist.github.com/eugenewang5425/054795ec28c20d15c4957c70df4631c1}{\emph{Sharp half-length divisor weights on the rough-fifth simplex and an even-layer transfer}}.
+Goldbach Research Desk 8251, 18 December 2026. Public research notes,
+\texttt{Dual.md} and \texttt{Power.md}.
+
+\bibitem{desk-transfer}
+eugenewang5425,
+\href{https://gist.github.com/eugenewang5425/507e3c064d3d6f2f548061b80e430d23}{\emph{Signed weights, a two-parameter Ford--Maynard sieve calculation and a pointwise composite correlation}}.
+Goldbach Research Desk 8251, 19 December 2026. Public research notes,
+\texttt{Transfer.md}, Theorem 5.
+
+\bibitem{desk-growing}
+eugenewang5425,
+\href{https://gist.github.com/eugenewang5425/cf0741f5bf557f5db2692f44aef13868}{\emph{Fixed-even signed matching and a double-sieve bound for rough prime or semiprime complements}}.
+Goldbach Research Desk 8251, 19 December 2026. Public research notes,
+\texttt{Growing.md}.
+
+\bibitem{ford}
+K.~Ford,
+\href{https://ford126.web.illinois.edu/sieve2023.pdf}{\emph{Sieve methods}}.
+Lecture notes, Spring 2023, \S 2.
+
+\bibitem{fm}
+K.~Ford and J.~Maynard,
+\href{https://arxiv.org/abs/2407.14368}{\emph{On the theory of prime producing sieves}}.
+arXiv:2407.14368, in particular \S\S 6 and 9.
+
+\bibitem{gs}
+A.~Granville and X.~Shao,
+\href{https://arxiv.org/abs/1706.05710}{\emph{When does the Bombieri--Vinogradov theorem hold for a given multiplicative function?}}
+arXiv:1706.05710, Theorem 1.1(b).
+
+\bibitem{gt}
+B.~Green and T.~Tao,
+\href{https://arxiv.org/abs/0807.1736}{\emph{The M\"obius function is strongly orthogonal to nilsequences}}.
+arXiv:0807.1736, equation (1.1) for Davenport's bound.
+
+\bibitem{bv}
+K.~S.~Kedlaya,
+\href{https://kskedlaya.org/18.785/bombieri.pdf}{\emph{The Bombieri--Vinogradov theorem (statement)}}.
+MIT 18.785 lecture notes, Spring 2007, Theorem 1.
+
+\bibitem{costnote}
+neibc, \emph{The cost of bounded divisor sums that equal one on primes}.
+\href{https://github.com/neibc/goldbach/blob/main/papers/divisor-cost.pdf}{Working draft in the same repository}, 2027.
+
+\bibitem{sherstov}
+A.~A.~Sherstov,
+\href{https://web.cs.ucla.edu/~sherstov/pdf/algopoly-sicomp.pdf}{\emph{Algorithmic polynomials}}.
+\S 4.2, Lemma 4.4 and the construction that follows.
+
+\bibitem{wakid}
+M.~Wakid,
+\href{https://hexagonmath.org/pdf/2612.07344v1}{\emph{Signed composite correlations and the parity problem in binary Goldbach}}.
+Paper II, Hexagon 2612.07344v1, 2026.
+\end{thebibliography}
+\end{document}

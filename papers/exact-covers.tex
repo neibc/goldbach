@@ -1,0 +1,1124 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in,top=.94in,bottom=1.04in,headheight=15pt,headsep=19pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[unicode,pdfencoding=auto]{hyperref}
+\definecolor{ink}{HTML}{163856}
+\definecolor{ocean}{HTML}{05655F}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ocean,urlcolor=ocean,
+  pdftitle={Exact divisor sums on a dyadic interval},
+  pdfauthor={neibc},pdfsubject={Working paper in analytic number theory}}
+\renewcommand{\sectionmark}[1]{}
+\makeatletter
+\def\ps@research{\let\@oddfoot\@empty\let\@evenfoot\@empty
+  \def\@oddhead{\small\color{ink}\sffamily Goldbach\enspace/\enspace Research note\hfill
+  \normalfont\small\textit{Exact divisor sums}\qquad\thepage}\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{research}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Sx}{\mathcal S}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\Qq}{\mathcal Q}
+\newcommand{\I}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\opt}{\mathfrak S_{\alpha,h}}
+\DeclareMathOperator{\dist}{dist}
+\setlength{\parskip}{2.5pt plus 1pt minus 1pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.7em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{ocean}\sffamily\bfseries WORKING PAPER \hfill 1 JANUARY 2027}
+\par\smallskip\noindent{\color{ink}\rule{\linewidth}{1.3pt}}
+\begin{flushleft}
+{\fontsize{24}{28}\selectfont\bfseries\color{ink}
+Exact divisor sums on a dyadic interval\par}
+\medskip
+{\large\href{https://github.com/neibc/goldbach}{neibc}}\quad
+{\small AI-assisted research draft \enspace$\cdot$\enspace Theorem 2 verified in Lean 4}
+\end{flushleft}
+
+
+\begin{abstract}
+How many products of two distinct odd primes must a short divisor sum
+accept if it takes only the values zero and one and accepts every prime?
+We impose both conditions only on the odd squarefree integers in
+$(X,2X]$. For every fixed $0<\alpha<1/2$ and divisors up to $X^\alpha$,
+the minimum count, in units of $X/\log X$, is
+$\log\log X-\log\log\log X-\log\sigma+o(1)$.
+Here $\sigma$ is the degree--sensitivity exponent of Boolean functions.
+We recover all coefficients at odd squarefree indices of an arbitrary
+divisor sum of length $X^\gamma$, for fixed $\gamma<1$, from its values
+on the interval. This extends the Boolean identity to a full cube
+of prime divisibility variables. We also treat a prescribed absolute
+error budget and a fixed number of allowed values that may vary with $X$.
+\end{abstract}
+
+\section{The extremal problem}
+
+Write $L=\log X$ and let $\Sx_X$ consist of the odd squarefree integers
+in $(X,2X]$. Letters $p,q$ denote primes. Fix $0<\alpha<1/2$ and an
+integer $h\ge2$. On $\Sx_X$ take a function $F$ with values in $[0,1]$
+such that $F(p)=1$ for every prime in the interval and
+$\mathcal A=F(\Sx_X)$ has size at most $h$. For real coefficients put
+\begin{equation}\label{eq:data}
+ P(n)=\sum_{\substack{d\mid n\\d\le X^\alpha}}c_d,\qquad
+ e_X=\frac LX\sum_{n\in\Sx_X}|F(n)-P(n)|,\qquad
+ S_X(F)=\frac LX\sum_{\substack{2<p<q\\X<pq\le 2X}}F(pq).
+\end{equation}
+We set $c_d=0$ at even and nonsquarefree indices, which are invisible
+on $\Sx_X$. Thus $P$ is defined on all positive integers.
+The coefficients, $F$ and its set of values may depend on $X$.
+There is no bound on the coefficients and no separation condition
+on the values. For $\eta\ge0$ define
+\[
+ \opt(X,\eta)=\inf_{F,P\,:\, e_X\le\eta}S_X(F)
+\]
+under the preceding conditions. The constant function one is feasible.
+All logarithms are natural. We use the term semiprime for the products
+in \eqref{eq:data}, with each product counted once.
+
+For a Boolean function $f$ write $s(f)$ for the largest number of
+single-bit flips changing its value at one input, and $\deg f$ for
+the degree of its real multilinear polynomial. Define
+\begin{equation}\label{eq:sigma}
+ m(d)=\max_{\deg f\le d}s(f),\qquad
+ \sigma=\sup_{d\ge2}\frac{\log m(d)}{\log d},
+\end{equation}
+where $d$ is integral and all finite numbers of input bits are allowed.
+We recall below why $\log 6/\log 3\le\sigma\le2$ and why the supremum
+is also a limit.
+
+\begin{theorem}[The constant term]\label{th:constant}
+If $h\alpha<1$, then
+\begin{equation}\label{eq:constant}
+ \opt(X,0)=\log L-\log\log L-\log\sigma+o(1).
+\end{equation}
+For any fixed $c>h\alpha$ the formula holds uniformly with
+$0\le\eta\le X^{-c}$ in place of zero. In particular, the exact
+formula holds for indicators throughout $0<\alpha<1/2$.
+All the upper bounds here can be attained to within $o(1)$ by
+indicators with zero error.
+\end{theorem}
+
+The constant comes from a cutoff at $L^{\sigma+o(1)}$ for the
+smaller prime. Sensitivity limits the number of primes above
+$L^\sigma$ at which an exact Boolean divisor sum can vanish.
+Conversely, a function sensitive in every coordinate at the origin
+can force vanishing at every odd prime up to $L^{\sigma-\eps}$
+for any fixed small $\eps>0$. Evaluating the divisor sum at such
+primes takes us outside the original interval.
+
+\begin{theorem}[Coefficient recovery]\label{th:recovery}
+Fix $0<\gamma<1$. For all sufficiently large $X$ the matrix
+\[
+ \big(\I_{d\mid n}\big)_{\substack{n\in\Sx_X\\
+        d\le X^\gamma,\ d\ \mathrm{odd\ and\ squarefree}}}
+\]
+has full column rank over the reals.
+\end{theorem}
+
+In particular, when $P$ is an indicator on $\Sx_X$, the identity
+$P(P-1)=0$ extends to all positive integers. Its divisor expansion
+has length at most $X^{2\alpha}$. This is where $2\alpha<1$ enters.
+Theorem~\ref{th:recovery} fails for $\gamma=1$, since an odd prime
+$d$ in $(2X/3,X)$ has no odd multiple in $(X,2X]$.
+
+\begin{theorem}[A prescribed error budget]\label{th:budget}
+Let $0\le\eta=\eta_X\to0$ and put
+\[
+ V=\min\{L,\log(1/\eta)\},\qquad V=L\ \mathrm{if}\ \eta=0.
+\]
+In either of the following ranges we have
+\begin{equation}\label{eq:budget}
+ \opt(X,\eta)=\log V-\log\log V+O_{\alpha,h}(1).
+\end{equation}
+\begin{enumerate}
+\item If $(h+1)\alpha\le1$, the estimate holds for every such budget.
+\item If $h\alpha<1$, it holds for $\eta\le L^{-C_{\alpha,h}}$ with a
+sufficiently large fixed $C_{\alpha,h}$.
+\end{enumerate}
+The upper bound uses indicators in both ranges.
+\end{theorem}
+
+For example, when $\alpha\le1/3$, $h=2$ and $\eta=L^{-1}$, the
+answer is $\log\log L-\log\log\log L+O_\alpha(1)$.
+The choice of error budget can change even the leading term.
+
+\paragraph{Background and scope.}
+A companion draft \cite[Theorem 2]{cost} proves divergence of
+$S_X(F)$ for each fixed $h$ and $e_X=o(1)$ throughout $0<\alpha<1/2$.
+Here we study the minimum to additive precision in the ranges
+above. The arguments below are independent of that result.
+The degree--sensitivity exponent in \eqref{eq:sigma} is an existing
+quantity in Boolean complexity. Our arithmetic argument leaves its
+numerical value undetermined. All counts in this paper concern one
+integer variable. They give no lower bound for representations of a
+specified even integer as a sum of primes.
+
+\section{Two preliminary estimates}
+
+\subsection{The smaller prime}
+
+Our analytic input is the classical prime number theorem with
+$\vartheta(y)=\sum_{p\le y}\log p=y+O(y/\log^2 y)$. For instance,
+take modulus one in \cite[Theorem 1]{kedlaya} and remove proper prime
+powers at cost $O(\sqrt y\log^2 y)$. By partial summation,
+\begin{equation}\label{eq:pnt}
+ \pi(y)=\frac y{\log y}+O\left(\frac y{\log^2 y}\right),\qquad
+ \sum_{p\le y}\frac1p=\log\log y+C_0+O(1/\log y).
+\end{equation}
+Indeed the second error follows by integrating the error in $\pi(y)$
+against $y^{-2}$ and bounding the tail at infinity. In particular
+$\prod_{p\le y}(1-1/p)\asymp1/\log y$ for $y\ge2$, by taking logarithms.
+
+\begin{lemma}\label{lem:tail}
+For $z\to\infty$ and $z\le\sqrt X$ we have
+\begin{equation}\label{eq:tail}
+ W_X(z):=\frac LX
+ \sum_{\substack{z<p<q\\X<pq\le2X}}1
+ =\log\frac{L-\log z}{\log z}+o(1).
+\end{equation}
+For fixed $a>0$ this gives
+$W_X(L^a)=\log L-\log\log L-\log a+o(1)$.
+\end{lemma}
+\begin{proof}
+The terms with $p>\sqrt X$ cost $O(1/L)$ since $p,q\le 2\sqrt X$.
+For $p\le\sqrt X$ we automatically have $q>p$, and uniformly
+\begin{equation}\label{eq:qcount}
+ \frac LX\#\{q:X/p<q\le2X/p\}
+ =\frac{1+O(1/L)}{p(1-\log p/L)}.
+\end{equation}
+The accumulated error is $O((\log L)/L)$. The factor
+$(1-\log p/L)^{-1}$ is increasing and at most two.
+Partial summation with \eqref{eq:pnt} therefore gives
+\[
+ W_X(z)=\int_{\log z/L}^{1/2}\frac{\dd t}{t(1-t)}
+       +O(1/\log z)+O((\log L)/L).
+\]
+The antiderivative $\log(t/(1-t))$ vanishes at $1/2$.
+\end{proof}
+
+For all $2\le z\le\sqrt X$ the proof also gives $W_X(z)=O(\log L)$.
+The upper endpoint $1/2$ and the factor in \eqref{eq:qcount} are both
+needed for the constant term.
+
+\subsection{Degree and sensitivity}
+
+We give elementary details to specify the exponent used here.
+The quadratic bound on sensitivity in terms of degree follows already
+from the block sensitivity bound of Nisan and Szegedy
+\cite[Lemma 3.8]{ns}. For stronger bounds on the quadratic coefficient
+see Wellens \cite[Theorem 1.2]{wellens}. For the following interpolation
+argument compare the square nodes in \v Spalek
+\cite[Definition 3 and Lemmas 4--5]{spalek}.
+
+\begin{lemma}\label{lem:interp}
+Let $H$ be a real polynomial of degree at most $d$ with values in an
+interval of length $B$ at $0,1,\ldots,N$. If $1\le d^2\le N$, then
+\[
+ |H(1)-H(0)|\le 8 B d^2/N.
+\]
+\end{lemma}
+\begin{proof}
+Interpolate at $a i^2$ for $0\le i\le d$, where
+$a=\lfloor N/d^2\rfloor$. At 1 the absolute value of the $i$th
+Lagrange coefficient for $i\ge1$ is at most
+\[
+ \frac1{a i^2}\prod_{\substack{1\le j\le d\\j\ne i}}
+ \frac{j^2}{|j^2-i^2|}
+ =\frac1{a i^2}\frac{2(d!)^2}{(d-i)!(d+i)!}
+ \le\frac2{a i^2}.
+\]
+Apply this to $H-H(0)$, use $\sum_{i\ge1}i^{-2}\le2$ and
+$a\ge N/(2d^2)$.
+\end{proof}
+
+A multilinear polynomial of degree at most $d$ on $N$ bits has
+averages on the layers of Hamming weight $k$ given by a polynomial
+of degree at most $d$ in $k$. A monomial using $j$ bits has average
+$\binom{k}{j}/\binom{N}{j}$. We will use this observation for both
+real-valued and Boolean functions.
+
+\begin{lemma}\label{lem:exponent}
+For each $d\ge1$, $m(d)$ is the largest $N$ for which there is a
+Boolean function of degree at most $d$ on $N$ bits with
+$f(0)=0$ and $f(e_i)=1$ at every unit vector. Moreover,
+\[
+ \lim_{d\to\infty}\frac{\log m(d)}{\log d}=\sigma,\qquad
+ \frac{\log 6}{\log 3}\le\sigma\le2.
+\]
+\end{lemma}
+\begin{proof}
+At a point attaining maximum sensitivity, fix the insensitive
+coordinates and complement inputs as needed to move the point to zero.
+Complement the output if necessary. These operations do not increase
+degree. Conversely, the indicated values give sensitivity $N$.
+The layer averages then change by one from layer zero to layer one.
+Lemma~\ref{lem:interp}, or $N<d^2$, gives $N\le8d^2$. Thus the maximum
+exists, since parity also gives $m(d)\ge d$.
+
+Substituting independent copies of a normalized inner function into
+all inputs of a normalized outer function gives
+$m(ab)\ge m(a)m(b)$. Indeed, one input flip at the origin changes
+one inner output from zero to one, and the total degree is at most
+$ab$. For fixed $a\ge2$ and $a^k\le d<a^{k+1}$, monotonicity gives
+$m(d)\ge m(a)^k$. Taking a lower limit and then the supremum over
+$a$ proves the limit formula. The quadratic estimate now gives
+$\sigma\le2$.
+
+For the lower bound take the six-bit example of Kushilevitz
+\cite[Example 6.3.2]{hkp}. One description uses the five vertices of a
+pentagon and one extra point. Form ten triples from the five edges
+with the extra point, and the complements of the five diagonals
+within the pentagon. Every pair occurs twice and every point occurs
+five times. On a subset of size $k$, take
+$k-\binom{k}{2}$ plus the number of contained triples. At sizes
+$0,1,2,3$ the values are Boolean by inspection. At sizes $4,5,6$
+the numbers of triples are $2,5,10$ by inclusion--exclusion.
+This gives the required function of degree three.
+\end{proof}
+
+The exponent is also the supremum of $\log s(f)/\log\deg f$ over
+functions of degree at least two with positive sensitivity. Indeed
+$m(d)\ge d$, and a function of degree at most one has sensitivity
+at most one by its affine form. Thus a maximizer for $m(d)$ with
+$d\ge2$ can be used at its actual degree. This is the convention in
+the public problem list \cite{c37}. The list distinguishes recent
+fixed-degree computations, including AI-assisted work, from bounds
+on the exponent. For an example of the former see the Lean source
+\cite{wei}. We use none of those computational claims.
+
+\section{Recovering coefficients from the interval}\label{sec:recover}
+
+We prove Theorem~\ref{th:recovery} with an error estimate that uses
+only selected test integers. Write
+\[
+ D=X^\gamma,\quad Y=X/D,\quad K=\lceil1/(1-\gamma)\rceil+1,\quad
+ b=\log 2,\quad \nu=\frac{b}{200 K 2^K}.
+\]
+Let $\Qq$ be a set of primes greater than $Y$. In each interval
+\begin{equation}\label{eq:cells}
+ (Y e^{j\nu},Y e^{(j+1)\nu}],\qquad j\ge0,\qquad Y e^{j\nu}<2X,
+\end{equation}
+require at least $3K$ members of $\Qq$. This is possible for all
+large $X$ by \eqref{eq:pnt}. For a finite subset $I$ of $\Qq$ write
+$q_I=\prod_{q\in I}q$, with $q_\varnothing=1$.
+
+\begin{lemma}[Extending a bound on products]\label{lem:extend}
+Let $1\le l\le K$, $0<T\le X$ and $b/2^{K-l}\le u\le b$.
+We may forbid any fixed set of at most $2(K-l)$ members of $\Qq$.
+On ordered $l$-tuples of distinct remaining primes suppose $G$ is a
+sum of functions each independent of at least one coordinate.
+If $|G|\le E$ for $T<\prod_i q_i\le e^u T$, then
+$|G|\ll_\gamma (1+L)^{l-1}E$ for $\prod_i q_i\le e^uT$.
+\end{lemma}
+\begin{proof}
+For $l=1$ the function is constant. If there is an allowed prime
+at most $T$, then $T>Y$ and $(T,e^uT]$ includes a full interval
+of \eqref{eq:cells}, with an allowed prime in it.
+
+Suppose $l>1$ and the product is at most $T$. Increase only the first
+coordinate, from $x$ to $x'$ in the interval three places to the right
+of its present interval in \eqref{eq:cells}. We can avoid the forbidden
+primes and the other coordinates. We have
+$2\nu\le\log(x'/x)\le4\nu\le u/2$, and the needed interval exists
+since $x\le T\le X$. Repeat until the product first exceeds $T$.
+This takes $O_\gamma(1+L)$ steps and the final product is at most
+$e^uT$.
+
+For one step write the remaining coordinates as $\mathbf y$.
+The difference $G(x',\mathbf y)-G(x,\mathbf y)$ is a sum of
+functions each missing a coordinate of $\mathbf y$. The terms
+missing the first coordinate cancel. For
+\[
+ T/x<\prod y_i\le e^{u/2}T/x
+\]
+the difference has absolute value at most $2E$. Forbid $x,x'$ in
+addition to the original exclusions. Induction with parameters
+$l-1,T/x,u/2$ bounds the difference by
+$O_\gamma((1+L)^{l-2}E)$ at the actual tuple, whose remaining
+product is at most $T/x$. Summation over the steps proves the lemma.
+\end{proof}
+
+\begin{proposition}[Local coefficient estimate]\label{prop:local}
+Let $A(n)=\sum_{d\mid n}a_d$, with $a_d=0$ unless $d\le D$ is odd
+and squarefree. Let $\Rr$ be a nonempty set closed under taking
+divisors, consisting of odd squarefree $r\le D$ with all prime factors
+at most $Y$ and at most $m$ prime factors in total. Suppose
+\begin{equation}\label{eq:tests}
+ |A(rq_I)|\le\tau\qquad
+ (r\in\Rr,\ I\subseteq\Qq,\ 1\le |I|\le K,\ X<rq_I\le2X).
+\end{equation}
+There is a constant $C=C(\gamma)$ such that
+\begin{equation}\label{eq:local}
+ |a_{r q_I}|\le L^C 2^{Cm}\tau\qquad
+ (r\in\Rr,\ I\subseteq\Qq,\ rq_I\le D).
+\end{equation}
+Here $I$ may be empty.
+\end{proposition}
+
+\begin{proof}
+Process $r$ in increasing order of the integer
+$\lfloor\log r/\log Y\rfloor$. This integer is less than $K$.
+Suppose that the coefficients for all earlier classes are bounded
+by $H$, initially zero. For each $r$ in the current class set
+\[
+ T=X/r,\qquad B_r(I)=\sum_{s\mid r}a_{s q_I}.
+\]
+First we recover bounds for $B_r(I)$ with $q_I\le T/Y=D/r$,
+in order of increasing $j=|I|$, starting at $j=0$. We have
+$l=j+1\le K$ since $Y^j\le D$.
+
+Let $U$ be an $l$-element subset of $\Qq$ with $T<q_U\le2T$.
+Expand the test value as
+\[
+ A(rq_U)=\sum_{J\subseteq U} B_r(J).
+\]
+In $B_r(U)$ every nonzero term has $s q_U\le D$, hence $s<r/Y$.
+Its small part belongs to an earlier class, so
+$|B_r(U)|\le 2^m H$. If $|J|\le j-1$, at least two primes were
+removed and $q_J\le2T/Y^2\le T/Y$. We have already bounded these
+terms in the inner induction. Let $H'$ bound their individual
+absolute values, initially zero. Thus
+\[
+ G(U)=\sum_{q\in U}B_r(U\setminus\{q\}),\qquad
+ |G(U)|\le\tau+2^m H+2^K H'.
+\]
+Each summand omits a coordinate. Lemma~\ref{lem:extend} with $u=b$
+extends this estimate to all $q_U\le2T$ at a cost
+$O_\gamma((1+L)^{l-1})$.
+
+To extract $B_r(I)$ for a given $j$-element $I$, adjoin $l$ further
+primes from the first interval of \eqref{eq:cells}, avoiding $I$.
+Every $l$-subset of the union has product at most
+$q_I Y e^{l\nu}\le2T$. Indeed, each missing prime of $I$ exceeds $Y$.
+Let $M_a$ be the average of $B_r$ on $j$-subsets containing exactly
+$a$ members of $I$. Averaging $G$ on $l$-subsets with exactly $a$
+members of $I$ gives
+\[
+ aM_{a-1}+(l-a)M_a,\qquad 0\le a\le j,
+\]
+with the first term absent at $a=0$. Each deletion of a member of
+$I$ gives the first kind of subset, and the other deletions give the
+second kind, uniformly by symmetry. Solving successively bounds
+$M_j=B_r(I)$ by $O_\gamma(1)$ times the bound on $G$. The number of
+inner steps is bounded in terms of $\gamma$, so
+\[
+ |B_r(I)|\le L^{O_\gamma(1)}(\tau+2^m H)
+ \qquad(q_I\le D/r).
+\]
+
+After performing this step for the whole class, invert on divisors,
+\[
+ a_{r q_I}=\sum_{s\mid r}\mu(r/s)B_s(I).
+\]
+For $s$ in the same class the estimate applies since $q_I\le D/s$.
+For earlier classes $|B_s(I)|\le 2^m H$. Each inversion has at most
+$2^m$ terms. There are at most $K$ classes, proving \eqref{eq:local}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:recovery}]
+Take $\Qq$ to consist of all primes greater than $Y$, and $\Rr$ to
+consist of all eligible small parts $r$ with no further restriction
+on their number of prime factors. We can take $m=\lfloor\log D/\log2\rfloor$.
+Every odd squarefree $d\le D$ has the form $rq_I$. All tests in
+\eqref{eq:tests} lie in $\Sx_X$. Apply \eqref{eq:local} with $\tau=0$.
+\end{proof}
+
+\section{The constant in the exact problem}\label{sec:constant}
+
+For any polynomial $g$ of degree at most $k$, $g(P(n))$ is a divisor
+sum of length at most $X^{k\alpha}$. Indeed the product of several
+divisibility indicators is the indicator for their least common
+multiple. This also preserves the restriction to odd squarefree
+indices. In the other direction, restricting a divisor sum of length
+$X^a$ to products of distinct specified primes larger than $z>1$
+gives a Boolean-cube polynomial of degree at most
+$\lfloor aL/\log z\rfloor$. The variables record which primes are
+present. Each divisor using $j$ such primes exceeds $z^j$ for $j>0$.
+
+\begin{lemma}\label{lem:boolean}
+Suppose $B(n)$ is a divisor sum of length $X^a$, for a fixed $a>0$,
+taking values in $\{0,1\}$ on all odd squarefree integers, with
+$B(1)=1$. For $z=L^\sigma$,
+\[
+ \sum_{\substack{p>z\\ B(p)=0}}\frac1p=o(1).
+\]
+\end{lemma}
+\begin{proof}
+The set of such primes is finite because $B(p)=B(1)$ for $p>X^a$.
+At the origin of the cube on these primes every coordinate is
+sensitive. For $d=\lfloor aL/\log z\rfloor$ its size is at most
+$m(d)\le d^\sigma$ for all large $X$. Its reciprocal sum is at most
+\[
+ \frac{d^\sigma}{z}\le (a/\log z)^\sigma=o(1).
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:constant} for zero error]
+Write $\mathcal A=F(\Sx_X)$, so $1\in\mathcal A$ for large $X$.
+For $h\alpha<1$ the divisor sum
+\begin{equation}\label{eq:Q}
+ Q(n)=\prod_{v\in\mathcal A}(P(n)-v)
+\end{equation}
+has length at most $X^{h\alpha}$ and vanishes on $\Sx_X$.
+By Theorem~\ref{th:recovery} all its coefficients vanish. Consequently
+$P(n)\in\mathcal A$ for every $n$ and $P(1)=1$ by evaluating at an
+interval prime. Form
+\[
+ B(n)=\prod_{v\in\mathcal A\setminus\{1\}}
+             \frac{P(n)-v}{1-v}.
+\]
+This is the indicator of $P(n)=1$, with length at most
+$X^{(h-1)\alpha}$. The denominators need no lower bound here.
+
+In a semiprime $pq$ counted in \eqref{eq:data} we have
+$q>\sqrt X>X^\alpha$. Thus $F(pq)=P(pq)=P(p)\ge B(p)$.
+Lemma~\ref{lem:boolean} and \eqref{eq:qcount} show that the loss
+among products with $L^\sigma<p\le\sqrt X$ is $o(1)$. Therefore
+\[
+ S_X(F)\ge W_X(L^\sigma)-o(1)
+ =\log L-\log\log L-\log\sigma-o(1).
+\]
+
+For the upper bound fix $0<\eps<\sigma$, put
+$z=L^{\sigma-\eps}$ and $d=\lfloor\alpha L/\log z\rfloor$.
+By Lemma~\ref{lem:exponent}, $m(d)=L^{\sigma+o(1)}$, which exceeds
+the number of odd primes up to $z$ for all large $X$. Restrict a
+fully sensitive function on $m(d)$ bits to this many coordinates,
+fixing unused inputs at zero. Complement the output to get value one
+at zero and zero at all unit vectors. Substitute $\I_{p\mid n}$ for
+the bit indexed by $p$. Every monomial gives one squarefree divisor
+at most $z^d\le X^\alpha$. The resulting indicator $F=P$ accepts
+all interval primes. At a semiprime it equals one exactly when
+$p>z$, since $q>z$. Its mass is $W_X(z)$. First let $X\to\infty$
+and then $\eps\downarrow0$ in the resulting upper limit for the
+centered minimum. This proves \eqref{eq:constant}.
+\end{proof}
+
+\begin{remark}[Two prescribed values]
+If the allowed values are $v,1$ with $0\le v<1$, replace an exact
+$P$ by $(P-v)/(1-v)$ and conversely. The exact minimum with these
+allowed values is $v W_X(2)$ plus $1-v$ times the indicator minimum.
+For any exact two-valued $F$, this normalization can only decrease
+the mass. Thus the exact indicator minimum is also the minimum for
+at most two freely chosen values.
+\end{remark}
+
+\begin{proposition}[Beyond the range of the constant]\label{prop:range}
+If $h\alpha>1$, then for any $1/h<\beta<\beta'<\alpha$,
+\[
+ \limsup_{X\to\infty}
+  \left(\opt(X,0)-\log L+\log\log L+\log\sigma\right)
+ \le -\frac1{h-1}\int_\beta^{\beta'}\frac{\dd t}{t(1-t)}<0.
+\]
+\end{proposition}
+\begin{proof}
+Choose $0<\alpha_0<\min(\beta,\alpha-\beta')$. Take an optimal exact
+indicator $G$ of length $X^{\alpha_0}$, which exists since the domain
+is finite. Its minimum is given by \eqref{eq:constant} with $h=2$.
+Put
+\[
+ P(n)=G(n)\left(1-\frac1{h-1}
+           \sum_{X^\beta<p\le X^{\beta'}}\I_{p\mid n}\right),
+ \qquad F=P\ \text{on }\Sx_X.
+\]
+The length is at most $X^{\alpha_0+\beta'}$.
+No $n\le2X$ has $h$ distinct marked factors for large $X$, since
+$h\beta>1$. The displayed expression therefore uses at most $h$
+values in $[0,1]$ on $\Sx_X$ and accepts every interval prime.
+On products $pq$ with $p$ in the marked range we have $G(pq)=1$
+since both primes exceed $X^{\alpha_0}$. On the other semiprimes
+the mass is unchanged. Subtract
+$(W_X(X^\beta)-W_X(X^{\beta'}))/(h-1)$ and use
+Lemma~\ref{lem:tail}.
+\end{proof}
+
+This example rules out the same constant in the indicated range.
+It does not determine the minimum there. At $h\alpha=1$, the
+companion paper \cite{critical} bounds the minimum within an additive
+constant. The exact constant at the boundary remains open.
+
+\section{Stability of the constant under small errors}
+
+We first record how to choose the test primes for
+Proposition~\ref{prop:local}. Keep $D,Y,K$ as in that proposition.
+In each interval of \eqref{eq:cells} draw $3K$ primes independently
+with replacement, with probabilities proportional to $1/q$ within
+that interval. There are $O_\gamma(L)$ draws. By \eqref{eq:pnt}
+each interval has reciprocal prime sum $\gg_\gamma 1/L$, uniformly
+since $Y=X^{1-\gamma}$. The probability of drawing a particular
+$q$ at a given position is thus at most $O_\gamma(L/q)$. With
+probability $1-O_\gamma(L^3/Y)$ there are no repetitions, and we
+can also avoid any prescribed set of at most $K$ primes at this cost.
+This is a finite selection argument.
+
+\begin{lemma}\label{lem:coeffsmall}
+Take $\gamma=h\alpha<1$ and suppose $e_X\le X^{-c}$ for fixed
+$c>\gamma$. Write $Q$ from \eqref{eq:Q} as
+$Q(n)=\sum_{d\mid n}a_d$. For all sufficiently large $X$,
+\[
+ \max_{d\le D}|a_d|\le X^{-(c-\gamma)/3}.
+\]
+\end{lemma}
+\begin{proof}
+Let $\tau=X^{-(c-\gamma)/2}$. The set $\mathcal E$ of $n\in\Sx_X$
+where $|P(n)-F(n)|>\tau$ has size at most $Xe_X/(L\tau)$.
+Outside this set in $\Sx_X$, one factor of \eqref{eq:Q} has absolute
+value at most $\tau$, and all the others are at most two.
+Thus $|Q(n)|\le 2^{h-1}\tau$ there.
+
+Fix a candidate odd squarefree $d\le D$. Write it as $r q_J$ with
+all primes of $J$ greater than $Y$ and all prime factors of $r$ at
+most $Y$. Use the divisors of $r$ for $\Rr$. Adjoin the primes
+of $J$ to the draws above to obtain $\Qq$, avoiding collisions.
+We claim that the draws can be chosen so that no test in
+\eqref{eq:tests} belongs to $\mathcal E$.
+
+Indeed, any such test uses at least one random prime. A product
+of just the fixed factors divides $d<X$. For specified positions
+and fixed part $d'\mid d$, its probability of giving any particular
+$n\in\Sx_X$ is at most
+\[
+ O_\gamma(L^K)\frac{d'}{n}.
+\]
+The random factors are determined up to at most $K!$ orders.
+There are $L^{O_\gamma(1)}2^{\omega(r)}$ choices of positions
+and fixed part, where $\omega$ counts distinct prime factors.
+For $n\le X^2$ we have $\omega(n)=O(L/\log L)$, as the product
+of $j$ distinct primes is at least $j!$. Hence the probability of
+a bad test is bounded by
+\[
+ X^{o(1)}\frac{D}{X}|\mathcal E|
+ \le X^{\gamma-c+o(1)}/\tau=o(1).
+\]
+This and the collision estimate prove the claim.
+Apply \eqref{eq:local} with $m=\omega(r)$ and test bound
+$2^{h-1}\tau$. It gives $|a_d|\le X^{o(1)}\tau$ as required.
+The constants are uniform in $d$. The prime samples may be chosen
+separately for each coefficient.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{th:constant}]
+The upper bound follows from the exact case. For the lower bound,
+Lemma~\ref{lem:coeffsmall} and the estimate for $\omega(n)$ imply
+\[
+ \dist(P(n),\mathcal A)^h\le |Q(n)|\le X^{-(c-\gamma)/3+o(1)}
+ \qquad(n\le X^2)
+\]
+for large $X$. Indeed there are at most $2^{\omega(n)}$ contributing
+divisors and the product bounds the distance to the power
+$|\mathcal A|$ from below. This first gives distance less than one,
+which permits the exponent $h$.
+
+We separate a cluster near one without dividing by a possibly tiny
+minimum spacing in $\mathcal A$. Put $\lambda=1/L$. In
+$[1-2\lambda,1-\lambda]$ there is an open gap of length at least
+$\lambda/(h+1)$ containing no member of $\mathcal A$, by subdividing
+at the members in this interval. Label the values above the midpoint
+of this gap by one and the others by zero. Interpolate the labels by
+a real polynomial $g$ of degree at most $h-1$. On $[-1,2]$ we have
+\[
+ |g'(x)|\ll_h L^{h-1}.
+\]
+To see this, order the nodes increasingly. Every divided difference
+of positive order on a consecutive list with constant labels is zero.
+For mixed labels the outer nodes differ by at least $\lambda/(h+1)$,
+so the recursion bounds divided differences of order $j$ by
+$(2(h+1)/\lambda)^j$. Differentiating the Newton interpolation formula
+proves the estimate, since $h$ is fixed and all nodes lie in $[0,1]$.
+
+It follows that $A(n)=g(P(n))$ is within $X^{-\delta}$ of the label
+of a nearest node for all $n\le X^2$, with some fixed $\delta>0$.
+The length of $A$ is at most $B_0=X^{(h-1)\alpha}<X$.
+Let $b(n)$ be the nearest bit to $A(n)$ on this range. Define
+\[
+ B(n)=\sum_{\substack{d\mid n\\d\le B_0}} b_d,\qquad
+ b_d=\sum_{s\mid d}\mu(d/s)b(s)
+\]
+at odd squarefree indices and take all other coefficients zero.
+By divisor inversion, $b_d$ differs from the corresponding coefficient
+of $A$ by at most $2^{\omega(d)} X^{-\delta}$. Consequently
+$|B(n)-A(n)|\le X^{-\delta+o(1)}$ on $n\le X^2$.
+Since $B$ is integral it equals $b$ there.
+
+Now $B(B-1)$ has length at most $B_0^2<X^2$ and vanishes up to
+$X^2$. Ordinary divisor inversion makes all its coefficients zero.
+Thus $B$ is globally Boolean. On interval primes $P(p)=P(1)$, so
+\eqref{eq:pnt} gives $|P(1)-1|\le 2e_X$ for large $X$. Hence
+$B(1)=1$. Whenever $B(p)=1$ and $p\le\sqrt{2X}$, the nearest node
+to $P(p)$ has label one and $P(p)\ge1-3/L$.
+
+For $L^\sigma<p\le\sqrt X$ discard the primes with $B(p)=0$.
+Their total contribution to the unrestricted semiprime count in
+our units is $o(1)$ by Lemma~\ref{lem:boolean} and \eqref{eq:qcount}.
+For all other such primes use $P(pq)=P(p)$ and subtract $e_X$ once.
+This gives
+\[
+ S_X(F)\ge (1-3/L)(W_X(L^\sigma)-o(1))-e_X.
+\]
+Lemma~\ref{lem:tail} proves the assertion.
+\end{proof}
+
+\section{Lower bound for a prescribed budget}
+
+We now prove the lower bound in Theorem~\ref{th:budget}.
+It suffices to control a sample of primes instead of the full
+coefficient list. Write
+\[
+ \gamma=h\alpha<1,\quad D=X^\gamma,\quad Y=X/D,\quad
+ u=\tfrac12\min(\alpha,1-\gamma).
+\]
+Keep the notation $Q(n)=\sum_{d\mid n}a_d$ from \eqref{eq:Q}.
+Set
+\begin{equation}\label{eq:choices}
+ t=\frac{100\log V}{V},\qquad R=\lceil V^4\rceil,\qquad
+ m=\lfloor\gamma/t\rfloor,\qquad \tau=e^{-V/4}.
+\end{equation}
+Here $V\to\infty$, $e_X\le e^{-V}$ and $V\le L$. Eventually $t<u$,
+$X^t\ge V^{100}$, $m=o(V)$ and $m\log R\le V/20$.
+
+\begin{lemma}\label{lem:sample}
+Let $\mathcal Z$ be any set of primes in $(X^t,X^u]$ with
+$\sum_{p\in\mathcal Z}1/p\ge1$. In either range of
+Theorem~\ref{th:budget} there are $R$ distinct primes in
+$\mathcal Z$ such that
+\begin{equation}\label{eq:smallcoeff}
+ |a_r|\le e^{-V/5}
+\end{equation}
+for every product $r\le D$ of a subset of the chosen primes,
+including the empty product.
+\end{lemma}
+\begin{proof}
+Make $R$ independent draws with replacement from $\mathcal Z$
+with probabilities proportional to $1/p$. Each atom has mass at
+most $1/p$. The collision probability is at most $R^2X^{-t}=o(1)$.
+When the primes are distinct let $\Rr$ consist of their subset
+products up to $D$. It is closed under divisors and every member
+has at most $m$ prime factors, all less than $Y$.
+
+\paragraph{The range $(h+1)\alpha\le1$.}
+If an odd squarefree $s\le D$ has all its prime factors at most
+$X^u$, each prime $X/s<q\le2X/s$ is greater than $X^\alpha$.
+Then $sq\in\Sx_X$ and $P(sq)=P(s)$. The prime $q$ is the unique
+factor above $X^\alpha$, so the completed products have no repetitions
+as $s$ and $q$ vary. There are at least $X/(4sL)$ choices of $q$
+by \eqref{eq:pnt}, uniformly since $X/s\ge Y$. Hence
+\[
+ \sum_s \frac{\dist(P(s),\mathcal A)}s\le4e_X
+\]
+over these $s$, including $s=1$.
+For $k$ fixed positions the probability that their draws are distinct
+and give such an $s$ with distance greater than $\tau$ is at most
+$4k!e_X/\tau$. Each product has at most $k!$ orders. Since
+$\binom Rk k!\le R^k$, the total failure probability apart from
+collisions is at most
+\[
+ 4(m+1)R^m e_X/\tau=o(1).
+\]
+Choose a successful sample. Then $|Q(s)|\le 2^{h-1}\tau$ on $\Rr$.
+Divisor inversion gives $|a_r|\le 2^{m+h-1}\tau\le e^{-V/5}$.
+
+\paragraph{The range $h\alpha<1$ with small budget.}
+We have $V\ge C_{\alpha,h}\log L$ eventually. Independently draw the
+additional primes in \eqref{eq:cells} as in the preceding section,
+with $K$ defined using $\gamma$. Their ranges are disjoint from
+$\mathcal Z$. We again bound the probability of collisions separately.
+
+Fix $k\le m$ original positions and $1\le l\le K$ additional positions.
+The probability of distinct draws in these positions giving
+$n\in\Sx_X$ with $|P(n)-F(n)|>\tau$ is at most
+\[
+ O_\gamma(1)\,k!\,l!\,L^l
+    \sum_{\substack{n\in\Sx_X\\|P(n)-F(n)|>\tau}}\frac1n
+ \ll_\gamma k!\,l!\,L^l\,\frac{e_X}{L\tau}.
+\]
+The two groups of prime factors are distinguishable by size.
+There are $O_\gamma(L)$ additional positions. Summing over all
+choices, the probability of any bad test apart from collisions is
+\[
+ \ll_\gamma L^{2K}(m+1)R^m e_X/\tau=o(1)
+\]
+for $C_{\alpha,h}$ sufficiently large. A successful sample gives
+\eqref{eq:tests} for $Q$ with test bound $2^{h-1}\tau$.
+By Proposition~\ref{prop:local},
+\[
+ |a_r|\le L^C2^{Cm+h}\tau\le e^{-V/5}\qquad(r\in\Rr).
+\]
+For both estimates one may take $C_{\alpha,h}>100(C+2K+1)$, using
+$m=o(V)$. This proves \eqref{eq:smallcoeff}.
+\end{proof}
+
+\begin{proof}[Lower bound in Theorem~\ref{th:budget}]
+Let $\mathcal Z$ consist of the primes in $(X^t,X^u]$ with
+$P(p)<1-1/\log V$. If its reciprocal sum is at least one, take the
+sample of Lemma~\ref{lem:sample}. We may now evaluate $P$ at
+\emph{every} subset product $s$ of this sample, even if $s>2X$.
+Every divisor of $s$ in the support of $Q$ belongs to $\Rr$. Hence
+\[
+ |Q(s)|\le (m+1)R^m e^{-V/5}<1.
+\]
+Since $\mathcal A\subset[0,1]$, we obtain $-1<P(s)<2$ on the entire
+cube. Average $P$ on subsets of size $k$. This gives a polynomial
+$H(k)$ of degree at most $d=\lfloor\alpha/t\rfloor$ at $0,\ldots,R$.
+For large $V$ we have $1\le d^2\le R$. By Lemma~\ref{lem:interp},
+\[
+ |H(0)-H(1)|\ll d^2/R=o(1/\log V).
+\]
+Yet $H(0)=P(1)\ge1-2e_X$ by the prime count and
+$H(1)<1-1/\log V$ by construction. This contradiction proves
+$\sum_{p\in\mathcal Z}1/p<1$.
+
+For all the other primes in the range, use $P(pq)=P(p)$ and
+subtract the entire error $e_X$ once. By \eqref{eq:pnt} and
+\eqref{eq:qcount},
+\[
+ S_X(F)\ge(1-1/\log V)(1-O(1/L))
+       \big(\log(u/t)-1+o(1)\big)-e_X
+ \ge \log V-\log\log V-O_{\alpha,h}(1).
+\]
+The endpoint $X^t$ tends to infinity, as required in the reciprocal
+prime estimate.
+\end{proof}
+
+\section{Matching the budget by a sieve}
+
+Let $F_z(n)$ be one if $n$ has no prime factor at most $z$ and zero
+otherwise. For $2\le z<\sqrt X$ it accepts every interval prime and
+$S_X(F_z)=W_X(z)$. We give the upper estimate with its dependence on
+the error budget. The construction is a Brun--Hooley sieve, using
+the product of even Bonferroni truncations as in Ford and Halberstam
+\cite[eqs.~(1)--(2)]{fh}.
+
+\begin{lemma}\label{lem:brun}
+Fix $0<\lambda<\alpha$. For $U\to\infty$, $U=o(L)$, put
+$z=(2X)^{1/U}$ and $a=\lfloor\lambda U/2\rfloor$. There is a
+divisor sum of length at most $X^\alpha$ for which $F=F_z$ has
+\begin{equation}\label{eq:brun}
+ e_X\ll_{\alpha,\lambda} U\sum_{r\ge 2a+1}\frac{C_1^r}{r!}
+               +L\log L\,X^{-1+\alpha},
+\end{equation}
+where $C_1$ depends only on $\alpha,\lambda$.
+\end{lemma}
+\begin{proof}
+For even $r\ge0$ and $k\ge0$ write
+\[
+ B_r(k)=\sum_{i=0}^r(-1)^i\binom ki,\qquad
+ 0\le B_r(k)-\I_{k=0}\le\binom{k}{r+1}.
+\]
+For $k\ge1$ Pascal's identity gives $B_r(k)=\binom{k-1}r$,
+which proves the inequalities. Fix $\rho>1$ so large that
+$\lambda\rho/(\rho-1)<\alpha$. Partition the primes up to $z$ into
+\[
+ (z_{j+1},z_j],\qquad z_j=(2X)^{1/(\rho^j U)},\qquad j\ge0.
+\]
+Only $O(\log L)$ intervals are nonempty. Let $K_j(n)$ count the
+distinct prime factors of $n$ in interval $j$, set $r_j=2(a+j)$,
+and initially include the prime two. Then
+\[
+ P(n)=\prod_j B_{r_j}(K_j(n)),\qquad
+ 0\le P(n)-F_z(n)
+ \le\sum_j \binom{K_j(n)}{r_j+1}
+               \prod_{i\ne j} B_{r_i}(K_i(n)).
+\]
+The inequality follows by telescoping the product difference and
+using the nonnegative upper factors on the other intervals.
+
+A binomial coefficient $\binom{K_j(n)}s$ counts subsets of $s$
+distinct primes dividing $n$. In the divisor expansion of $P$ or
+of any one summand on the right, every coefficient has magnitude
+at most one, since the intervals are disjoint. All indices are
+squarefree. Their exponents to base $2X$ are at most
+\[
+ \sum_{j\ge0}\frac{2(a+j)}{\rho^j U}+\frac1U
+ \le \frac{\lambda\rho}{\rho-1}
+       +\frac1U\left(1+\frac{2\rho}{(\rho-1)^2}\right).
+\]
+This is less than $\alpha$ by a fixed margin for large $X$, so
+the indices are at most $X^\alpha$.
+
+Select each prime up to $z$ independently with probability $1/p$,
+and use $K_j$ for the selected counts. In this model a divisor
+indicator has mean $1/d$. Thus the sum of each upper summand over
+all $X<n\le2X$ equals $X$ times its model mean with error
+$O(X^\alpha)$, by counting multiples. By \eqref{eq:pnt} and
+$z_{j+1}^\rho=z_j$, the sum of the selection probabilities within
+each interval is at most $C_1=O_\rho(1)$, including the last
+interval meeting $[2,\infty)$. Write $v_j=\Pr(K_j=0)$. Then
+\[
+ v_j\ge e^{-2C_1},\qquad
+ \E\binom{K_j}s\le C_1^s/s!,\qquad
+ \E B_{r_j}(K_j)\le v_j+C_1^{r_j+1}/(r_j+1)!.
+\]
+Here $\log(1-1/p)\ge-2/p$, and the factorial bound follows by
+counting ordered choices. The product of the last upper bounds
+is $\ll\prod_j v_j\ll1/\log z\ll U/L$, since the relative errors
+are summable uniformly in $a$. By independence and the lower
+bound on each $v_j$, the sum of the model means on the right
+of the telescoping inequality is
+\[
+ \ll \frac UL\sum_{j\ge0}\frac{C_1^{r_j+1}}{(r_j+1)!}.
+\]
+Summing the errors for the nonempty intervals, restricting the
+nonnegative bound to $\Sx_X$, and deleting the even indices in
+$P$ gives \eqref{eq:brun}.
+\end{proof}
+
+\begin{proof}[Upper bound in Theorem~\ref{th:budget}]
+If $\eta<X^{-1/4}$, then $V\asymp L$. Choose $z=\alpha L/2$.
+The product of all primes up to $z$ is at most $X^\alpha$ for
+large $X$ by the prime number theorem. Inclusion--exclusion gives
+$F_z$ exactly as a divisor sum of the required length on $\Sx_X$.
+Lemma~\ref{lem:tail} gives the upper bound in \eqref{eq:budget}.
+
+Otherwise $V=\log(1/\eta)\le L/4$. Fix $\lambda=\alpha/2$
+and $C_\alpha>1/\lambda$. Choose
+$U=\lceil C_\alpha V/\log V\rceil$, so $U\to\infty$ and $U=o(L)$.
+For $k=2a+1$ as in Lemma~\ref{lem:brun},
+\[
+ \sum_{r\ge k} C_1^r/r!\le 2(eC_1/k)^k,\qquad
+ k\log(k/(eC_1))\sim \lambda C_\alpha V.
+\]
+The first bound uses the ratio of successive terms and
+$k!\ge(k/e)^k$. Thus the first term in \eqref{eq:brun} is
+$o(e^{-V})$, and the second is $o(X^{-1/4})$. In particular
+$e_X\le\eta$ eventually. Lemma~\ref{lem:tail} at $z=(2X)^{1/U}$
+gives
+\[
+ S_X(F_z)=\log U+o(1)=\log V-\log\log V+O_\alpha(1).
+\]
+\end{proof}
+
+\begin{corollary}[A power saving need not preserve the constant]
+For every fixed $c>0$ one has
+\[
+ \limsup_{X\to\infty}\left(
+ \opt(X,X^{-c})-\log L+\log\log L\right)\le \log(c/\alpha).
+\]
+In particular, for $c<\alpha/\sigma$ this is strictly below
+the exact constant in Theorem~\ref{th:constant} whenever $h\alpha<1$.
+\end{corollary}
+\begin{proof}
+Fix $0<a<\alpha/c$ and take $z=L^a$. Let $r$ be the largest
+even integer at most $\alpha L/\log z$, and let $K(n)$ count the
+distinct prime factors at most $z$. Use the single truncation
+$P(n)=B_r(K(n))$ from the preceding proof, dropping even indices.
+All its divisors are at most $z^r\le X^\alpha$. A set of $r+1$
+primes with product $d$ contributes to the error at most $2X/d$
+times. The pointwise error is bounded on $\Sx_X$ by
+$\binom{K(n)}{r+1}$. Summing this nonnegative bound gives
+\[
+ e_X\le \frac{2L}{(r+1)!}\left(\sum_{p\le z}\frac1p\right)^{r+1}
+       \le X^{-\alpha/a+o(1)} .
+\]
+Indeed $(r+1)\log(r+1)\sim(\alpha/a)L$, while the logarithm
+of the numerator is $o(L)$. Thus $F_z$ is feasible for large $X$.
+Lemma~\ref{lem:tail} gives a centered mass of $-\log a+o(1)$.
+Letting $a$ increase to $\alpha/c$ proves the claim.
+\end{proof}
+
+\paragraph{Limits of the estimates.}
+In the second range of Theorem~\ref{th:budget}, a power of $L$ is
+spent on selecting primes in the intervals \eqref{eq:cells} and
+on extending the test bounds. For $h\alpha<1<(h+1)\alpha$ the
+argument leaves a gap for larger error budgets. In the first range
+no such selection is needed. In either case the upper bounds concern
+the mass on semiprimes alone. The total mass on composites is a
+different extremal problem.
+
+\section{How close can the cutoff come to the interval?}\label{sec:near}
+
+For exact recovery the enlargement of the product range can be made
+linear in the number of coordinates on a logarithmic scale. This
+avoids the dependence on $2^K$ in \eqref{eq:cells}. We give the
+finite criterion used in the Lean proof and an application with
+a growing number of coordinates.
+
+\begin{proposition}[Finite rank criterion]\label{prop:rank}
+Let $0<D\le X$, $Y\ge2$, $K\ge1$ an integer and $t>1$. Suppose
+\[
+ DY\le X,\qquad D<Y^K,\qquad t^K\le2,\qquad
+ \pi(tx)-\pi(x)>3K\quad(x\ge Y).
+\]
+Then the matrix in Theorem~\ref{th:recovery} with cutoff $D$
+has full column rank.
+\end{proposition}
+\begin{proof}
+Call primes greater than $Y$ large. Write $q_U=\prod_{p\in U}p$.
+For a function $b$ on sets of $j$ large primes put
+$Gb(U)=\sum_{p\in U}b(U\setminus\{p\})$ for $|U|=j+1$.
+We use two elementary facts.
+
+\smallskip
+\noindent\emph{Extension.}
+Let $l=j+1\le K$ and forbid a set $E$ of at most $2(K-l)$ primes.
+If $Gb(U)=0$ whenever $U$ avoids $E$ and $T<q_U\le Tt^l$, the
+same holds for $q_U\le Tt^l$, for any $T>0$. Use induction on $l$.
+If there is a counterexample, choose one with maximum product,
+necessarily at most $T$. Replace one member $x$ by a new prime
+$y\in(x,tx]$ avoiding $E\cup U$. The new deletion sum is zero
+by maximality. For $l=1$ both sums equal $b(\varnothing)$.
+For $l>1$ the difference between the sums on adjoining $x$ or
+$y$ to a set $V$ of $l-1$ primes is itself the deletion sum of
+$b(J\cup\{x\})-b(J\cup\{y\})$. Forbid also $x,y$. This difference
+is zero for $T/x<q_V\le (T/x)t^{l-1}$ since both products lie
+in the original shell. Induction gives zero at $V=U\setminus\{x\}$,
+contradicting the choice of $U$.
+
+\smallskip
+\noindent\emph{Inversion.}
+On any set of at least $2j+1$ points, vanishing of $Gb$ implies
+$b=0$. This is immediate for $j=0$. For $j>0$ remove two points
+$x,y$. The difference just used has zero deletion sum on the
+remaining points. By induction the values of $b$ agree across any
+one-point exchange. Thus on the $j$-subsets of a fixed $(j+1)$-set
+all values agree and their sum is zero. This argument is over $\mathbb R$.
+
+\smallskip
+Suppose now that $A(n)=\sum_{d\mid n}a_d$ vanishes on the given
+rows, with coefficients supported on the given columns. Prove
+$a_{r q_I}=0$ first by induction over odd squarefree $r$ made up of
+primes at most $Y$, ordered by divisibility, and then by increasing
+$j=|I|$ for sets of large primes. For $r q_I\le D$ one has $j<K$.
+Set $T=X/r$ and $b(J)=a_{r q_J}$ for $|J|=j$.
+For $T<q_U\le Tt^{j+1}$ and $|U|=j+1$ expand the equation
+$A(rq_U)=0$. The terms with a proper divisor of $r$ vanish by
+the outer induction, the terms with fewer than $j$ large primes
+by the inner induction, and the top term by $rq_U>X\ge D$.
+Hence $Gb(U)=0$. Extension with $E=\varnothing$ gives this identity
+for $q_U\le Tt^{j+1}$. Adjoin to $I$ another $j+1$ primes in $(Y,tY]$.
+Every $(j+1)$-subset of the resulting $2j+1$ points has product at
+most $q_I Y t^{j+1}\le Tt^{j+1}$, by comparing the added primes
+with those removed from $I$. Inversion gives $b(I)=0$.
+\end{proof}
+
+In fact for $D\ge1$ this proof uses the supply hypothesis only for
+$Y\le x\le X$. In the extension argument the prime being replaced
+is at most $T$, which starts at $X/r$ and decreases in the
+induction. The inversion step uses $x=Y$. On this finite interval
+the minimum can be checked at $Y$ and at the primes in $(Y,X]$,
+since $\pi(tx)-\pi(x)$ can decrease only at such a prime.
+
+\begin{corollary}\label{cor:near}
+For all sufficiently large $X$ the matrix has full column rank at
+\[
+ D=\frac{X}{C(L/\log L)^{40/19}}
+\]
+for a sufficiently large absolute constant $C$. For any fixed $0<c<1$
+it has a zero column at $D=X/(cL)$ for all sufficiently large $X$.
+\end{corollary}
+\begin{proof}
+Use the quantitative estimate at the end of the paper of Baker,
+Harman and Pintz \cite[p.~562]{bhp},
+\[
+ \pi(x+x^{21/40})-\pi(x)\gg x^{21/40}/\log x
+\]
+for all large $x$. Set $Y=C(L/\log L)^{40/19}$,
+$K=\lceil L/\log Y\rceil$ and $t=2^{1/K}$. For $C$ large,
+$t-1\ge(\log 2)/K\ge Y^{-19/40}$, so every interval in
+Proposition~\ref{prop:rank} contains such a shorter interval.
+The lower bound at $Y$ divided by $K$ tends to infinity, and the
+function on the right increases for large $x$. All other conditions
+are immediate from $X\le Y^K$ and $D=X/Y$.
+
+For the obstruction let $H=cL$ and choose $\delta>0$ with
+$(1+2\delta)c<1$. Let $r$ be the product of all odd primes up to
+$\sqrt{2(1+\delta)H}$ and all primes in $(H,2(1+\delta)H]$.
+By the prime number theorem $\log r=(1+2\delta)H+o(H)$.
+Thus $D/r$ exceeds a fixed positive power of $X$. Choose a prime
+$q\in(D/((1+\delta)r),D/r]$ and put $d=rq$. Then $d$ is an eligible
+index. An odd multiple $dm$ in the interval would have
+$H<m\le2(1+\delta)H$. If $m$ is prime it divides $r$, and if
+composite it has a prime factor at most $\sqrt{2(1+\delta)H}$
+dividing $r$. In both cases $dm$ fails squarefreeness.
+\end{proof}
+
+The companion paper \cite{gaps} uses a sum of distinct prime gaps
+to improve the sufficient range to $D\le X/L^{20/19+\varepsilon}$
+for any fixed $\varepsilon>0$. It gives an integer left inverse
+and estimates how many columns vanish.
+
+\paragraph{Provenance and verification.}
+OpenAI Codex assisted with proof search, literature comparison,
+writing, checks and formalization. The
+\href{https://github.com/neibc/goldbach}{Lean project} verifies
+Proposition~\ref{prop:rank} as \texttt{divisor\_recovery\_finite}
+and Theorem~\ref{th:recovery} as \texttt{divisor\_recovery}, using the
+prime number theorem in Mathlib in the latter case. It also checks the
+finite range extension used after \eqref{eq:Q} as
+\texttt{finite\_range\_extension\_all}. The quantitative coefficient
+estimate, the extremal asymptotics and Corollary~\ref{cor:near} are
+paper proofs. Internal checks do not establish priority or replace
+independent expert review.
+
+\begin{thebibliography}{99}\small
+\bibitem{bhp}
+R.~C.~Baker, G.~Harman and J.~Pintz,
+\href{https://doi.org/10.1112/plms/83.3.532}{\emph{The difference between consecutive primes, II}}.
+Proceedings of the London Mathematical Society \textbf{83} (2001), 532--562.
+
+\bibitem{fh}
+K.~Ford and H.~Halberstam,
+\href{https://ford126.web.illinois.edu/wwwpapers/hooleysieve.pdf}{\emph{The Brun--Hooley sieve}}.
+Journal of Number Theory \textbf{81} (2000), 335--350.
+
+\bibitem{hkp}
+P.~Hatami, R.~Kulkarni and D.~Pankratov,
+\href{https://theoryofcomputing.org/articles/gs004/gs004.pdf}{\emph{Variations on the sensitivity conjecture}}.
+Theory of Computing Library, Graduate Surveys \textbf{4} (2011), 1--27.
+
+\bibitem{kedlaya}
+K.~S.~Kedlaya,
+\href{https://kskedlaya.org/18.785/bombieri.pdf}{\emph{The Bombieri--Vinogradov theorem (statement)}}.
+MIT 18.785 lecture notes, Spring 2007.
+
+\bibitem{gaps}
+neibc, \emph{Prime gaps and the rank of a divisibility matrix}.
+\href{https://github.com/neibc/goldbach/blob/main/papers/prime-gaps-rank.pdf}{Companion working draft}, 2027.
+
+\bibitem{critical}
+neibc, \emph{Divisor sums at the critical length and beyond}.
+\href{https://github.com/neibc/goldbach/blob/main/papers/critical-range.pdf}{Companion working draft}, 2027.
+
+\bibitem{cost}
+neibc, \emph{The cost of bounded divisor sums that equal one on primes}.
+\href{https://github.com/neibc/goldbach/blob/main/papers/divisor-cost.pdf}{Companion working draft}, 2027.
+
+\bibitem{ns}
+N.~Nisan and M.~Szegedy,
+\href{https://doi.org/10.1007/BF01263419}{\emph{On the degree of Boolean functions as real polynomials}}.
+Computational Complexity \textbf{4} (1994), 301--313.
+
+\bibitem{c37}
+Optimization Problems,
+\href{https://teorth.github.io/optimizationproblems/constants/37a.html}{\emph{The degree--sensitivity exponent}}.
+Public problem list, entry 37a, consulted 1 January 2027.
+Includes reports of computer-assisted and AI-assisted work.
+
+\bibitem{spalek}
+R.~\v Spalek,
+\href{https://arxiv.org/abs/0803.4516}{\emph{A dual polynomial for OR}}.
+arXiv:0803.4516, 2008.
+
+\bibitem{wei}
+Z.~Wei,
+\href{https://github.com/exusiaiwei/degree-sensitivity-lean/blob/f7a8c3809d42ae46e320923751cfc1deb499f9f9/Solution.lean}{\emph{DegreeSensitivity}, \texttt{Solution.lean}}.
+Public Lean source at commit \texttt{f7a8c38}, 2026.
+See \cite{c37} for the contributor's AI disclosure.
+
+\bibitem{wellens}
+J.~Wellens,
+\href{https://doi.org/10.19086/da.57741}{\emph{Relationships between the number of inputs and other complexity measures of Boolean functions}}.
+Discrete Analysis 2022:20, 21 pp.
+\end{thebibliography}
+\end{document}
