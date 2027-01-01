@@ -1,0 +1,16 @@
+# Local Lean builds and generated proof exports
+.lake/
+*.olean
+*.ilean
+*.ndjson
+
+# Local TeX output and test runs
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+fresh.json
+__pycache__/
+*.pyc
+.DS_Store
