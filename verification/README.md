@@ -22,9 +22,9 @@ For every $\delta>0$, `shortIntervalInput` asks for some $1/20<\theta<1/20+\delt
 
 In both removal results the columns in the exceptional set are deleted from the matrix. The same set works for every coefficient. The ambient vector may be viewed as having zeros in those positions.
 
-### Five critical-column statements
+### Eight statements on critical columns and RH
 
-[CriticalStatements.lean](../Goldbach/CriticalStatements.lean) also imports Mathlib alone. [CriticalBridges.lean](../Goldbach/CriticalBridges.lean) proves the following five statements.
+[CriticalStatements.lean](../Goldbach/CriticalStatements.lean) also imports Mathlib alone. [CriticalBridges.lean](../Goldbach/CriticalBridges.lean) proves the first five statements and [VonKochBridges.lean](../Goldbach/VonKochBridges.lean) proves the last three.
 
 | Statement | Proof | Interpretation |
 |---|---|---|
@@ -33,10 +33,15 @@ In both removal results the columns in the exceptional set are deleted from the 
 | `sparseRHStatement` | `sparse_RH_verified` | The full family of sparse bounds at any fixed ratio greater than one implies RH |
 | `arithmeticEquivalenceStatement` | `arithmetic_equivalence_verified` | The integer test is equivalent to that family at ratio two |
 | `arithmeticRHStatement` | `arithmetic_RH_verified` | The integer test implies RH |
+| `vonKochPowerStatement` | `vonKoch_power_verified` | RH is equivalent to $\psi(x)-x=O_a(x^a)$ on $x\ge3$ for every fixed $1/2<a<1$ |
+| `sparseIffRHStatement` | `sparse_iff_RH_verified` | For each fixed ratio greater than one the family of sparse bounds is equivalent to RH |
+| `arithmeticIffRHStatement` | `arithmetic_iff_RH_verified` | The test with only natural numbers is equivalent to RH |
 
-**Read the arrows in the definitions.** In the last proof, `arithmeticTest` is a hypothesis. The conclusion is Mathlib's `RiemannHypothesis`. No proof of the hypothesis is supplied. The [paper](../papers/critical-columns.pdf) uses a classical estimate to prove the converse from RH. The [finite computations](../experiments/critical/README.md), the mean-square estimate over moving endpoints, oscillations and limiting distributions are outside these Lean statements.
+**Check the quantifiers.** The public theorem `Goldbach.arithmeticTest_iff_RiemannHypothesis` reads `Goldbach.arithmeticTest ↔ RiemannHypothesis`. Here `RiemannHypothesis` is Mathlib's proposition. No proof of either side by itself is used or supplied. The [finite computations](../experiments/critical/README.md), the mean-square estimate over moving endpoints, oscillations and limiting distributions are outside these Lean statements.
 
 The [count proof](../Goldbach/CriticalCount.lean) combines a [cofactor sieve](../Goldbach/CriticalLower.lean) with [forced products](../Goldbach/CriticalUpper.lean) and a [prime-power correction](../Goldbach/PrimePowers.lean). A [sampling result](../Goldbach/LatticeCost.lean) and [iteration](../Goldbach/ChebyshevLower.lean) yield a one-sided bound on $\psi$. The [zero exclusion](../Goldbach/ZeroFree.lean) uses a [disc comparison](../Goldbach/LandauDisc.lean), [positivity on the real ray](../Goldbach/PositiveMellin.lean) and the [Mellin integral](../Goldbach/ChebyshevWeight.lean).
+
+In the direction from RH, [disc estimates](../Goldbach/ZeroStrip.lean) control the logarithmic derivative of the regularized zeta function. We [compute the Mellin transform](../Goldbach/PsiPrimitive.lean) of an integrated error, [invert and shift it](../Goldbach/PsiInversion.lean), and use [unit intervals](../Goldbach/PsiRecovery.lean) to recover the pointwise error. [Section 3.3](../papers/critical-columns.pdf#page=6) describes this proof. The sharper classical bound with $\sqrt{x}\log^2 x$ appears in a separate paper argument.
 
 ### How the proofs relate to the papers
 
@@ -83,12 +88,12 @@ cmp fresh.json verification/audit.json
 
 | Check | Recorded result |
 |---|---|
-| Source rebuild | 76 local modules plus the import root |
-| `#print axioms` | 585 theorems, 188 definitions and 4 structures. The union of dependencies is `propext`, `Classical.choice` and `Quot.sound`. |
+| Source rebuild | 88 local modules plus the import root |
+| `#print axioms` | 660 theorems, 200 definitions and 4 structures. The union of dependencies is `propext`, `Classical.choice` and `Quot.sound`. |
 | `leanchecker --fresh` | Passed replay using Lean's kernel |
-| `leanexport` | 594,396,944 bytes, including dependencies of the 777 named declarations |
-| Nanoda | 76,107 declarations checked |
-| Con-ron and Con-leche | 73,496 declarations accepted by each in verified mode |
+| `leanexport` | 601,919,403 bytes, including dependencies of the 864 named declarations |
+| Nanoda | 76,580 declarations checked |
+| Con-ron and Con-leche | 73,965 declarations accepted by each in verified mode |
 | `leanchecker --from-export` | Lean's default kernel accepted the export |
 
 The export tools count dependencies and generated declarations differently. Both Con-ron and Con-leche report reconstructing a block of 30 generated records for `Lean.Syntax`. The checkers share parts of their design. These numbers count neither new mathematical results nor independent reviewers. The replay checks proof terms for the statements actually given. Relevance to the papers, originality and the unformalized arguments require mathematical review.

@@ -5,9 +5,9 @@
     "propext"
   ],
   "counts": {
-    "def": 188,
+    "def": 200,
     "structure": 4,
-    "theorem": 585
+    "theorem": 660
   },
   "declarations": {
     "Goldbach.Box": {
@@ -262,6 +262,15 @@
       "kind": "def",
       "module": "Goldbach.CriticalStatements"
     },
+    "Goldbach.arithmeticIffRHStatement": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.CriticalStatements"
+    },
     "Goldbach.arithmeticRHStatement": {
       "axioms": [
         "Classical.choice",
@@ -279,6 +288,15 @@
       ],
       "kind": "def",
       "module": "Goldbach.CriticalStatements"
+    },
+    "Goldbach.arithmeticTest_iff_RiemannHypothesis": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.VonKochBridges"
     },
     "Goldbach.arithmetic_RH_verified": {
       "axioms": [
@@ -315,6 +333,15 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.CriticalBridges"
+    },
+    "Goldbach.arithmetic_iff_RH_verified": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.VonKochBridges"
     },
     "Goldbach.avoidCell": {
       "axioms": [
@@ -1096,6 +1123,24 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.ZeroLower"
+    },
+    "Goldbach.bounded_integrableOn_Ioc": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.MellinPrimitive"
+    },
+    "Goldbach.bounded_rightMellin": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.FloorMellin"
     },
     "Goldbach.box_exists": {
       "axioms": [
@@ -2404,6 +2449,24 @@
       "kind": "theorem",
       "module": "Goldbach.FactorMeans"
     },
+    "Goldbach.constant_rightMellin": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.PsiPrimitive"
+    },
+    "Goldbach.continuous_linePt": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.VerticalKernel"
+    },
     "Goldbach.coprimeRange": {
       "axioms": [
         "Classical.choice",
@@ -2520,6 +2583,33 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.LatticeCost"
+    },
+    "Goldbach.cpow_unit_bound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.PowerIncrement"
+    },
+    "Goldbach.cpow_unit_deriv": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.PowerIncrement"
+    },
+    "Goldbach.cpow_unit_size": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.PowerIncrement"
     },
     "Goldbach.criticalLawStatement": {
       "axioms": [
@@ -3169,6 +3259,33 @@
       "kind": "theorem",
       "module": "Goldbach.LevelGap"
     },
+    "Goldbach.floorError": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.FloorMellin"
+    },
+    "Goldbach.floorError_bound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.FloorMellin"
+    },
+    "Goldbach.floorError_meas": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.FloorMellin"
+    },
     "Goldbach.forcedCodes": {
       "axioms": [
         "Classical.choice",
@@ -3617,6 +3734,15 @@
       "kind": "theorem",
       "module": "Goldbach.DivisorCube"
     },
+    "Goldbach.halfplane_center_add": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.ZeroStrip"
+    },
     "Goldbach.homogeneous_drop": {
       "axioms": [
         "Classical.choice",
@@ -3625,6 +3751,15 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.Persistence"
+    },
+    "Goldbach.horizontal_decay": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.VerticalShift"
     },
     "Goldbach.incidenceRow": {
       "axioms": [
@@ -3812,6 +3947,15 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.Bridges"
+    },
+    "Goldbach.interpolate_power": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.PowerIncrement"
     },
     "Goldbach.intervalDeficit": {
       "axioms": [
@@ -4083,6 +4227,60 @@
       "kind": "theorem",
       "module": "Goldbach.JointMean"
     },
+    "Goldbach.kernelIncrement_majorant": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.PsiIncrement"
+    },
+    "Goldbach.kernelIntegrand": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.VerticalShift"
+    },
+    "Goldbach.kernelIntegrand_decay": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.VerticalShift"
+    },
+    "Goldbach.kernelIntegrand_diff": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.VerticalShift"
+    },
+    "Goldbach.kernelIntegrand_line": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.VerticalShift"
+    },
+    "Goldbach.kernelIntegrand_shift": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.VerticalShift"
+    },
     "Goldbach.landau_disc": {
       "axioms": [
         "Classical.choice",
@@ -4191,6 +4389,51 @@
       "kind": "theorem",
       "module": "Goldbach.LevelBands"
     },
+    "Goldbach.linePt": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.VerticalKernel"
+    },
+    "Goldbach.linePt_im": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.VerticalKernel"
+    },
+    "Goldbach.linePt_re": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.VerticalKernel"
+    },
+    "Goldbach.line_integrable_of_decay": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.VerticalShift"
+    },
+    "Goldbach.linear_rightMellin": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.FloorMellin"
+    },
     "Goldbach.localDivisorSum": {
       "axioms": [
         "Classical.choice",
@@ -4227,6 +4470,15 @@
       "kind": "theorem",
       "module": "Goldbach.LogResidue"
     },
+    "Goldbach.logDeriv_disc_bound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.LogDerivativeDisc"
+    },
     "Goldbach.log_mul_small": {
       "axioms": [
         "Classical.choice",
@@ -4245,6 +4497,15 @@
       "kind": "theorem",
       "module": "Goldbach.ZeroColumns"
     },
+    "Goldbach.log_square_majorant": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.VerticalKernel"
+    },
     "Goldbach.log_to_bits": {
       "axioms": [
         "Classical.choice",
@@ -4253,6 +4514,15 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.BitLength"
+    },
+    "Goldbach.logarithm_on_disc": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.LogDerivativeDisc"
     },
     "Goldbach.lowerBand": {
       "axioms": [
@@ -4307,6 +4577,123 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.PrimeShell"
+    },
+    "Goldbach.mellinPrimitive": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.MellinPrimitive"
+    },
+    "Goldbach.mellinPrimitive_continuousAt": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.MellinPrimitive"
+    },
+    "Goldbach.mellinPrimitive_convergent": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.MellinPrimitive"
+    },
+    "Goldbach.mellinPrimitive_dist": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.MellinPrimitive"
+    },
+    "Goldbach.mellinPrimitive_eq": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.MellinPrimitive"
+    },
+    "Goldbach.mellinPrimitive_sub": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.MellinPrimitive"
+    },
+    "Goldbach.mellinPrimitive_supported": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.MellinPrimitive"
+    },
+    "Goldbach.mellinTriangle": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.MellinPrimitive"
+    },
+    "Goldbach.mellinTriangle_inner": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.MellinPrimitive"
+    },
+    "Goldbach.mellinTriangle_integrable": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.MellinPrimitive"
+    },
+    "Goldbach.mellinTriangle_meas": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.MellinPrimitive"
+    },
+    "Goldbach.mellinTriangle_norm": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.MellinPrimitive"
+    },
+    "Goldbach.mellinTriangle_outer": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.MellinPrimitive"
     },
     "Goldbach.mem_badCubes": {
       "axioms": [
@@ -5350,6 +5737,177 @@
       "kind": "def",
       "module": "Goldbach.Persistence"
     },
+    "Goldbach.psiErrorRatio": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.PsiPrimitive"
+    },
+    "Goldbach.psiErrorRatio_bound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.PsiPrimitive"
+    },
+    "Goldbach.psiErrorRatio_integrable": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.PsiRecovery"
+    },
+    "Goldbach.psiErrorRatio_interval": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.PsiIncrement"
+    },
+    "Goldbach.psiErrorRatio_lower": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.PsiRecovery"
+    },
+    "Goldbach.psiErrorRatio_meas": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.PsiPrimitive"
+    },
+    "Goldbach.psiErrorRatio_transform": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.PsiPrimitive"
+    },
+    "Goldbach.psiErrorRatio_upper": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.PsiRecovery"
+    },
+    "Goldbach.psiKernel_integrable": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.PsiPrimitive"
+    },
+    "Goldbach.psiPrimitive": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.PsiPrimitive"
+    },
+    "Goldbach.psiPrimitive_convergent": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.PsiPrimitive"
+    },
+    "Goldbach.psiPrimitive_eq": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.PsiPrimitive"
+    },
+    "Goldbach.psiPrimitive_increment": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.PsiIncrement"
+    },
+    "Goldbach.psiPrimitive_inv_eq": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.PsiInversion"
+    },
+    "Goldbach.psiPrimitive_inversion": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.PsiInversion"
+    },
+    "Goldbach.psiPrimitive_line": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.PsiInversion"
+    },
+    "Goldbach.psiPrimitive_verticalIntegrable": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.PsiInversion"
+    },
+    "Goldbach.psi_error_of_RH": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.PsiRecovery"
+    },
+    "Goldbach.psi_error_of_intervals": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.PsiRecovery"
+    },
     "Goldbach.psi_lower_of_deficit": {
       "axioms": [
         "Classical.choice",
@@ -5367,6 +5925,15 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.ChebyshevWeight"
+    },
+    "Goldbach.psi_rightMellin": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.PsiPrimitive"
     },
     "Goldbach.psi_rpow_small": {
       "axioms": [
@@ -5809,6 +6376,33 @@
       "kind": "theorem",
       "module": "Goldbach.FactorMeans"
     },
+    "Goldbach.regularKernel": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.VerticalKernel"
+    },
+    "Goldbach.regularKernel_bound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.VerticalKernel"
+    },
+    "Goldbach.regularKernel_diff": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.VerticalKernel"
+    },
     "Goldbach.regularZeta": {
       "axioms": [
         "Classical.choice",
@@ -5826,6 +6420,15 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.ZetaShift"
+    },
+    "Goldbach.regularZeta_center_bound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.ZeroStrip"
     },
     "Goldbach.regularZeta_diff": {
       "axioms": [
@@ -5845,6 +6448,33 @@
       "kind": "theorem",
       "module": "Goldbach.ZetaShift"
     },
+    "Goldbach.regularZeta_floor": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.FloorMellin"
+    },
+    "Goldbach.regularZeta_floor_right": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.FloorMellin"
+    },
+    "Goldbach.regularZeta_growth": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.FloorMellin"
+    },
     "Goldbach.regularZeta_logDeriv": {
       "axioms": [
         "Classical.choice",
@@ -5853,6 +6483,15 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.ZetaShift"
+    },
+    "Goldbach.regularZeta_log_bound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.ZeroStrip"
     },
     "Goldbach.regularZeta_ne_zero": {
       "axioms": [
@@ -5871,6 +6510,15 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.ZetaShift"
+    },
+    "Goldbach.regularZeta_region": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.ZeroStrip"
     },
     "Goldbach.replacement_product": {
       "axioms": [
@@ -5907,6 +6555,33 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.LandauDisc"
+    },
+    "Goldbach.rightMellin": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.FloorMellin"
+    },
+    "Goldbach.rightMellin_bound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.FloorMellin"
+    },
+    "Goldbach.rightMellin_eq": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.FloorMellin"
     },
     "Goldbach.right_disc": {
       "axioms": [
@@ -5979,6 +6654,15 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.CriticalScale"
+    },
+    "Goldbach.scale_unit_bound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.PsiRecovery"
     },
     "Goldbach.select_profile": {
       "axioms": [
@@ -6421,6 +7105,15 @@
       "kind": "theorem",
       "module": "Goldbach.CriticalBridges"
     },
+    "Goldbach.sparseBound_of_RH": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.VonKochBridges"
+    },
     "Goldbach.sparseDeficitStatement": {
       "axioms": [
         "Classical.choice",
@@ -6438,6 +7131,15 @@
       ],
       "kind": "def",
       "module": "Goldbach.ShortExceptions"
+    },
+    "Goldbach.sparseIffRHStatement": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.CriticalStatements"
     },
     "Goldbach.sparseRHStatement": {
       "axioms": [
@@ -6474,6 +7176,15 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.CriticalBridges"
+    },
+    "Goldbach.sparse_iff_RH_verified": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.VonKochBridges"
     },
     "Goldbach.squareGrid": {
       "axioms": [
@@ -6790,6 +7501,24 @@
       "kind": "theorem",
       "module": "Goldbach.Colors"
     },
+    "Goldbach.translatedZeta_bound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.ZeroStrip"
+    },
+    "Goldbach.translated_logDeriv": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.ZeroStrip"
+    },
     "Goldbach.under": {
       "axioms": [
         "Classical.choice",
@@ -6817,6 +7546,15 @@
       "kind": "def",
       "module": "Goldbach.IntegerInverse"
     },
+    "Goldbach.unit_const_value": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.PsiRecovery"
+    },
     "Goldbach.upperBand": {
       "axioms": [
         "Classical.choice",
@@ -6834,6 +7572,42 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.PairWeight"
+    },
+    "Goldbach.vertical_shift": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.VerticalShift"
+    },
+    "Goldbach.vertical_weight_integrable": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.VerticalShift"
+    },
+    "Goldbach.vonKochPowerStatement": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.CriticalStatements"
+    },
+    "Goldbach.vonKoch_power_verified": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.VonKochBridges"
     },
     "Goldbach.weight_of_few_drops": {
       "axioms": [
@@ -6987,6 +7761,15 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.ZeroLower"
+    },
+    "Goldbach.zeta_floor": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.FloorMellin"
     }
   },
   "export_checks": [
@@ -6999,7 +7782,7 @@
   "lean": "4.36.0",
   "mathlib_pin": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
   "sources": {
-    "Goldbach.lean": "96bf2d19ae91b7f9259388bd30b2e480ad5fd04f9d8ec0260fd463af53a98e10",
+    "Goldbach.lean": "206821f2f869c9d398d80f8800a9fcbe9e6af5ec4a78c64aa2780930946cffca",
     "Goldbach/AdaptiveBands.lean": "b70b0c786ecda685b98e1131e77259414c82211b6240b4285b6f03ae076862dc",
     "Goldbach/Alphabet.lean": "22fc86bf7a7b9aefbea1a355de9a9a2992a6032a754c04c02119c8df34ca0df8",
     "Goldbach/BandMass.lean": "b03ef40284d686f82c3d59526cab314ba1a5f209022b4df59d688d643a374449",
@@ -7020,12 +7803,13 @@
     "Goldbach/CriticalCount.lean": "363a25fdbfabc8d7cfe7796f1bb89555a1be8cb71f0248fc4c57b531ddf1fad1",
     "Goldbach/CriticalLower.lean": "73ada69c65c70ff81099afe0b3e8e72453b36d5e7b1796e871632f846542cd5e",
     "Goldbach/CriticalScale.lean": "b7bc29015ca43c6933e690adf20ba472d93ab531654d246ebf50dbf3379ae59e",
-    "Goldbach/CriticalStatements.lean": "851df49b12bfddcc002ce92347190d37cc1c14c8634ef9a7aed45a88966f061e",
+    "Goldbach/CriticalStatements.lean": "19b55db53692814682c9ea262eb90f08d28360d1e209356789ca1b4595ff7531",
     "Goldbach/CriticalUpper.lean": "6ff115d35f94e17c4ea54cad574b5fbd7d571edb544fdf8392c85d8d4b2e5cb1",
     "Goldbach/CubeInterpolation.lean": "8624770fb000f51c1a884be28274992a2cea6627fdb9c738dfce382d808210eb",
     "Goldbach/Deletion.lean": "97c7080b834055e40ef9872347bde716208b107f6a1a999243abc8554ff4ac3c",
     "Goldbach/DivisorCube.lean": "5140af620e4949e77ebb5b3f4b55212a2ea5a77a8cc6fd436336cb42d670efdb",
     "Goldbach/FactorMeans.lean": "a56a94439e2bb10f0ae9ddcde70da19fe99a4663c114b1edf6e4387f8af87da7",
+    "Goldbach/FloorMellin.lean": "4cc5d38df49359003bfc00915f9118accd85fe6108bcc8ca2bfa863a7e8f8a37",
     "Goldbach/GapRecovery.lean": "e3e92eff62ef6ceb58d6d571d4dacbb5670f3984be53770db04ae6cdaed2a51c",
     "Goldbach/GapStep.lean": "ef7a07d9c194554d13e2024b43cda51ea6362a7d7100bd0032ebec50c4b02a7f",
     "Goldbach/GapTail.lean": "7adac89122364f8ac228b88c6b2d60b0e323fe3b5e7c38f1a5a9503014bebf39",
@@ -7045,14 +7829,17 @@
     "Goldbach/LevelGap.lean": "17a899831d4786186659fba521afe771f21d9dc5ab6b8f0169289a5606bd79aa",
     "Goldbach/LevelSelection.lean": "3398057361337b1e951ddbfef5b863f5e4347592baa1234f19e0c20df4db999b",
     "Goldbach/Levels.lean": "16e8e23e54063bd9a9c80f09d9c68422eb8ff530fd8d183ad7f244779c0bff74",
+    "Goldbach/LogDerivativeDisc.lean": "068b4ae17190ba39fb32cc345bcfb55cf48d24e9146beca5e4bef4f6f1f54262",
     "Goldbach/LogRecovery.lean": "98ae88c4bff2cad9d262a907d56af3bdaefe18881bfc9ea43fc007147dae17d8",
     "Goldbach/LogResidue.lean": "08a37e36f9773ba0fabbb07e9e4144e07d79806a193724d9f8453883af5762c6",
     "Goldbach/Mass.lean": "d7bd3bf369cc7d19d7a883fca9950a86f1c2f6faa7343f9297c817bcaac6e924",
+    "Goldbach/MellinPrimitive.lean": "da3fd8085822d99e18a4544c6b230975cb13da21d4eae500e004428c1c869b20",
     "Goldbach/Packing.lean": "399198b8a1a14a84a159c3bc5aa889ec6f2e0e24ca2d55b01b3fbbbe2c6d17cd",
     "Goldbach/PairWeight.lean": "e1b09a15b20c9714c0696280bd0526abe5c931d5f4cdee9505732f5d311378ab",
     "Goldbach/Pairs.lean": "844e9763e7daf39d57a53f97d9322b7a30060fc8492d342a3a935ca482017495",
     "Goldbach/Persistence.lean": "84c73876b19c43cef05796fc489b01f363bd36d5868d41915319b2f97d3b1bcf",
     "Goldbach/PositiveMellin.lean": "c2d47b5a3e75649a4f6243785d02a0923cdbbaf905fa62de8c6675dced30d9be",
+    "Goldbach/PowerIncrement.lean": "1c3eadcf9105f6471f1b080422d2624b21f8e714822f7295ae4b27186978deca",
     "Goldbach/PowerInverse.lean": "b8f91f76134fac46f2ba6a89a67fc06ce05841515fc9fa59b44aa4206d63c7cb",
     "Goldbach/PrimeGaps.lean": "c74fe0530d953f610c5f6f75e4e5b1b86073a1c9c839e37daa86df22aae97d6a",
     "Goldbach/PrimeGrid.lean": "1875494c40b9cb5b4361f31b03499c99b34af8d85aafd2a8001ed6f0f01bd640",
@@ -7061,6 +7848,10 @@
     "Goldbach/PrimePowers.lean": "0b44a336ceb0977cdd7759f68aabad8203d3e2626caebdf33d4960aebf059c85",
     "Goldbach/PrimeShell.lean": "58b515fab6349a30543760cbf322762c5c525205f31bf7a48cb7e8e4d6031a23",
     "Goldbach/PrimeSupply.lean": "65b4c00be74d055ccab19677b4d5adb258278767de478ca10b31e29c87be4ffc",
+    "Goldbach/PsiIncrement.lean": "25c1b56e57fdfc4a3623e0fe23280b254a12f5ea379d9680cb6482dcb9e0423b",
+    "Goldbach/PsiInversion.lean": "7e58d58edbfc5dbd88feeea64d03c7bac9b52a3cc184f5c9986fdc4ff6a14eab",
+    "Goldbach/PsiPrimitive.lean": "22303520ad0ad497f7d2139116dc251fa4a2c7780396ed0494ec0919667a8909",
+    "Goldbach/PsiRecovery.lean": "07c5c35578d44ac38f8d254f7650b703683b6fc665a5973e85f9d1f5c866af0d",
     "Goldbach/Ramsey.lean": "2e1e119393dfec9e44ef642f5f990b538cbe8be0fdba62ab96e1fc22f7f9e47f",
     "Goldbach/Recovery.lean": "b6f86af9b0965521d4296d98701e855a50a9afe0c6e3def25e1ece37301bb8a1",
     "Goldbach/RoughCompletion.lean": "754b1f7fde00314538a1eeff4e589efd3073fcf9520de320a93a15a9abbd97ca",
@@ -7071,9 +7862,13 @@
     "Goldbach/Statements.lean": "6ba96151236ad6fcdead8d3824b17833a95342f345140a10c1c62451e189c2d9",
     "Goldbach/Strata.lean": "a34c64d221219fd2d41e8cf4e4c4f5b8bd83e9dd50f80b9813a7aca6580ea8ba",
     "Goldbach/Threshold.lean": "6dd889649f1df71f462f632cecd70ea9da7dade10c4f34c3d121367c502fa11a",
+    "Goldbach/VerticalKernel.lean": "a6628898ad5fb3026ba1a3ff32e70ffc9d8a04110dc617b2387de3201034443f",
+    "Goldbach/VerticalShift.lean": "aa99d30d74c16dae71178de22fbdaeb952e2cbdf32d146aeefac385831ea326f",
+    "Goldbach/VonKochBridges.lean": "859feaf1ac66abf3355b2aaf2a0225f9a2844d263dd39c76fc39bdffc31a3a24",
     "Goldbach/ZeroColumns.lean": "e82e1e80300d63c639638a7a415a1b0097f3f8f251b57c41f8da0781178eabc1",
     "Goldbach/ZeroFree.lean": "b8f1f5b8b0202ea20eed3f79343657f7adab1116623711a7ac2069d5b5c4df67",
     "Goldbach/ZeroLower.lean": "b5302395688cbd75de907106c8ab0b83a72547749547f1b25079a315d0b1bd25",
+    "Goldbach/ZeroStrip.lean": "aa075f77db626228313a129eac98d6c08c1c780358aba8352e04aa0afd2e07f3",
     "Goldbach/ZeroUpper.lean": "769582218fd8ae43d6f2b15ef29c0683ff6d92f20a894d896f9e8a0e2949d89c",
     "Goldbach/ZetaShift.lean": "4f999bb2fcf995746939cf343f376abe76744c92710bfbe33811b81d5b9b7b3a"
   }

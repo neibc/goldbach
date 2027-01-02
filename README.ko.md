@@ -46,7 +46,9 @@ $$
 
 > 정수 $k\ge1$을 하나 고정할 때마다 충분히 큰 모든 $n$에서 $1+N_n\le2^a$와 $a^k\le n^{k+1}$을 동시에 만족하는 정수 $a\ge0$가 존재한다.
 
-[Lean 명제](Goldbach/CriticalStatements.lean)와 [증명](Goldbach/CriticalBridges.lean)에서 이 조건이 성립하면 Mathlib의 `RiemannHypothesis`가 따라온다는 사실을 확인했다. $X=2^{n^2}$, $Y=\log X$에서의 성장률 상계들과 위 조건이 동치라는 점도 증명했다. 리만 가설에서 위 조건으로 가는 역방향은 고전적인 소수정리 오차 추정을 쓰는 지필 증명이다. 이 연구로 리만 가설 자체나 판정 조건의 성립이 증명되지는 않았다.
+**이 정수 조건과 리만 가설의 동치를 Lean으로 증명했다.** [정리 `arithmeticTest_iff_RiemannHypothesis`](Goldbach/VonKochBridges.lean)는 [정수 조건](Goldbach/CriticalStatements.lean)을 Mathlib의 `RiemannHypothesis`와 연결한다. 이 연구에서 어느 한쪽이 참이라는 결론은 얻지 않았다.
+
+정수 조건에서 출발하는 [증명](Goldbach/CriticalBridges.lean)은 $X=2^{n^2}$, $Y=\log X$에서의 성장률 상계를 거친다. 반대 방향에서는 리만 가설을 가정하고, 고정된 각 $1/2<b<1$에 대해 모든 $x\ge3$에서 $\lvert\psi(x)-x\rvert\le K_b x^b$임을 [직접 증명했다](Goldbach/PsiRecovery.lean). 원고 3.3절은 이 증명을 따라간다.
 
 [정수 검산 자료](experiments/critical/README.md)에 따르면 $N_{243}=N_{245}=0$, $N_{244}\ge787{,}395$, $N_{733}>2^{158}$이다. 뒤의 두 값은 하한이다. 무한히 많은 표본에 관한 진동과 분포는 별도의 지필 논증을 사용한다.
 
@@ -78,6 +80,6 @@ lake env python3 -B tools/verify.py
 python3 -B tools/check_examples.py
 ```
 
-[기존 일곱 명제](Goldbach/Statements.lean)는 Mathlib만 가져온다. 이 중 두 명제가 짧은 구간 추정을 가정한다. [연결 증명](Goldbach/Bridges.lean)에서 각각의 명제를 증명한다. [추가 다섯 명제](Goldbach/CriticalStatements.lean)도 Mathlib만 가져온다. [검증 안내](verification/README.md)에 도구 버전, 외부 검사기 실행법, 지필 증명으로 남은 범위를 기록했다.
+[기존 일곱 명제](Goldbach/Statements.lean)는 Mathlib만 가져온다. 이 중 두 명제가 짧은 구간 추정을 가정한다. [연결 증명](Goldbach/Bridges.lean)에서 각각의 명제를 증명한다. [추가 여덟 명제](Goldbach/CriticalStatements.lean)도 Mathlib만 가져온다. [검증 안내](verification/README.md)에 도구 버전, 외부 검사기 실행법, 지필 증명으로 남은 범위를 기록했다.
 
 OpenAI Codex가 증명 탐색, 선행 연구 조사, 원고 작성, 형식화와 검산에 참여했다. 현재 공개물은 검토용 초안이다. 기존 문헌 대비 최초성과 독립적인 전문가 심사는 아직 확인되지 않았다.

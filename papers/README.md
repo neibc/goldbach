@@ -2,7 +2,7 @@
 
 [Project](../README.md) · [검토 안내](../README.ko.md) · [Verification by result](../verification/README.md) · [Finite examples](../experiments/README.md)
 
-For the zero count at the critical cutoff see **Zero columns of divisibility matrices and the zeros of zeta**, Corollary 3, and its [arithmetic test](../Goldbach/CriticalStatements.lean). For recovery, read **Prime gaps and the rank of a divisibility matrix**, Section 2, together with [the seven formal statements](../Goldbach/Statements.lean). For the original question about adding primes, start with **Composite colors**, Section 1, and **Missing sums**, Theorem 1.
+For the zero count at the critical cutoff see **Zero columns of divisibility matrices and the zeros of zeta**, Theorem 1. Corollary 3 gives the [arithmetic test](../Goldbach/CriticalStatements.lean). For recovery, read **Prime gaps and the rank of a divisibility matrix**, Section 2, together with [the seven formal statements](../Goldbach/Statements.lean). For the original question about adding primes, start with **Composite colors**, Section 1, and **Missing sums**, Theorem 1.
 
 These AI-assisted papers are open for review. A Lean reference below identifies a specific result or component. The wider analytic arguments have not been formally verified in full. No paper claims a proof of binary Goldbach.
 
@@ -16,7 +16,7 @@ Theorem 3 gives a finite test for integer left inversion on $(X,\rho X]$. A prod
 
 ### 2. [Zero columns of divisibility matrices and the zeros of zeta](critical-columns.pdf) · [TeX](critical-columns.tex)
 
-Theorem 1 gives the square-root correction to the least cost over future multiplier intervals. Theorem 2 relates samples at $X=2^{n^2}$ to one-sided Chebyshev bounds. Corollary 3 uses only integers. [Lean verifies](../Goldbach/CriticalBridges.lean) the count, two equivalences of growth tests, and the implications to RH. The converse from RH and Theorems 4 and 5 on extremes, cumulative growth and limiting distributions are proved on paper. [Finite checks](../experiments/critical/README.md) give exact emptiness at $243$ and $245$, with at least $787{,}395$ zero columns at $244$ in the integer test.
+Theorem 1 gives the square-root correction to the least cost over future multiplier intervals. Theorem 2 relates samples at $X=2^{n^2}$ to one-sided Chebyshev bounds. Corollary 3 uses only integers. Lean verifies [the count and the reduction to a one-sided error bound](../Goldbach/CriticalBridges.lean) and [both directions of the sparse and integer RH criteria](../Goldbach/VonKochBridges.lean). Revision 2 explains the Mellin inversion proof in Section 3.3. Theorems 4 and 5 on extremes, cumulative growth and limiting distributions are on paper. [Finite checks](../experiments/critical/README.md) give exact emptiness at $243$ and $245$, with at least $787{,}395$ zero columns at $244$ in the integer test.
 
 ### 3. [Exact divisor sums on a dyadic interval](exact-covers.pdf) · [TeX](exact-covers.tex)
 

@@ -59,7 +59,9 @@ Lean의 [세 항 정리](../Goldbach/Threshold.lean)는 충분조건을 보인�
 
 **열 개수에서 한쪽 오차로 가는 방향**은 다음 단계로 확인한다. $Q(u)=\psi(Cu)-\psi(u)$로 두면 $0<X\le\exp((C-1)Y)$에서 $\log(1+N)$의 주항은 $\log X-\inf_{u\ge Y}Q(u)-\sqrt Y$의 양의 부분이고 오차는 $o(\sqrt Y)$이다. 시작점을 바꿀 수 있어 $\inf_{u\ge Y}Q(u)$를 $Q(Y)$로 곧바로 교체할 수 없다. [비용 상한과 하한](../Goldbach/CriticalCount.lean), [희소 표본](../Goldbach/SquareSampling.lean), [자연수의 거듭제곱과 나눗셈](../Goldbach/IntegerWindow.lean), [한쪽 오차 누적](../Goldbach/ChebyshevLower.lean)을 다시 계산할 수 있다. 이 부분은 Mathlib의 소수정리를 쓰며 짧은 구간 추정은 전제하지 않는다.
 
-**한쪽 오차에서 리만 가설로 가는 마지막 단계**는 고전적인 양의 적분 논증이다. [Daniel Toupin의 Mathlib 제안 46028](https://github.com/leanprover-community/mathlib4/pull/46028)은 AI의 역할을 밝히고 같은 방향의 조건부 정리를 제시했다. [AIOvernight의 von Koch 형식화](https://github.com/AIOvernight/rh-prime-error)는 [PrimeNumberTheoremAnd](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd)를 바탕으로 반대 방향의 결과도 보고한다. 이들 코드를 이번 저장소에 가져오거나 여기서 다시 검증하지 않았다. 우리 구현은 실수 방향 평행이동의 차로 테일러 계수의 부호를 얻고, 가장 가까운 영점과 그 왼쪽 실수축의 유수들을 [원판 안에서 비교한다](../Goldbach/LandauDisc.lean). 한쪽 오차 판정법 자체에 최초성을 주장하지 않는다.
+**한쪽 오차에서 리만 가설로 가는 마지막 단계**는 고전적인 양의 적분 논증이다. [Daniel Toupin의 Mathlib 제안 46028](https://github.com/leanprover-community/mathlib4/pull/46028)은 작성자가 AI로 코드를 생성하고 직접 검토했다고 밝힌 조건부 정리다. 이 제안은 2026년 12월 10일에 병합되지 않은 채 닫혔다. [AIOvernight의 von Koch 형식화](https://github.com/AIOvernight/rh-prime-error)는 [PrimeNumberTheoremAnd](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd)를 바탕으로 반대 방향의 결과도 보고한다. 이들 코드를 이번 저장소에 가져오거나 여기서 다시 검증하지 않았다. 우리 구현은 실수 방향 평행이동의 차로 테일러 계수의 부호를 얻고, 가장 가까운 영점과 그 왼쪽 실수축의 유수들을 [원판 안에서 비교한다](../Goldbach/LandauDisc.lean). 한쪽 오차 판정법 자체에 최초성을 주장하지 않는다.
+
+**리만 가설에서 빈 열의 성장률로 가는 증명**에는 [정칙화한 제타함수의 로그미분 추정](../Goldbach/ZeroStrip.lean)을 사용했다. $\psi$는 소수 거듭제곱에서 불연속이므로 $\mathcal P(x)=\int_{(1,x]}(\psi(u)-u+1)\,du/u$에 [멜린 역변환](../Goldbach/PsiInversion.lean)을 적용한다. 양쪽 길이 1인 구간에서 단조성을 이용하면 $1/2<b<1$인 고정된 각 $b$에 대해 $\lvert\psi(x)-x\rvert\le K_b x^b$가 [모든 $x\ge3$에서 성립한다](../Goldbach/PsiRecovery.lean). 이로써 두 성장 판정식의 [역방향도 검증했다](../Goldbach/VonKochBridges.lean). 이 증명에는 Mathlib 이외의 수학 라이브러리가 필요 없다. 더 정밀한 $\sqrt{x}\log^2 x$ 경계는 이 형식화의 범위 밖이다.
 
 **진동과 분포의 지필 증명**은 [Guth–Maynard, 따름정리 1.3](https://arxiv.org/pdf/2405.20552#page=2)으로 하한을 취하는 구간을 줄인다. 이어 [명시공식](https://www2.math.uu.se/~ast10761/analtalt08/www_notes.pdf#page=200)과 [영점 개수](https://arxiv.org/abs/2107.06506)를 사용한다. [Akbary–Ng–Shahabi](https://arxiv.org/abs/1306.1657)가 연구한 소수 오차의 극한분포와 비교할 때, 여기서는 하한을 취하고 양의 부분을 남긴 뒤 드문 표본까지 옮기는 세 과정이 추가된다. 특히 거의 모든 점에서만 성립하는 공식을 수열에 대입할 수 없다. 원고 6.2절에서는 인접한 작은 구간의 평균으로 이 문제를 처리한다.
 
@@ -77,7 +79,7 @@ Lean의 [세 항 정리](../Goldbach/Threshold.lean)는 충분조건을 보인�
 
 **중간 추정의 가정을 확인한다.** [해석 상수 개선 연구](https://arxiv.org/abs/2611.10961)는 AI가 증명의 중간 부등식을 바꾸는 과정과 부분 형식화의 활용 사례다. [저자들의 저장소](https://github.com/alan2326/proof-refinement)에서는 외부 계산도 확인할 수 있다. 이 프로젝트에서는 계수의 평균에 필요한 해석적 근사를 가정한 정리와, 그 근사 없이도 완료된 정리를 구분한다. 예를 들어 [두 블록의 결합](../Goldbach/Calibration.lean)에는 `baseMeanError`라는 가정이 보인다. 소스에 새 공리가 없어도 가정의 참이 확인됐다는 결론은 따라오지 않는다.
 
-**리만 가설 관련 최근 공개 사례를 구분한다.** [Sutherland의 검증 기록](https://math.mit.edu/~drew/erh/)은 OpenAI가 공개한 데데킨트 제타함수 관련 증명의 특정 커밋에서 챌린지 파일과 비교한 결과를 보고한다. 기록에 따르면 Lean 4.34.1에서 관련 모듈 1,081개를 점검했다. 검증자가 명시하듯 공개한 형식 명제가 원래의 수학적 주장을 정확히 표현하는지는 별도 검토 대상이다. 우리 프로젝트는 그 증명에 의존하지 않는다. RH의 진위를 두 경우로 나눠 논증했고, Lean에서 RH를 결론으로 쓰는 정리에는 필요한 성장 조건을 명시했다. 이를 확인하려면 [독립 명제 파일](../Goldbach/CriticalStatements.lean)과 [그 증명](../Goldbach/CriticalBridges.lean)을 함께 읽으면 된다.
+**리만 가설 관련 최근 공개 사례를 구분한다.** [Sutherland의 검증 기록](https://math.mit.edu/~drew/erh/)은 OpenAI가 공개한 데데킨트 제타함수 관련 증명의 특정 커밋에서 챌린지 파일과 비교한 결과를 보고한다. 기록에 따르면 Lean 4.34.1에서 관련 모듈 1,081개를 점검했다. 검증자가 명시하듯 공개한 형식 명제가 원래의 수학적 주장을 정확히 표현하는지는 별도 검토 대상이다. 우리 프로젝트는 그 증명에 의존하지 않는다. RH의 진위를 두 경우로 나눠 논증했고, Lean에서 RH를 결론으로 쓰는 정리에는 필요한 성장 조건을 명시했다. 이를 확인하려면 [독립 명제 파일](../Goldbach/CriticalStatements.lean), [한쪽 오차에서의 귀결](../Goldbach/CriticalBridges.lean), [양방향 동치](../Goldbach/VonKochBridges.lean)를 함께 읽으면 된다.
 
 ## 4. 이번 결과의 평가
 
@@ -85,7 +87,7 @@ Lean의 [세 항 정리](../Goldbach/Threshold.lean)는 충분조건을 보인�
 
 다른 검토 후보는 **구간에서 약수합 계수를 복원하는 정리**와 **짧은 약수합으로 근사되고 유한한 수의 값만 취하는 소수 덮개의 반소수 질량 발산 정리**다. 문제의 정의가 짧고 독립적이며, 지필 원고와 별도 Lean 진술이 있다. 그다음은 반사된 두 약수합으로 쓸 수 있는 하한의 최적값과, 명시한 분포 검사를 통과하는 누락 모형이다. 이 두 방향은 해석적 추정의 균일성과 방법의 적용 범위가 핵심 검토 대상이다. 논문 심사나 최초성 판정을 받은 단계는 아니다.
 
-강한 골드바흐로 되돌아가면 고정한 짝수에서 소수의 동시 출현을 보장하는 정보가 필요하다. 합성수 색 원고의 표에서 $B_*$는 소수를 덮는 집합 중 합성수 부분의 로그 가중치다. 색의 밀도 계수가 $k$이고 여덟 추정의 각 오차가 $E$ 이하라면 다음 부등식이 충분하다.
+강한 골드바흐로 되돌아가면 고정한 짝수에서 소수의 동시 출현을 보장하는 정보가 필요하다. 합성수 색 원고의 표에서 $B_*$는 소수를 덮는 집합 중 합성수 부분의 로그 가중치다. $T$와 $D$의 밀도 계수가 각각 $k$이고 여덟 추정의 각 오차가 $E$ 이하라면 다음 부등식이 충분하다.
 
 $$
 \mathcal C_I(B_*,B_*)> k(k-2)\mathfrak S(N)\lvert I\rvert+3E .

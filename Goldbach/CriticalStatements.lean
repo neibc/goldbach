@@ -9,7 +9,7 @@ public import Mathlib.Data.Nat.Squarefree
 
 All statements here import Mathlib alone. The last test is a
 sentence in natural numbers with finite sets of possible divisors.
-The implication to RH requires that test for arbitrarily large indices.
+For each fixed k the test must hold at every sufficiently large index.
 -/
 
 @[expose] public section
@@ -65,6 +65,16 @@ def arithmeticEquivalenceStatement : Prop :=
   arithmeticTest ↔ ∀ b : ℝ, 1/2 < b → b < 1 → sparseBound 2 b
 
 def arithmeticRHStatement : Prop := arithmeticTest → RiemannHypothesis
+
+/-- Power-loss version of the von Koch estimate with a common lower cutoff. -/
+def vonKochPowerStatement : Prop :=
+  RiemannHypothesis ↔ ∀ a : ℝ, 1/2 < a → a < 1 →
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ x : ℝ, 3 ≤ x → |Chebyshev.psi x - x| ≤ K * x^a
+
+def sparseIffRHStatement : Prop :=
+  ∀ C : ℝ, 1 < C → ((∀ b : ℝ, 1/2 < b → b < 1 → sparseBound C b) ↔ RiemannHypothesis)
+
+def arithmeticIffRHStatement : Prop := arithmeticTest ↔ RiemannHypothesis
 
 end
 end Goldbach

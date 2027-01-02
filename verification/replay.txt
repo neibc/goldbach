@@ -11,6 +11,7 @@ Compiling Goldbach/CriticalStatements.lean
 Compiling Goldbach/PrimeShell.lean
 Compiling Goldbach/Ramsey.lean
 Compiling Goldbach/LandauDisc.lean
+Compiling Goldbach/LogDerivativeDisc.lean
 Compiling Goldbach/LogResidue.lean
 Compiling Goldbach/Pairs.lean
 Compiling Goldbach/ShortExceptions.lean
@@ -37,27 +38,37 @@ Compiling Goldbach/PrimeMoment.lean
 Compiling Goldbach/Completion.lean
 Compiling Goldbach/Persistence.lean
 Compiling Goldbach/JointMean.lean
+Compiling Goldbach/FloorMellin.lean
 Compiling Goldbach/ZeroFree.lean
 Compiling Goldbach/Colors.lean
 Compiling Goldbach/GridRigidity.lean
 Compiling Goldbach/Recovery.lean
 Compiling Goldbach/Strata.lean
+Compiling Goldbach/ZeroStrip.lean
 Compiling Goldbach/Threshold.lean
 Compiling Goldbach/Alphabet.lean
 Compiling Goldbach/GapRecovery.lean
 Compiling Goldbach/Indicator.lean
 Compiling Goldbach/LevelSelection.lean
+Compiling Goldbach/VerticalKernel.lean
 Compiling Goldbach/IntegerInverse.lean
 Compiling Goldbach/LevelBands.lean
 Compiling Goldbach/LevelCompletion.lean
+Compiling Goldbach/MellinPrimitive.lean
+Compiling Goldbach/PowerIncrement.lean
+Compiling Goldbach/VerticalShift.lean
 Compiling Goldbach/PowerInverse.lean
 Compiling Goldbach/LevelGap.lean
+Compiling Goldbach/PsiPrimitive.lean
 Compiling Goldbach/ZeroColumns.lean
 Compiling Goldbach/Levels.lean
+Compiling Goldbach/PsiInversion.lean
 Compiling Goldbach/LogRecovery.lean
 Compiling Goldbach/ZeroUpper.lean
+Compiling Goldbach/PsiIncrement.lean
 Compiling Goldbach/GapTail.lean
 Compiling Goldbach/ZeroLower.lean
+Compiling Goldbach/PsiRecovery.lean
 Compiling Goldbach/Bridges.lean
 Compiling Goldbach/SiftInterval.lean
 Compiling Goldbach/RoughCompletion.lean
@@ -76,13 +87,14 @@ Compiling Goldbach/SquareSampling.lean
 Compiling Goldbach/IntegerWindow.lean
 Compiling Goldbach/BitLength.lean
 Compiling Goldbach/CriticalBridges.lean
+Compiling Goldbach/VonKochBridges.lean
 Compiling Goldbach.lean
-Checked 777 named declarations {'def': 188, 'theorem': 585, 'structure': 4}
+Checked 864 named declarations {'def': 200, 'theorem': 660, 'structure': 4}
 Axioms used ['Classical.choice', 'Quot.sound', 'propext']
 replaying Goldbach with --fresh
 Fresh Lean replay passed
 Exporting named declarations with their transitive dependencies
-Export bytes 594396944
+Export bytes 601919403
 Checking export with nanoda
 axiom propext {a b : Prop} : Iff a b → Eq a b
 
@@ -90,15 +102,15 @@ axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b �
 
 axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
 
-Checked 76107 declarations with no errors
+Checked 76580 declarations with no errors
 Accepted by nanoda
 Checking export with con-ron
 con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
-con-ron: accepted 73496 declarations (--verified)
+con-ron: accepted 73965 declarations (--verified)
 Accepted by con-ron
 Checking export with con-leche
 con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
-con-leche: accepted 73496 declarations (--verified)
+con-leche: accepted 73965 declarations (--verified)
 Accepted by con-leche
 Checking export with leanchecker
 Lean default kernel accepts the solution

@@ -45,7 +45,7 @@ A separate upper bound detects exact absence. The subtraction of $\sqrt Y$ accou
 
 > For each integer $k\ge1$, at every sufficiently large index $n$ there is an integer $a\ge0$ with $1+N_n\le2^a$ and $a^k\le n^{k+1}$.
 
-The [formal statements](Goldbach/CriticalStatements.lean) and [proofs](Goldbach/CriticalBridges.lean) show that the condition implies Mathlib's `RiemannHypothesis`. It is equivalent to a family of bounds using only $X=2^{n^2}$ and $Y=\log X$. The converse from RH uses the classical prime number theorem error bound on paper. The project establishes neither RH nor the required growth condition. The oscillation and distribution theorems are also on paper.
+**Lean verifies both directions.** The theorem [`arithmeticTest_iff_RiemannHypothesis`](Goldbach/VonKochBridges.lean) identifies this [integer condition](Goldbach/CriticalStatements.lean) with Mathlib's `RiemannHypothesis`. Neither proposition is proved separately here. The [first direction](Goldbach/CriticalBridges.lean) passes through a family of bounds with $X=2^{n^2}$ and $Y=\log X$. For the converse we [derive](Goldbach/PsiRecovery.lean) $\lvert\psi(x)-x\rvert\le K_b x^b$ for every fixed $1/2<b<1$ and $x\ge3$ under RH. Section 3.3 of the paper follows the Lean argument. The oscillation and distribution results remain on paper.
 
 [Finite certificates](experiments/critical/README.md) show $N_{243}=N_{245}=0$, while $N_{244}\ge787{,}395$ and $N_{733}>2^{158}$. These last two bounds count explicit families of columns.
 
@@ -81,6 +81,6 @@ lake env python3 -B tools/verify.py
 python3 -B tools/check_examples.py
 ```
 
-[The first seven statements](Goldbach/Statements.lean) import only Mathlib. Two take the short-interval estimate as a hypothesis. The [proofs](Goldbach/Bridges.lean) connect them to the implementation. [Five additional statements](Goldbach/CriticalStatements.lean) address the boundary case. The [verification guide](verification/README.md) describes kernel replay, external checks, exact pins and the limits of the checks.
+[The first seven statements](Goldbach/Statements.lean) import only Mathlib. Two take the short-interval estimate as a hypothesis. The [proofs](Goldbach/Bridges.lean) connect them to the implementation. [Eight additional statements](Goldbach/CriticalStatements.lean) address the boundary case. The [verification guide](verification/README.md) describes kernel replay, external checks, exact pins and the limits of the checks.
 
 OpenAI Codex assisted with proof search, literature review, writing, formalization and testing. This is an AI-assisted research release. Priority and independent expert review remain open. The [Korean research survey](docs/research.ko.md) compares recent results and public verification practices.
