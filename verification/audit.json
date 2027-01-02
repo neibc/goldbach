@@ -5,9 +5,10 @@
     "propext"
   ],
   "counts": {
-    "def": 213,
-    "structure": 4,
-    "theorem": 731
+    "abbrev": 1,
+    "def": 267,
+    "structure": 5,
+    "theorem": 841
   },
   "declarations": {
     "Goldbach.Box": {
@@ -64,6 +65,15 @@
       "kind": "def",
       "module": "Goldbach.IndicatorData"
     },
+    "Goldbach.JointProbe": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "structure",
+      "module": "Goldbach.JointProbes"
+    },
     "Goldbach.LevelFit": {
       "axioms": [
         "Classical.choice",
@@ -90,6 +100,11 @@
       ],
       "kind": "def",
       "module": "Goldbach.Cost"
+    },
+    "Goldbach.PairIndex": {
+      "axioms": [],
+      "kind": "abbrev",
+      "module": "Goldbach.JointStatements"
     },
     "Goldbach.RH_of_psi_lower": {
       "axioms": [
@@ -180,6 +195,15 @@
       ],
       "kind": "def",
       "module": "Goldbach.PrimeMoment"
+    },
+    "Goldbach.abs_le_penalty": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointBounded"
     },
     "Goldbach.accumulate_windows": {
       "axioms": [
@@ -703,6 +727,15 @@
       "kind": "theorem",
       "module": "Goldbach.Calibration"
     },
+    "Goldbach.belowHeight": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.JointInversion"
+    },
     "Goldbach.bigPrimes": {
       "axioms": [
         "Classical.choice",
@@ -817,6 +850,42 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.BitLength"
+    },
+    "Goldbach.blend1978": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.JointMixed"
+    },
+    "Goldbach.blend_cost": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointMixed"
+    },
+    "Goldbach.blend_feasible": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointMixed"
+    },
+    "Goldbach.blend_value": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointMixed"
     },
     "Goldbach.blockCoeff": {
       "axioms": [
@@ -1178,6 +1247,15 @@
       "kind": "theorem",
       "module": "Goldbach.ZeroLower"
     },
+    "Goldbach.bounded_attains": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointBounded"
+    },
     "Goldbach.bounded_integrableOn_Ioc": {
       "axioms": [
         "Classical.choice",
@@ -1186,6 +1264,24 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.MellinPrimitive"
+    },
+    "Goldbach.bounded_minimum": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointBounded"
+    },
+    "Goldbach.bounded_moments": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointBounded"
     },
     "Goldbach.bounded_rightMellin": {
       "axioms": [
@@ -1196,6 +1292,24 @@
       "kind": "theorem",
       "module": "Goldbach.FloorMellin"
     },
+    "Goldbach.boxCost": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.BoxMoments"
+    },
+    "Goldbach.box_add": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.BoxMoments"
+    },
     "Goldbach.box_exists": {
       "axioms": [
         "Classical.choice",
@@ -1204,6 +1318,42 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.Mass"
+    },
+    "Goldbach.box_extension": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.BoxMoments"
+    },
+    "Goldbach.box_hom": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.BoxMoments"
+    },
+    "Goldbach.box_le": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.BoxMoments"
+    },
+    "Goldbach.box_moments": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.BoxMoments"
     },
     "Goldbach.box_points": {
       "axioms": [
@@ -1231,6 +1381,15 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.Pairs"
+    },
+    "Goldbach.central1978": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.JointInterval"
     },
     "Goldbach.centralMap": {
       "axioms": [
@@ -1441,6 +1600,15 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.Central"
+    },
+    "Goldbach.central_trial_all": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointMixed"
     },
     "Goldbach.chebBand": {
       "axioms": [
@@ -2216,6 +2384,15 @@
       "kind": "theorem",
       "module": "Goldbach.LevelGap"
     },
+    "Goldbach.clipped_lift": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointRobust"
+    },
     "Goldbach.cofactorCode": {
       "axioms": [
         "propext"
@@ -2347,6 +2524,15 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.FactorMeans"
+    },
+    "Goldbach.completesTable": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.JointLift"
     },
     "Goldbach.completionBans": {
       "axioms": [
@@ -2564,6 +2750,24 @@
       "kind": "theorem",
       "module": "Goldbach.RoughCompletion"
     },
+    "Goldbach.compositeCells": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.JointStatements"
+    },
+    "Goldbach.compositeCount1978": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointInterval"
+    },
     "Goldbach.compositeOnly": {
       "axioms": [
         "Classical.choice",
@@ -2689,6 +2893,15 @@
       ],
       "kind": "def",
       "module": "Goldbach.Pairs"
+    },
+    "Goldbach.cost1978": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.JointSeven"
     },
     "Goldbach.cost_budget": {
       "axioms": [
@@ -2879,6 +3092,51 @@
       "kind": "theorem",
       "module": "Goldbach.CubeInterpolation"
     },
+    "Goldbach.cutJoint": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.JointInversion"
+    },
+    "Goldbach.cutThree": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.JointProduct"
+    },
+    "Goldbach.cut_joint_eq": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointInversion"
+    },
+    "Goldbach.cut_joint_le": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointInversion"
+    },
+    "Goldbach.cut_joint_norm": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointInversion"
+    },
     "Goldbach.deficit_of_smallOn": {
       "axioms": [
         "Classical.choice",
@@ -2959,6 +3217,15 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.Calibration"
+    },
+    "Goldbach.divisorMoment": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.JointStatements"
     },
     "Goldbach.divisorSum": {
       "axioms": [
@@ -3103,6 +3370,15 @@
       ],
       "kind": "def",
       "module": "Goldbach.Strata"
+    },
+    "Goldbach.dyadic_charge": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointHeight"
     },
     "Goldbach.dyadic_grid_eq": {
       "axioms": [
@@ -3336,6 +3612,14 @@
       "kind": "theorem",
       "module": "Goldbach.PrimeMoment"
     },
+    "Goldbach.extra_masks": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointMixed"
+    },
     "Goldbach.extra_primes": {
       "axioms": [
         "Classical.choice",
@@ -3453,6 +3737,15 @@
       "kind": "theorem",
       "module": "Goldbach.FarDivisors"
     },
+    "Goldbach.feasible1978": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.JointSeven"
+    },
     "Goldbach.few_above_cost": {
       "axioms": [
         "Classical.choice",
@@ -3512,6 +3805,15 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.Levels"
+    },
+    "Goldbach.finite_positive_moments": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.PositiveMoments"
     },
     "Goldbach.finite_ramsey": {
       "axioms": [
@@ -4159,6 +4461,16 @@
       "kind": "theorem",
       "module": "Goldbach.Indicator"
     },
+    "Goldbach.insertMask": {
+      "axioms": [],
+      "kind": "def",
+      "module": "Goldbach.JointInterval"
+    },
+    "Goldbach.insertMask_perm": {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "Goldbach.JointInterval"
+    },
     "Goldbach.integerEdge": {
       "axioms": [
         "propext"
@@ -4380,6 +4692,24 @@
       "kind": "theorem",
       "module": "Goldbach.GapTail"
     },
+    "Goldbach.invert_pair_abs": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointInversion"
+    },
+    "Goldbach.invert_row_abs": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointInversion"
+    },
     "Goldbach.jointAvoid": {
       "axioms": [
         "Classical.choice",
@@ -4398,6 +4728,15 @@
       "kind": "def",
       "module": "Goldbach.JointMean"
     },
+    "Goldbach.jointEstimate": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.JointStatements"
+    },
     "Goldbach.jointExpectation": {
       "axioms": [
         "Classical.choice",
@@ -4406,6 +4745,33 @@
       ],
       "kind": "def",
       "module": "Goldbach.JointMean"
+    },
+    "Goldbach.jointMinimumStatement": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.JointStatements"
+    },
+    "Goldbach.jointMomentsStatement": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.JointStatements"
+    },
+    "Goldbach.jointReflectionStatement": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.JointStatements"
     },
     "Goldbach.jointSample": {
       "axioms": [
@@ -4443,6 +4809,33 @@
       "kind": "def",
       "module": "Goldbach.JointMean"
     },
+    "Goldbach.jointValue": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.JointStatements"
+    },
+    "Goldbach.joint_absorb": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointRobust"
+    },
+    "Goldbach.joint_attains": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointMinimum"
+    },
     "Goldbach.joint_avoid_probability": {
       "axioms": [
         "Classical.choice",
@@ -4479,6 +4872,42 @@
       "kind": "theorem",
       "module": "Goldbach.JointMean"
     },
+    "Goldbach.joint_clip_height": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointRobust"
+    },
+    "Goldbach.joint_complete": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointLift"
+    },
+    "Goldbach.joint_cost_lower": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointDuality"
+    },
+    "Goldbach.joint_divisor_sum": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointInversion"
+    },
     "Goldbach.joint_dvd": {
       "axioms": [
         "Classical.choice",
@@ -4487,6 +4916,24 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.JointMean"
+    },
+    "Goldbach.joint_exact": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointReflection"
+    },
+    "Goldbach.joint_exception_cost": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointHeight"
     },
     "Goldbach.joint_expectation_eq": {
       "axioms": [
@@ -4505,6 +4952,87 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.JointMean"
+    },
+    "Goldbach.joint_height": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointHeight"
+    },
+    "Goldbach.joint_invert_abs": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointInversion"
+    },
+    "Goldbach.joint_left_prime": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointReflection"
+    },
+    "Goldbach.joint_lift_bound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointLift"
+    },
+    "Goldbach.joint_lift_nonneg": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointLift"
+    },
+    "Goldbach.joint_minimum_verified": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointMinimum"
+    },
+    "Goldbach.joint_moments_verified": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointDuality"
+    },
+    "Goldbach.joint_obstruction_iff": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointReflection"
+    },
+    "Goldbach.joint_optimum": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointReflection"
     },
     "Goldbach.joint_pair_expansion": {
       "axioms": [
@@ -4533,6 +5061,60 @@
       "kind": "theorem",
       "module": "Goldbach.JointMean"
     },
+    "Goldbach.joint_probe_bound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointProbes"
+    },
+    "Goldbach.joint_probe_convergence": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointProbes"
+    },
+    "Goldbach.joint_probe_upper": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointProbes"
+    },
+    "Goldbach.joint_reflection_verified": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointReflection"
+    },
+    "Goldbach.joint_reweight": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointDuality"
+    },
+    "Goldbach.joint_right_prime": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointReflection"
+    },
     "Goldbach.joint_sample_expansion": {
       "axioms": [
         "Classical.choice",
@@ -4550,6 +5132,15 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.JointMean"
+    },
+    "Goldbach.joint_single": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointDuality"
     },
     "Goldbach.joint_singular_pos": {
       "axioms": [
@@ -4604,6 +5195,24 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.JointMean"
+    },
+    "Goldbach.joint_swap": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointDuality"
+    },
+    "Goldbach.joint_unit": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointReflection"
     },
     "Goldbach.kernelIncrement_majorant": {
       "axioms": [
@@ -4936,6 +5545,15 @@
       "kind": "theorem",
       "module": "Goldbach.LogDerivativeDisc"
     },
+    "Goldbach.losses1978": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.JointPrice"
+    },
     "Goldbach.lowerBand": {
       "axioms": [
         "Classical.choice",
@@ -4953,6 +5571,15 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.PairWeight"
+    },
+    "Goldbach.lower_iff_positive_moments": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.PositiveMoments"
     },
     "Goldbach.mangoldt_sum_bound": {
       "axioms": [
@@ -4980,6 +5607,30 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.IntegerMargin"
+    },
+    "Goldbach.maskCount1978": {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "Goldbach.JointInterval"
+    },
+    "Goldbach.maskLoss": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.JointPrice"
+    },
+    "Goldbach.maskOrder": {
+      "axioms": [],
+      "kind": "def",
+      "module": "Goldbach.JointInterval"
+    },
+    "Goldbach.masks1978": {
+      "axioms": [],
+      "kind": "def",
+      "module": "Goldbach.JointInterval"
     },
     "Goldbach.mass_lower_bound": {
       "axioms": [
@@ -5134,6 +5785,15 @@
       "kind": "theorem",
       "module": "Goldbach.Mass"
     },
+    "Goldbach.mem_central1978": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointInterval"
+    },
     "Goldbach.mem_chosen_bounds": {
       "axioms": [
         "Classical.choice",
@@ -5214,6 +5874,24 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.IndicatorData"
+    },
+    "Goldbach.mem_trialList": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointInterval"
+    },
+    "Goldbach.mem_trialRows": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointInterval"
     },
     "Goldbach.mem_zeroColumns": {
       "axioms": [
@@ -5314,6 +5992,15 @@
       "kind": "theorem",
       "module": "Goldbach.DivisorCube"
     },
+    "Goldbach.mixed1978": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.JointMixed"
+    },
     "Goldbach.mixed_bounds": {
       "axioms": [
         "Classical.choice",
@@ -5322,6 +6009,42 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.Colors"
+    },
+    "Goldbach.mixed_criterion": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointMixed"
+    },
+    "Goldbach.mixed_dual": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointMixed"
+    },
+    "Goldbach.mixed_optimum": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointMixed"
+    },
+    "Goldbach.mixed_upper": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointMixed"
     },
     "Goldbach.modelPrimes": {
       "axioms": [
@@ -5367,6 +6090,15 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.FactorMeans"
+    },
+    "Goldbach.moments_of_joint_reweight": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointDuality"
     },
     "Goldbach.monotone_variation": {
       "axioms": [
@@ -5431,6 +6163,15 @@
       "kind": "theorem",
       "module": "Goldbach.CriticalUpper"
     },
+    "Goldbach.negativeSlack": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.JointProbes"
+    },
     "Goldbach.nextAfter": {
       "axioms": [
         "Classical.choice",
@@ -5476,6 +6217,15 @@
       "kind": "theorem",
       "module": "Goldbach.DivisorCube"
     },
+    "Goldbach.nonnegative_extension": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.PositiveMoments"
+    },
     "Goldbach.oddFree": {
       "axioms": [
         "Classical.choice",
@@ -5502,6 +6252,16 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.Persistence"
+    },
+    "Goldbach.orderMasks": {
+      "axioms": [],
+      "kind": "def",
+      "module": "Goldbach.JointInterval"
+    },
+    "Goldbach.orderMasks_perm": {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "Goldbach.JointInterval"
     },
     "Goldbach.ordinaryMean": {
       "axioms": [
@@ -5583,6 +6343,24 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.FactorMeans"
+    },
+    "Goldbach.pairDivisors": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.JointInversion"
+    },
+    "Goldbach.pairLoss": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.JointPrice"
     },
     "Goldbach.pairMean": {
       "axioms": [
@@ -5674,6 +6452,15 @@
       "kind": "def",
       "module": "Goldbach.FactorMeans"
     },
+    "Goldbach.pairTest": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.JointSeven"
+    },
     "Goldbach.pair_below_threshold": {
       "axioms": [
         "Classical.choice",
@@ -5745,6 +6532,51 @@
       ],
       "kind": "def",
       "module": "Goldbach.Pairs"
+    },
+    "Goldbach.penalizedCost": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.JointBounded"
+    },
+    "Goldbach.penalty": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.JointBounded"
+    },
+    "Goldbach.penalty_abs": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointBounded"
+    },
+    "Goldbach.penalty_dual": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointBounded"
+    },
+    "Goldbach.penalty_nonneg": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointBounded"
     },
     "Goldbach.period_in_middle": {
       "axioms": [
@@ -5818,6 +6650,15 @@
       "kind": "theorem",
       "module": "Goldbach.PositiveMellin"
     },
+    "Goldbach.positiveSlack": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.JointProbes"
+    },
     "Goldbach.powerCost": {
       "axioms": [
         "Classical.choice",
@@ -5863,6 +6704,87 @@
       "kind": "theorem",
       "module": "Goldbach.CriticalCount"
     },
+    "Goldbach.preservesMoments": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.JointStatements"
+    },
+    "Goldbach.priceFactor": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.JointPrice"
+    },
+    "Goldbach.priceWitness": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.JointPrice"
+    },
+    "Goldbach.price_witness_cost": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointPrice"
+    },
+    "Goldbach.price_witness_losses": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointPrice"
+    },
+    "Goldbach.priced1978": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.JointPrice"
+    },
+    "Goldbach.priced1978_eq": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointPrice"
+    },
+    "Goldbach.priced1978_optimum": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointPrice"
+    },
+    "Goldbach.priced1978_upper": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointPrice"
+    },
     "Goldbach.primeBand": {
       "axioms": [
         "Classical.choice",
@@ -5881,6 +6803,15 @@
       "kind": "def",
       "module": "Goldbach.Persistence"
     },
+    "Goldbach.primeCells": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.JointStatements"
+    },
     "Goldbach.primeCost": {
       "axioms": [
         "Classical.choice",
@@ -5889,6 +6820,15 @@
       ],
       "kind": "def",
       "module": "Goldbach.PrimeMoment"
+    },
+    "Goldbach.primeCount1978": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointInterval"
     },
     "Goldbach.primeLog": {
       "axioms": [
@@ -6257,6 +7197,87 @@
       "kind": "theorem",
       "module": "Goldbach.Cost"
     },
+    "Goldbach.probeBoth": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.JointProbes"
+    },
+    "Goldbach.probeComparison": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.JointProbes"
+    },
+    "Goldbach.probeLeft": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.JointProbes"
+    },
+    "Goldbach.probeLimit": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.JointProbes"
+    },
+    "Goldbach.probeRight": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.JointProbes"
+    },
+    "Goldbach.probeSlack": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.JointProbes"
+    },
+    "Goldbach.probe_slack_exact": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointProbes"
+    },
+    "Goldbach.probe_slack_nonneg": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointProbes"
+    },
+    "Goldbach.probe_slack_split": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointProbes"
+    },
     "Goldbach.productColor": {
       "axioms": [
         "Classical.choice",
@@ -6265,6 +7286,24 @@
       ],
       "kind": "def",
       "module": "Goldbach.Persistence"
+    },
+    "Goldbach.productThree": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.JointProduct"
+    },
+    "Goldbach.product_three_witness": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointProduct"
     },
     "Goldbach.psiErrorRatio": {
       "axioms": [
@@ -7290,6 +8329,186 @@
       "kind": "theorem",
       "module": "Goldbach.ShellRecovery"
     },
+    "Goldbach.sevenGrid": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.JointSeven"
+    },
+    "Goldbach.sevenProduct": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.JointProduct"
+    },
+    "Goldbach.sevenTable": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.JointSeven"
+    },
+    "Goldbach.seven_compressed": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointSeven"
+    },
+    "Goldbach.seven_cost": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointSeven"
+    },
+    "Goldbach.seven_dual_identity": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointSeven"
+    },
+    "Goldbach.seven_factors": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointProduct"
+    },
+    "Goldbach.seven_feasible": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointSeven"
+    },
+    "Goldbach.seven_joint_optimum": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointSeven"
+    },
+    "Goldbach.seven_losses": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointPrice"
+    },
+    "Goldbach.seven_lower": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointSeven"
+    },
+    "Goldbach.seven_moments": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointSeven"
+    },
+    "Goldbach.seven_priced_lower": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointPrice"
+    },
+    "Goldbach.seven_product_lower": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointProduct"
+    },
+    "Goldbach.seven_product_optimum": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointProduct"
+    },
+    "Goldbach.seven_strict_gain": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointProduct"
+    },
+    "Goldbach.seven_table_cost": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointSeven"
+    },
+    "Goldbach.seven_table_feasible": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointSeven"
+    },
+    "Goldbach.seven_value": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointSeven"
+    },
+    "Goldbach.seven_visible": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointSeven"
+    },
     "Goldbach.shellRows": {
       "axioms": [
         "Classical.choice",
@@ -7442,6 +8661,33 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.Bridges"
+    },
+    "Goldbach.sieve_product_error": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointVector"
+    },
+    "Goldbach.sieve_two_positive": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointVector"
+    },
+    "Goldbach.sieve_two_products": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointVector"
     },
     "Goldbach.sift": {
       "axioms": [
@@ -7666,6 +8912,11 @@
       "kind": "theorem",
       "module": "Goldbach.PrimeGaps"
     },
+    "Goldbach.smallMask": {
+      "axioms": [],
+      "kind": "def",
+      "module": "Goldbach.JointInterval"
+    },
     "Goldbach.smallOn": {
       "axioms": [
         "Classical.choice",
@@ -7882,6 +9133,15 @@
       "kind": "theorem",
       "module": "Goldbach.BitLength"
     },
+    "Goldbach.sumMask1978": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointInterval"
+    },
     "Goldbach.sum_colorMix": {
       "axioms": [
         "Classical.choice",
@@ -7972,6 +9232,51 @@
       "kind": "theorem",
       "module": "Goldbach.Coupling"
     },
+    "Goldbach.symmetric_moments": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.BoxMoments"
+    },
+    "Goldbach.tableMap": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.JointDuality"
+    },
+    "Goldbach.tableMap_apply": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointDuality"
+    },
+    "Goldbach.tableMap_one": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointDuality"
+    },
+    "Goldbach.tableMap_sum": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointDuality"
+    },
     "Goldbach.target_cap": {
       "axioms": [
         "Classical.choice",
@@ -7998,6 +9303,15 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.Mass"
+    },
+    "Goldbach.testMask1978": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointInterval"
     },
     "Goldbach.theta_band_limit": {
       "axioms": [
@@ -8179,6 +9493,84 @@
       "kind": "theorem",
       "module": "Goldbach.ZeroStrip"
     },
+    "Goldbach.trialList": {
+      "axioms": [],
+      "kind": "def",
+      "module": "Goldbach.JointInterval"
+    },
+    "Goldbach.trialPair": {
+      "axioms": [],
+      "kind": "def",
+      "module": "Goldbach.JointInterval"
+    },
+    "Goldbach.trialPrime": {
+      "axioms": [],
+      "kind": "def",
+      "module": "Goldbach.JointInterval"
+    },
+    "Goldbach.trialRows": {
+      "axioms": [],
+      "kind": "def",
+      "module": "Goldbach.JointInterval"
+    },
+    "Goldbach.trialSquarefree": {
+      "axioms": [],
+      "kind": "def",
+      "module": "Goldbach.JointInterval"
+    },
+    "Goldbach.trial_bound": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointInterval"
+    },
+    "Goldbach.trial_compositeCells": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointInterval"
+    },
+    "Goldbach.trial_nodup": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointInterval"
+    },
+    "Goldbach.trial_prime": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointInterval"
+    },
+    "Goldbach.trial_primeCells": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointInterval"
+    },
+    "Goldbach.trial_squarefree": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointInterval"
+    },
     "Goldbach.trinomial_bound": {
       "axioms": [
         "Classical.choice",
@@ -8187,6 +9579,42 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.DyadicTheta"
+    },
+    "Goldbach.tripleBounds": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.JointProduct"
+    },
+    "Goldbach.triple_bilinear": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointProduct"
+    },
+    "Goldbach.triple_support": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointProduct"
+    },
+    "Goldbach.triple_support_major": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.JointProduct"
     },
     "Goldbach.twoRanges": {
       "axioms": [
@@ -8329,6 +9757,15 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.LogarithmicLoss"
+    },
+    "Goldbach.visibleGrid": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.JointSeven"
     },
     "Goldbach.vonKochPowerStatement": {
       "axioms": [
@@ -8521,7 +9958,7 @@
   "lean": "4.36.0",
   "mathlib_pin": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
   "sources": {
-    "Goldbach.lean": "a0a2e0e29b48d7f52d6bc843fb3bc640c833c5eceee8739c88a6069508d37a08",
+    "Goldbach.lean": "cccb8c26be9b4c039487c6f8c49536aa323eeab069529079a2b876f8bb59ae60",
     "Goldbach/AdaptiveBands.lean": "b70b0c786ecda685b98e1131e77259414c82211b6240b4285b6f03ae076862dc",
     "Goldbach/Alphabet.lean": "22fc86bf7a7b9aefbea1a355de9a9a2992a6032a754c04c02119c8df34ca0df8",
     "Goldbach/BandMass.lean": "b03ef40284d686f82c3d59526cab314ba1a5f209022b4df59d688d643a374449",
@@ -8529,6 +9966,7 @@
     "Goldbach/BarrierAtSquare.lean": "597d1ed448c88086d50c4fa3dbfd8ab753b951f9c91bf56130d76436a54e64cc",
     "Goldbach/BinaryStatements.lean": "62006cdc0dec814d50bd6fc6c0a7902b0027c830074224a8551aa8de55753baa",
     "Goldbach/BitLength.lean": "7696c9f08a1eb7120c1f39d4a03dfd03f5b172e544cc503f3b60012e0c269338",
+    "Goldbach/BoxMoments.lean": "deb1dd65d851dbc68b3a15c0dfe0d6068b4a48aec2ba9abd11be38e4b8007a96",
     "Goldbach/Bridges.lean": "c24d4c365f3f5b03ac8ee2366af86241fcfb7d890da45c0c6cf3a4962cbed081",
     "Goldbach/Calibration.lean": "3a45bc1c413881c357c54450a0b87ce43cea52a7c79e205fbbe865293d594b24",
     "Goldbach/Central.lean": "372f35b7c8e33606636d0cb7014e945928c9ab4d357af6435b669e82fc1b2a10",
@@ -8569,7 +10007,23 @@
     "Goldbach/IntegerInverse.lean": "d3963162cad792667ac8e9a4e4b2ab91cdbf8085b555c71486bf318fe7d70589",
     "Goldbach/IntegerMargin.lean": "41596ecffa8685a6bf1ed1bf4f1f179b1e66cf2889e91e315033179377a7afb9",
     "Goldbach/IntegerWindow.lean": "f9129f3cb2fc14667c80154e1cdc1764a33d2943b52211e42e2ad1d4f7bb4b4b",
+    "Goldbach/JointBounded.lean": "ef19d40f6f78a34cbd16ecc12d6b231f4b7f3d3089ff73f6d9113f934b666d85",
+    "Goldbach/JointDuality.lean": "6c03c1d367b932aa23ee09f1ec21ddfeaefc64fd938f5905de750143f3bca0e9",
+    "Goldbach/JointHeight.lean": "57fc71105677cd3b3585526b5f559932ea1e06c053c63e756988a646e9237664",
+    "Goldbach/JointInterval.lean": "babdf4927309ad71a2c63b3f5b960d6dcaf69187b024f33a7fc6dba824bf411e",
+    "Goldbach/JointInversion.lean": "91bf010db6647ac450bccfe8cbe3b30a2cb85ad0c73488d8b1d982d396e514b1",
+    "Goldbach/JointLift.lean": "2c1effb822af1f084d2a839f0716b2e9ceda2dae1cdea9dfa01a9d51ef4fead3",
     "Goldbach/JointMean.lean": "05f0a61d7fc02e86f1c96c52acc64ba0730211fe819ce4ba6723c4769c99b43c",
+    "Goldbach/JointMinimum.lean": "cc94271d58765677fc5df5a2eb48e060c2dd33821d4dfbd618fc579b94dadc27",
+    "Goldbach/JointMixed.lean": "0c51497cd16c7137477086770125d261a1c90dbca8d68420205c0005208d1f85",
+    "Goldbach/JointPrice.lean": "5486b15479c074a712e2c6475ed0e80450696fb800cc46cd40c0eef7fff6e978",
+    "Goldbach/JointProbes.lean": "67d7b2b97b2e9f1459d0aefe6df9be74bea2a85675dd97cded839b53d3806edc",
+    "Goldbach/JointProduct.lean": "957e175f41f3ce6a4e4433ec9bf1375ffc02f9693c0690b19307da7f13ef43cc",
+    "Goldbach/JointReflection.lean": "f75754dd4531e32b7b206caf0c00f498efc61d59f232ef141c20a4bddc046499",
+    "Goldbach/JointRobust.lean": "cf60899088acc0b0586614fa969ff1c55ebdcb2472c639953e80f9f4c67f3094",
+    "Goldbach/JointSeven.lean": "45015cfc92132ad393976eeb3263c5683c078e4229ad979fa8e3cfb0be60f181",
+    "Goldbach/JointStatements.lean": "8fd353d13f1800feb2aa658dc310ac68a8b1a8009f4880a1b81f15cfbfd38ae0",
+    "Goldbach/JointVector.lean": "90dc6cd78425a1f4ab590c5af4a8f725f9b0bdb9a3528e6ae63209218745ff36",
     "Goldbach/LandauDisc.lean": "2aa8c4ab1339fbd3674136dc7ac761a3ca56b92d37f7af4ec955657aa9085da4",
     "Goldbach/LatticeCost.lean": "e290722f3e15b0ae978078a52a2e259431d5cfe38c9245ca6974cb4c5542a36d",
     "Goldbach/LevelBands.lean": "a4c4f9041789ddb37941e4f8758b58edeff8c582b1744da6c8c4705f60a76004",
@@ -8590,6 +10044,7 @@
     "Goldbach/Pairs.lean": "844e9763e7daf39d57a53f97d9322b7a30060fc8492d342a3a935ca482017495",
     "Goldbach/Persistence.lean": "84c73876b19c43cef05796fc489b01f363bd36d5868d41915319b2f97d3b1bcf",
     "Goldbach/PositiveMellin.lean": "c2d47b5a3e75649a4f6243785d02a0923cdbbaf905fa62de8c6675dced30d9be",
+    "Goldbach/PositiveMoments.lean": "f59ad5e242e461fd173fb6886a422b502df8943134ddeef3a9907a89aacb90f3",
     "Goldbach/PowerIncrement.lean": "1c3eadcf9105f6471f1b080422d2624b21f8e714822f7295ae4b27186978deca",
     "Goldbach/PowerInverse.lean": "b8f91f76134fac46f2ba6a89a67fc06ce05841515fc9fa59b44aa4206d63c7cb",
     "Goldbach/PrimeGaps.lean": "c74fe0530d953f610c5f6f75e4e5b1b86073a1c9c839e37daa86df22aae97d6a",

@@ -15,6 +15,9 @@ CASES = (
     "constants/bounds",
     "rounding/rounding",
     "grid-profile/profiles",
+    "joint/interval",
+    "joint/solve",
+    "joint/verify",
 )
 
 
@@ -28,10 +31,15 @@ def main() -> None:
         if case == "grid-profile/profiles":
             # The program checks both profiles against the examples in the paper.
             print(run.stdout, end="")
+        elif case == "joint/verify":
+            if run.stdout.splitlines()[-1] != "Verified 35 cases, 13 strict product gaps.":
+                raise SystemExit("Unexpected number of verified examples or strict gaps")
+            print(run.stdout.splitlines()[-1])
         else:
-            reference = script.with_suffix(".json")
+            reference = (script.with_name("certificates.json") if case == "joint/solve"
+                         else script.with_suffix(".json"))
             if run.stdout != reference.read_text(encoding="utf-8"):
-                raise SystemExit(f"Output differs from {case}.json")
+                raise SystemExit(f"Output differs from {case} reference data")
         print(f"Passed  {case}", flush=True)
 
 

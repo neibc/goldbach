@@ -4,6 +4,26 @@
 
 **The binary Goldbach conjecture remains open.** We study what can be learned about pairs of primes from divisor sums, and which information these sums lose. The formal results concern recovery of coefficients, counts of zero columns and the cost of approximating primes. The analytic arguments are available as working papers for review.
 
+## What is the best score at 1978?
+
+Take $x+y=1978$ and $660\le x\le1318$. Keep ordered pairs of coprime odd squarefree integers. There are 202 pairs, including **20 prime pairs**. How high can a divisor test score on this interval? For the whole interval choose one real table $c$ with $c_{11}=1$ and set
+
+$$
+P(x,y)=\sum_{\substack{d\mid x,\ e\mid y\\1\le d,e\le7}}c_{de}.
+$$
+
+Sum $P(x,1)$ when $y$ is prime, add $P(1,y)$ when $x$ is prime and subtract $P(x,y)$ on all rows. A prime pair contributes one. A pair with exactly one prime contributes zero. For a lower bound it suffices to require $P\ge0$ when both entries are composite.
+
+| One fixed table | Maximum score |
+|---|---:|
+| A product of two divisor sums, with different factors allowed | 0 |
+| An arbitrary joint table | 3 |
+| A joint table with the additional floor $P\ge-s$ on all pairs, $s\ge0$ | $\min(3,6s)$ |
+
+A score of 3 implies at least four prime pairs here because reversal has no fixed points. The exhibited optimal table has negative values on just two ordered pairs. They are $(823,1155)$ and its reverse. [Lean proofs](verification/README.md#joint-divisor-tests) cover all real coefficients and the [penalty variant](Goldbach/JointPrice.lean). The [independent calculation](experiments/joint/README.md) includes 35 selected cases.
+
+For example, keep $N/3\le x\le 2N/3$ and increase the divisor limits on both sides to $N^{1/7}$. For even $N$ tending to infinity the [paper](papers/joint-divisors.pdf) gives the same leading term for the two optima, $-168\,\mathfrak S(N)(N/3)/\log^2 N$, where $\mathfrak S(N)>0$ is the Goldbach singular series. In this range even the best such score is eventually negative. The asymptotic comparison is a paper argument.
+
 ## Recovering a coefficient from large integers
 
 Suppose we can read only the values

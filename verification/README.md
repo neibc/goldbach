@@ -58,6 +58,23 @@ In particular, the first statement has the form `∀ B, 2 ≤ B → ((∃ N, ∀
 
 The finite theorem uses an [explicit dyadic prime estimate](../Goldbach/DyadicTheta.lean) and two constructions of a zero column, [above a square-dependent threshold](../Goldbach/BarrierAtSquare.lean) and [for the initial indices](../Goldbach/BarrierAtSmall.lean). The same file as the finite theorem verifies failure at $n=1$, the first nonempty left cutoff among $n\ge2$ and the nonmonotonicity example at $X=35,39$. The [computer certificates for other bases](../experiments/critical/README.md) and the quantitative dependence of the threshold on the base are separate arguments.
 
+### Joint divisor tests
+
+[JointStatements.lean](../Goldbach/JointStatements.lean) imports only Mathlib. The finite results apply to one table at a time. In the first row of the table below each cutoff is strictly smaller than the corresponding entry in every pair. In the next three rows the finite support is arbitrary.
+
+| Result | Files and theorem names |
+|---|---|
+| Cancellation of rows with exactly one prime and a certificate from a positive score | [`joint_reflection_verified`](../Goldbach/JointReflection.lean) |
+| Exact mass reduction under nonconstant moment constraints | [`joint_moments_verified`](../Goldbach/JointDuality.lean), [positive extension](../Goldbach/PositiveMoments.lean) |
+| Attainment of both extrema | [`joint_minimum_verified`](../Goldbach/JointMinimum.lean) |
+| Penalty and upper bounds on replacement weights | [`bounded_moments` and `bounded_minimum`](../Goldbach/JointBounded.lean), [box constraints](../Goldbach/BoxMoments.lean) |
+| Original ordered rows for $N=1978$ | [`primeCount1978` and `maskCount1978`](../Goldbach/JointInterval.lean) |
+| One array with $1\le d,e\le7$ and normalization $c_{11}=1$ | [`seven_joint_optimum`](../Goldbach/JointSeven.lean) and [`seven_product_optimum`](../Goldbach/JointProduct.lean) |
+| Additional floor on all rows | [`mixed_optimum`](../Goldbach/JointMixed.lean) |
+| Finite penalty in place of both sign conditions | [`priced1978_optimum`](../Goldbach/JointPrice.lean) |
+
+For the [asymptotic argument](../papers/joint-divisors.pdf), further files check the [effect of a lift](../Goldbach/JointLift.lean), [clipping estimates](../Goldbach/JointHeight.lean), [inversion](../Goldbach/JointInversion.lean), a [vector sieve inequality](../Goldbach/JointVector.lean), [two-component comparisons](../Goldbach/JointProbes.lean) and [absorption](../Goldbach/JointRobust.lean). The estimates for primes, actual counts of lifts, grid selection and the full asymptotic theorems remain paper arguments. The remaining 34 cases of the [experiment](../experiments/joint/README.md) have rational certificates in Python.
+
 ### How the proofs relate to the papers
 
 | Result | Checked conclusion | Limits |
@@ -103,12 +120,12 @@ cmp fresh.json verification/audit.json
 
 | Check | Recorded result |
 |---|---|
-| Source rebuild | 100 local modules plus the import root |
-| `#print axioms` | 731 theorems, 213 definitions and 4 structures. The union of dependencies is `propext`, `Classical.choice` and `Quot.sound`. |
+| Source rebuild | 118 local modules plus the import root |
+| `#print axioms` | 841 theorems, 267 definitions, 5 structures and 1 abbreviation. The union of dependencies is `propext`, `Classical.choice` and `Quot.sound`. |
 | `leanchecker --fresh` | Passed replay using Lean's kernel |
-| `leanexport` | 610,539,616 bytes, including dependencies of the 948 named declarations |
-| Nanoda | 76,872 declarations checked |
-| Con-ron and Con-leche | 74,257 declarations accepted by each in verified mode |
+| `leanexport` | 621,196,879 bytes, including dependencies of the 1,114 named declarations |
+| Nanoda | 77,171 declarations checked |
+| Con-ron and Con-leche | 74,554 declarations accepted by each in verified mode |
 | `leanchecker --from-export` | Lean's default kernel accepted the export |
 
 The export tools count dependencies and generated declarations differently. Both Con-ron and Con-leche report reconstructing a block of 30 generated records for `Lean.Syntax`. The checkers share parts of their design. These numbers count neither new mathematical results nor independent reviewers. The replay checks proof terms for the statements actually given. Relevance to the papers, originality and the unformalized arguments require mathematical review.

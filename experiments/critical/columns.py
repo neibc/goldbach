@@ -78,7 +78,8 @@ def range_product(values, start, stop):
 
 
 def block_price(i, j, ps):
-    """A lower bound for any silent divisor with floor(X/d) in [i,j]."""
+    """Lower bound for a silent divisor with floor(X/d) in [i,j], 2 <= i <= j."""
+    require(2 <= i <= j)
     if j >= 2*i:
         return 1
     forced = range_product(ps, bisect_right(ps, j), bisect_right(ps, 2*i))

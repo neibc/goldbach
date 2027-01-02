@@ -1,0 +1,1353 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in,top=.94in,bottom=1.04in,headheight=15pt,headsep=19pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[unicode,pdfencoding=auto]{hyperref}
+\definecolor{ink}{HTML}{163856}
+\definecolor{ocean}{HTML}{05655F}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ocean,urlcolor=ocean,
+  pdftitle={Joint divisor tests for the binary Goldbach problem},
+  pdfauthor={neibc},pdfsubject={Working paper in analytic number theory}}
+\renewcommand{\sectionmark}[1]{}
+\makeatletter
+\def\ps@research{\let\@oddfoot\@empty\let\@evenfoot\@empty
+  \def\@oddhead{\small\color{ink}\sffamily Goldbach\enspace/\enspace Research note\hfill
+  \normalfont\small\textit{Joint divisor tests}\qquad\thepage}\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{research}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\C}{\mathcal C}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Si}{\mathfrak S}
+\newcommand{\I}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\vp}{\varphi}
+\newcommand{\pL}{\vartheta}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\K}{\mathcal K}
+\newcommand{\D}{\mathcal D}
+\newcommand{\T}{\mathcal T}
+\newcommand{\B}{\mathcal B}
+\newcommand{\A}{\mathcal A}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\sfq}{\mathrm{sf}}
+\newcommand{\NN}{\mathbb N}
+\setlength{\parskip}{2.5pt plus 1pt minus 1pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.7em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\cc}{\mathrm{cc}}
+\newcommand{\pp}{\mathrm{pp}}
+\newcommand{\rgh}{\mathcal R}
+\newcommand{\ph}{\Phi}
+\newcommand{\op}{\mathop{\rm Opt}}
+\newcommand{\est}{\widehat r}
+\newcommand{\clip}{\mathop{\rm clip}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{ocean}\sffamily\bfseries WORKING PAPER \hfill 2 JANUARY 2027}
+\par\smallskip\noindent{\color{ink}\rule{\linewidth}{1.3pt}}
+\begin{flushleft}
+{\fontsize{24}{28}\selectfont\bfseries\color{ink}
+Joint divisor tests for the\\[2pt] binary Goldbach problem\par}
+\medskip
+{\large\href{https://github.com/neibc/goldbach}{neibc}}\quad
+{\small AI-assisted research draft \enspace$\cdot$\enspace Selected proofs in Lean 4}
+\end{flushleft}
+
+\begin{abstract}
+For each sufficiently large even $N$, consider ordered pairs $x+y=N$
+of coprime odd squarefree integers in a central interval.
+A real array on $d\le N^a$, $e\le N^b$, normalized at $(1,1)$,
+gives a joint divisor sum $P(x,y)$. Requiring $P\ge0$ only when
+both entries are composite turns two mixed prime sums minus a total
+sum into a lower bound for the number of prime pairs.
+We determine its maximum for a range of fixed exponents, including
+$a=b=1/7$. In units of singular series times interval length divided
+by $\log^2 N$, the answer is $2/a+2/b-4/(ab)+o(1)$.
+A single product attains this negative main term.
+The same optimum holds with a growing number of interval pieces,
+unbounded coefficients, and substantial omissions from the
+composite support. The dual gives exact preservation of all
+nonconstant divisor moments, with control of both the size and
+the support of the change of weights.
+At $N=1978$ the best joint score is three and the best product
+score is zero. Lean verifies the two finite
+optima and the exact interpolation between sign constraints.
+The asymptotic theorems are paper proofs.
+\end{abstract}
+
+\section{The optimization problem}\label{sec:problem}
+
+Let $N$ tend to infinity through even integers. Put $L=\log N$.
+Fix $0<c<1/2$, $D>0$. Let $I\subset[cN,(1-c)N]$ be an interval of
+length $H\ge N/L^D$, with either convention at each end. The
+reference scale is
+\[
+  M=\Si(N)H/L^2,\qquad
+  \Si(N)=\prod_{p\mid N}\frac p{p-1}
+         \prod_{p\nmid N}\left(1-\frac1{(p-1)^2}\right).
+\]
+Primes are denoted by $p$. We write $\Si=\Si(N)$, so that
+$1\ll\Si\ll\log L$. The last bound follows by splitting the prime
+factors at $L^2$ and using Mertens' theorem.
+
+Take the ordered pairs of coprime odd squarefree integers $x,y$ with
+$x\in I$ and $x+y=N$. Denote the pairs of two primes by $\pp$
+and those of two composite numbers by $\cc$. Write $r=\#\pp$.
+Coprimality omits a possible diagonal prime pair. For fixed $a,b$
+between zero and one set
+\begin{equation}\label{eq:array}
+ P(x,y)=\sum_{\substack{d\mid x,\ d\le N^a\\e\mid y,\ e\le N^b}}
+     c_{de},\qquad c_{11}=1,\qquad c_{de}\in\R .
+\end{equation}
+One may keep just squarefree indices with $(de,N)=(d,e)=1$.
+The coefficients may depend arbitrarily on $N$ and $I$.
+A partition of $I$ into intervals is also allowed, with a separate
+normalized table on each piece. In expressions involving a pair,
+even $P(1,y)$ and $P(x,1)$ use the table chosen by $x$.
+
+If $X$ sums $P(x,1)$ over rows with $y$ prime, $Y$ sums $P(1,y)$
+over rows with $x$ prime and $Z$ sums $P(x,y)$ over all rows, then
+for all sufficiently large $N$
+\begin{equation}\label{eq:reflection}
+ X+Y-Z=r-\sum_{\cc}P(x,y).
+\end{equation}
+Indeed a prime entry exceeds the divisor cutoff on its side.
+The two contributions cancel on every mixed row. A prime pair
+contributes one. Thus $P\ge0$ on $\cc$ suffices for a lower bound.
+No sign condition on the mixed rows is needed.
+
+Write $t=\max(a,b)$ and
+\[
+  A=2/a,\qquad B=2/b,\qquad \Lambda=A+B-AB.
+\]
+Use either of the following sufficient conditions on a parameter
+$\theta\le1$, which will limit how frequently the table can change.
+\begin{align}
+ a+b+\beta_2 t &<\theta,                                      \tag{D}\label{eq:dhr}\\
+ a+b+s_1a+s_2b &<\theta,\qquad
+ \frac{f(s_1)}{F(s_1)}+\frac{f(s_2)}{F(s_2)}>1,\quad s_i>2.   \tag{V}\label{eq:vec}
+\end{align}
+Here $\beta_2=4.26645028\ldots$ is the dimension-two DHR sifting
+limit \cite{dhr,booker}. The ordinary linear sieve functions $F,f$
+are as in \cite[Theorem 2]{linear}. In particular $f(s)/F(s)=\log(s-1)$
+for $2<s\le3$. Either condition implies $3(a+b)<\theta$.
+
+\begin{theorem}[The best bound]\label{thm:main}
+Suppose $1/6+2t<\theta\le1$ and either \eqref{eq:dhr} or
+\eqref{eq:vec} holds. For any partition into at most $N^{1-\theta}$
+intervals, the maximum of \eqref{eq:reflection} over the tables
+\eqref{eq:array} nonnegative on $\cc$ is
+\begin{equation}\label{eq:main}
+                  (\Lambda+o(1))M .
+\end{equation}
+The error is uniform in the location, length and partition of $I$.
+One product $P(x,y)=P_1(x)P_2(y)$ of globally nonnegative divisor
+sums, used on every piece, attains the stated main term.
+\end{theorem}
+
+For one table take $\theta=1$. In the equal-length case
+\eqref{eq:dhr} allows $a=b<1/(2+\beta_2)$.
+With $a=1/4$, $b=1/32$, use \eqref{eq:vec} with
+$s_1=12/5$, $s_2=3$. The first sum is $39/40$ and the second is
+$\log(14/5)>1$. For each $a<1/3$ and all sufficiently small
+$b>0$ one can take $s_1$ close to two and $s_2$ large, since
+$f(s)/F(s)\to1$. For an example with many pieces,
+$\theta=1/4$ permits $a=b=1/26$ and up to $N^{3/4}$ pieces.
+The theorem then concerns their combined score. A single piece
+may be as short as one integer.
+
+The main term in \eqref{eq:main} is strictly negative. This
+restricts a particular way of obtaining a lower bound. It gives
+no upper bound on $r$ and leaves the binary Goldbach conjecture
+open.
+
+
+\subsection{How many rows and what signs are needed?}
+
+Call an integer $z$-rough if every prime factor exceeds $z$.
+Let $\cc_z$ consist of the rows of $\cc$ with $xy$ $z$-rough.
+Take $z_N\ge1$ with $\log z_N=o(L)$ and allow \emph{any}
+$S\subseteq\cc$ such that
+\begin{equation}\label{eq:loss}
+                   \#(\cc_{z_N}\setminus S)=o(M).
+\end{equation}
+Thus one can discard all rows with a small prime factor and a
+further set chosen with full knowledge of the weights.
+
+For $2\le K<\infty$, write $u^\pm=\max(\pm u,0)$ and put
+\[
+  \Phi_K(u)=u^++(K-1)u^-=\max(u,(1-K)u).
+\]
+For $K=\infty$ require $u\ge0$ and put $\Phi_\infty(u)=u$ on
+that domain. Our score and optimum on a fixed partition are
+\begin{equation}\label{eq:score}
+ \est_K(P,S)=r-\sum_{(x,y)\in S}\Phi_K(P(x,y)),\qquad
+ \op_K(S)=\max_P\est_K(P,S).
+\end{equation}
+For finite $K$ there is no sign restriction. Compute $X,Y,Z$ on
+the original rows with $\cc\setminus S$ omitted. For finite $K$,
+\eqref{eq:score} subtracts $K\sum_S P^-$ from $X+Y-Z$.
+This is a genuine lower bound for $r$. Omitting a row can only
+increase the score for a table still admissible on the remaining
+rows.
+
+\begin{theorem}[Omissions and a finite penalty]\label{thm:robust}
+Under the hypotheses of Theorem~\ref{thm:main}, for every sequence
+of sets as in \eqref{eq:loss} and every $K_N\to\infty$, allowing
+infinite values,
+\[
+                  \op_{K_N}(S)=(\Lambda+o(1))M .
+\]
+For each sufficiently large \emph{fixed} $K<\infty$ one has
+\begin{equation}\label{eq:finitecap}
+ 0\le\liminf_{N\to\infty}\left(\frac{\op_K(S)}M-\Lambda\right)
+ \le\limsup_{N\to\infty}\left(\frac{\op_K(S)}M-\Lambda\right)
+ \ll K^{-1/2}.
+\end{equation}
+The implicit constant depends only on the fixed parameters, including
+the choice of sieve exponents. The order of limits in
+\eqref{eq:finitecap} matters.
+\end{theorem}
+
+Theorem~\ref{thm:main} follows by taking $S=\cc$, $K_N=\infty$,
+together with the construction in Section~\ref{sec:lower}.
+Here are two consequences of the more general formulation.
+
+\begin{corollary}[Stability and the scale of omissions]\label{cor:stability}
+For a table with full-support score $\est_{K_N}(P,\cc)
+=(\Lambda+o(1))M$, where $K_N\to\infty$, one has
+\[
+              \sum_{\cc\setminus S}\Phi_{K_N}(P)=o(M)
+\]
+for every $S$ as in \eqref{eq:loss}. In particular this applies
+to the unpenalized nonnegative problem. In contrast, for each
+sufficiently small constant $\delta>0$ there are deletions of
+$\lfloor\delta M\rfloor$ rows for which the optimum increases by
+at least $(\delta+o(1))M$.
+\end{corollary}
+\begin{proof}
+The difference of the two scores of the same table is the sum in
+question. Apply the upper bound on the smaller support. For the
+last assertion use the product from Section~\ref{sec:lower}.
+It equals one on $\gg M$ rows of $\cc$ by the completion argument
+for the index $(1,1)$ in Section~\ref{sec:completion}. Use it on
+the whole of $I$ in that argument, and delete any required number
+of those rows.
+\end{proof}
+
+\subsection{Finite duality and sparse changes}
+
+\begin{proposition}[Exact finite dual]\label{prop:dual}
+For a fixed partition, $r-\op_K(S)$ equals the largest net
+reduction $\sum_S(1-w)$ over weights $0\le w\le K$ on $S$
+satisfying, for every piece $J$ and every $(d,e)\ne(1,1)$
+in \eqref{eq:array},
+\begin{equation}\label{eq:moments}
+ \sum_{\substack{(x,y)\in S,\ x\in J\\d\mid x,\ e\mid y}}w(x,y)
+   =\#\{(x,y)\in S:x\in J,\ d\mid x,\ e\mid y\}.
+\end{equation}
+For $K=\infty$ there is only the lower bound $w\ge0$.
+Both extrema are attained.
+\end{proposition}
+\begin{proof}
+Work on one piece and write $T$ for the map from coefficient tables
+to row values and $b(c)=c_{11}$. The constant-one table of
+\emph{values} is in the image. The image of $c\mapsto(Tc,b(c))$
+is a finite-dimensional subspace. The section $b=1$ with total
+cost at most the number of rows is compact in the space of
+values, since the cost dominates $\sum|Tc|$. It is nonempty
+and the minimum $m$ is attained.
+
+For finite $K$, positive homogeneity gives
+\[
+  m b(c)\le\sum_i\Phi_K((Tc)_i)
+     =\max_{0\le w\le K}\sum_i(1-w_i)(Tc)_i
+\]
+for every $c$, including $b(c)\le0$ by nonnegativity of the cost.
+The set of linear forms in this maximum is compact and convex.
+Separation puts $mb$ in that set. Evaluating at each coordinate
+gives \eqref{eq:moments} and total reduction $m$.
+Conversely every such weight gives a lower bound on the cost.
+For $K=\infty$ let finite $K$ tend to infinity. The minimizing
+row vectors stay in the same compact set and their negative parts
+tend to zero. The dual weights are nonnegative with total mass
+at most the number of rows. Taking limits gives both optima.
+Finally sum over the pieces.
+\end{proof}
+
+\begin{corollary}[Localizing the change of weights]\label{cor:sparse}
+For any $\omega_N\to\infty$ and any allowed partition there are
+weights on all of $\cc$ preserving \eqref{eq:moments} with
+\[
+ 0\le w\le\omega_N,\qquad \#\{w\ne1\}\le \omega_N M,\qquad
+ \sum_{\cc}(1-w)=r+(AB-A-B+o(1))M .
+\]
+In addition $w$ can be fixed at one on any prescribed $o(M)$ rows.
+\end{corollary}
+\begin{proof}
+For each sufficiently small fixed $\eta>0$, the elementary
+upper sieve in Section~\ref{sec:short} gives
+$\#\cc_{N^\eta}\le C_\eta M$ eventually.
+Choose $\eta_N\downarrow0$ in steps slowly enough that this
+bound holds with $C_{\eta_N}\le\omega_N$.
+Apply Theorem~\ref{thm:robust} and Proposition~\ref{prop:dual}
+on this rough support after removing the prescribed rows,
+with $K_N=\omega_N$. Extend by one elsewhere.
+\end{proof}
+
+Weights above one are important. With $w\le1$ each row detected
+by a nonconstant moment must keep weight one. Only rows
+invisible to all nonconstant tests could then lose mass.
+
+\subsection{Relation to other sieve questions}
+
+Sieve duality is classical \cite[\S4]{hb}. Joint divisor
+coefficients also occur in the multidimensional Selberg sieve
+\cite[(2.4)]{maynard}. Ford and Maynard \cite[Theorem 7.4]{fm}
+study optimality of tests on a single sequence under prescribed
+distribution information. In the setting of a fixed additive
+reflection our companion paper \cite[Theorem 1]{extremal}
+proves the same central constant for a single product of
+separately nonnegative divisor sums, with logarithmic weights
+and a larger range $a,b<1/2$. In the present problem the array can have arbitrary rank.
+Here we use simultaneous completion on both sides to control
+such arrays in the smaller range \eqref{eq:dhr} or \eqref{eq:vec}.
+
+In recent work, Wakid \cite[(64) and Theorem 10.1]{wakid}
+constructs a weight eliminating prime pairs and approximately
+preserving specified divisor statistics for almost all targets,
+with coefficient bounds and a prescribed partner.
+Wro\'nski \cite[(2)--(5)]{wronski} uses coupled tests on factor
+types in an exceptional-set argument. In the present problem
+the equalities \eqref{eq:moments} are exact on the actual
+composite pairs, for every target. They concern a different
+list of tests. Neither recent manuscript is used as an input.
+
+We first give an exact small example. The proof of the asymptotic
+upper bound then has three steps. We pass to intervals on which
+the short prime sums are controlled. We complete small divisor
+patterns to genuine rows there. Finally we compare the three sums
+with two independent measures which have large prime components.
+Averaging their scales and clipping before inversion allow
+arbitrary omissions as in \eqref{eq:loss}.
+
+
+\section{A strict gain at 1978}\label{sec:example}
+
+This example does not require the exponent conditions above.
+Take $N=1978$, $I=[N/3,2N/3]$ and all $1\le d,e\le7$.
+Use a single table on the whole interval.
+For $s\ge0$ impose $P\ge0$ on $\cc$ and also $P\ge-s$ on
+the entire support, including mixed rows. This floor is a
+different constraint from the penalty in \eqref{eq:score}.
+
+\begin{proposition}\label{prop:example}
+The maximum of $X+Y-Z$ with these two constraints is
+$\min(3,6s)$. Without the second constraint the maximum is 3.
+The best single product gives zero even if only the first
+constraint is imposed.
+\end{proposition}
+
+\begin{proof}
+There are 202 rows, of which 20 are prime pairs and 72 are
+composite pairs. The remaining 110 cancel in \eqref{eq:reflection}.
+The mask $m(x)=(x,7!)$ determines all the visible divisors.
+Here is the complete table on $\cc$. For different masks the
+multiplicity is given \emph{per orientation}.
+\[
+\begin{array}{c|rrrrrrr}
+ (m(x),m(y)) &(1,1)&(1,3)&(1,5)&(1,7)&(1,15)&(1,21)&(1,35)\\
+ \hline
+ \text{multiplicity}&6&6&2&2&3&1&2\\[2pt]
+\end{array}
+\]
+\[
+\begin{array}{c|rrrrr}
+ (m(x),m(y)) &(3,5)&(3,7)&(5,7)&(5,21)&(7,15)\\
+ \hline
+ \text{multiplicity}&9&5&1&1&1
+\end{array}
+\]
+Only $(1,105)$ and its reverse are added by looking at all 202
+rows. These occur at $(823,1155)$ and its reverse.
+One can reproduce the table by testing $660\le x\le1318$,
+$y=1978-x$, first checking parity and coprimality and then
+testing both entries for divisibility by primes and their squares
+up to the prime 31. The next prime squared exceeds 1318.
+
+Let $Q(i,j)=P(i,j)+P(j,i)$ and $C=\sum_{\cc}P(x,y)$.
+Expanding in the thirteen visible coefficients gives two identities
+valid also for asymmetric arrays:
+\begin{align*}
+ 2C={}&34+15Q(1,15)+5Q(1,21)+3Q(1,35)\\
+      &\quad+14Q(3,5)+12Q(3,7)+6Q(5,21),\\
+ C={}&20+6Q(1,15)+Q(1,21)+3Q(1,105)\\
+      &\quad+7Q(3,5)+6Q(3,7)+3Q(5,21).
+\end{align*}
+For instance the coefficients of $c_{31},c_{51},c_{71}$ in $C$
+are $26,19,13$ and those of $c_{35},c_{37},c_{57}$ are $10,6,3$.
+The transposes have the same coefficients. It follows that
+$C\ge17$ and $C\ge20-6s$.
+
+Write $[d\mid x]$ for the divisibility indicator. Consider
+\begin{align*}
+ P_*(x,y)&=1-\tfrac12\sum_{p\in\{3,5,7\}}([p\mid x]+[p\mid y])\\
+ &\hspace{25mm}+\tfrac12([5\mid x][7\mid y]+[7\mid x][5\mid y]),\\
+ P_0(x,y)&=(1-[3\mid x])(1-[3\mid y]).
+\end{align*}
+The table shows that $P_*\ge0$ on $\cc$, and its values on the two
+extra masks are $-1/2$. Its cost is 17. The product $P_0$ has cost
+20 and vanishes on the extra masks. With $\lambda=\min(1,2s)$,
+the convex combination $\lambda P_*+(1-\lambda)P_0$ satisfies
+the floor and attains the score $\min(3,6s)$.
+
+For a product normalize both constant terms to one and write its
+visible factors as $1-\sum u_p[p\mid x]$ and $1-\sum v_p[p\mid y]$
+for $p=3,5,7$. The masks against 1 force
+\[
+ u_i\le1,\quad u_i+u_j\le1\quad(i\ne j),
+\]
+and the same for $v$. Every feasible triple is dominated
+coordinatewise by a point of the convex hull of
+$e_3,e_5,e_7,h=(1/2,1/2,1/2)$, with $e_i$ the unit vectors.
+Indeed $h$ suffices unless some $u_i>1/2$, in which case take
+$(2u_i-1)e_i+(2-2u_i)h$. Increasing the coefficients up to
+the dominating point only decreases the factor values and keeps
+them nonnegative on the masks observed on $\cc$. It suffices to
+check the sixteen vertex pairs. Four times their costs are
+\[
+ \begin{pmatrix}
+ 80&148&156&100\\
+ 148&136&172&122\\
+ 156&172&184&138\\
+ 100&122&138&94
+ \end{pmatrix}.
+\]
+The minimum is 80, giving the claimed best product score.
+\end{proof}
+
+Here the score is quoted before any rounding. Since reversal
+pairs the rows without fixed points, a score of 3 already implies
+$r\ge4$. At this cutoff the gain occurs only when negative
+values on mixed pairs are permitted. A different finite example, $N=16314$ at cutoff
+11, gives a gain of $1/2$ even though every coprime combination
+of the individual masks observed on $\cc$ occurs. See the exact
+rational certificates \cite{data}. The examples were selected
+in part for strict gains.
+
+
+\begin{proposition}[A finite penalty]\label{prop:price}
+For $N=1978$, cutoff 7 and one normalized table on the same
+interval, use all 72 composite rows. With no sign or floor
+constraints the maximum penalized score is
+\[
+                  \op_K(\cc)=\max(14-4K,3)\qquad(K\ge2).
+\]
+\end{proposition}
+
+\begin{proof}
+In the two tables of masks above, in order from left to right
+and then top to bottom, take the following replacement masses.
+Each mass now includes \emph{both} orientations.
+\[
+\begin{array}{c|rrrrrrrrrrrr}
+ K &\multicolumn{12}{c}{\text{mass in each orbit}}\\ \hline
+ 2&0&4&0&0&12&4&4&16&12&2&4&0\\
+ 11/4&0&0&0&0&29/2&11/2&3&29/2&23/2&0&11/2&1/2
+\end{array}
+\]
+Split each mass equally over the ordered rows of that orbit.
+The resulting weights $w$ lie in $[0,K]$. Summing over the
+orbits shows that the coefficients of the twelve nonconstant
+visible entries in $\sum_{\cc}wP$ agree with those in $C$.
+They are the six counts displayed above and their transposes.
+The new totals are 58 and 55. Hence
+$\sum_{\cc}\Phi_K(P)\ge\sum_{\cc}(1-w)P$ gives the cost bounds
+14 and 17 respectively. Interpolate the weights linearly between
+the two caps and keep the second weights for larger $K$.
+The cost is at least $\min(6+4K,17)$.
+
+The table $P_*$ realizes 17. The product of
+$1-[3\mid x]-[7\mid x]$ and its counterpart in $y$
+takes the value 1 ten times and $-1$ four times on $\cc$.
+All remaining values are zero. This gives $6+4K$.
+\end{proof}
+
+\section{A product attaining the bound}\label{sec:lower}
+
+We recall the necessary facts about Selberg squares from
+\cite[\S2]{extremal}. For even $N$ and $y=N^\alpha$ with
+$0<\alpha<1/4$, let
+\[
+ J_N(y)=\sum_{\substack{d\le y\\(d,N)=1}}^{\sfq}
+         \prod_{p\mid d}\frac1{p-2},\quad
+ \lambda_d=\mu(d)\prod_{p\mid d}\frac{p-1}{p-2}\,
+                \frac{J_{Nd}(y/d)}{J_N(y)}
+\]
+on this support, zero elsewhere. The superscript denotes squarefree
+indices. Use the nonnegative divisor sum
+$F_\alpha(n)=(\sum_{d\mid n}\lambda_d)^2$. Its expansion has
+length $y^2$, and the mean on a reflected prime progression is
+\[
+  \beta_\alpha:=\sum_{d,e}
+    \frac{\lambda_d\lambda_e}{\vp([d,e])}
+    =\frac1{J_N(y)}\sim\frac{\Si}{\alpha L}.
+\]
+Here $[d,e]$ denotes the least common multiple. The exact diagonal
+identity and the uniform estimate for $J_N$ are proved in the
+first lemma of \cite[\S2]{extremal}.
+
+Let $\C(F,G)$ sum $F(x)G(y)$ over the reflection with coprimality
+alone, before requiring odd squarefree entries. Write
+$\vartheta(p)=\log p$ on primes, zero otherwise. Take
+$F=F_{a/2}$, $G=F_{b/2}$. For any fixed $C>0$, the next lemma
+of \cite[\S2]{extremal} gives
+\begin{align*}
+ \C(F,\vartheta)/H&=\beta_{a/2}+O_C(L^{-C}),&
+ \C(\vartheta,G)/H&=\beta_{b/2}+O_C(L^{-C}),\\
+ \C(F,G)/H&\le\beta_{a/2}\beta_{b/2}/\Si+O_C(L^{-C}).
+\end{align*}
+For clarity, the first line expands the squares and applies
+Bombieri--Vinogradov through the fixed level $N^t$, $t<1/2$.
+Grouping least common multiples costs only divisor powers,
+handled by Cauchy--Schwarz and the trivial progression bound.
+For the second line, independently select each prime $p\le N^t$,
+$p\nmid N$, on each side with probability $1/(p-1)$. Conditional
+on no common selection, the left-only and right-only probabilities
+are $1/p$ each. Thus the Chinese remainder main term, divided
+by $H$, is $\vp(N)/N$ times the conditional expectation of the
+product. The unconditioned mean is $\beta_{a/2}\beta_{b/2}$,
+and nonnegativity bounds the conditional mean by that mean
+divided by the conditioning probability. Multiplying by
+$\vp(N)/N$ gives the stated upper bound.
+Rounding the progression counts costs $N^{a+b+o(1)}$ before
+division by $H$.
+
+The mixed \emph{unweighted} sums are at least the corresponding
+logarithmic sums divided by $L$. Therefore before the masks the
+score for the product is at least $(\Lambda+o(1))M$.
+The prime pairs survive the masks. Dropping other rows cannot
+reduce the score, by \eqref{eq:reflection} and nonnegativity.
+The penalty on this product is just its value, whatever the cap.
+This proves all the lower assertions.
+
+\section{Elementary estimates for a small prime cutoff}\label{sec:short}
+
+For the converse fix
+\begin{equation}\label{eq:w}
+ \max(1/6+2t,R)<w<\theta,\qquad h=N^w,\qquad
+ M_h=\Si h/L^2,
+\end{equation}
+where $R$ is the left side of \eqref{eq:dhr} or the first expression
+in \eqref{eq:vec}. The letter $w$ here denotes a length exponent.
+We shall work on subintervals of length $h$. First record the
+estimates for a small fixed $\eta>0$. Put
+\[
+ z=N^\eta,\quad \Pi=\prod_{p\le z}(1-1/p),\quad
+ U=L\Pi\asymp1/\eta,\quad
+ \Delta=\eta(4\lceil\eta^{-1/2}\rceil+6).
+\]
+The constants in the Mertens estimate are absolute for $N$
+sufficiently large depending on $\eta$. Write $\rho_\eta$ for
+an error satisfying $\rho_\eta\ll_C\eta^C$ for every fixed $C$
+as $\eta\downarrow0$.
+
+\subsection{Short upper and error weights}
+
+Here and below, $o_\eta(1)$ refers to $N\to\infty$ with all
+auxiliary exponents fixed. We summarize the argument of
+\cite[\S4]{extremal} to specify the uniformity used in the proof.
+In bands $(z^{2^{-j-1}},z^{2^{-j}}]$ for $j\ge0$, count the
+distinct prime divisors $k_j$ of an integer, omitting specified
+primes if needed. Write
+\[
+  r_j=2\lceil\eta^{-1/2}\rceil+2j,\quad
+  b_j=\sum_{i=0}^{r_j}(-1)^i\binom{k_j}i,\qquad
+  V=\prod_j b_j,\quad
+  E=\sum_j\binom{k_j}{r_j+1}\prod_{i\ne j} b_i .
+\]
+If $W$ indicates that every $k_j$ is zero then
+$0\le V-W\le E$ by the elementary Bonferroni inequalities and
+telescoping. Both weights have divisor expansions with absolute
+coefficients at most one on squarefree products of size at most
+$N^\Delta$. In $E$ the exceptional band is determined by the
+product of primes. Use the following laws independently from
+prime to prime:
+\begin{enumerate}
+\item selection with probability $1/p$,
+\item selection with probability $1/(p-1)$ for $p\nmid N$,
+\item either left or right selection, disjoint, each with
+probability $1/p$ for $p\nmid N$.
+\end{enumerate}
+At omitted primes there is no selection. The respective
+probabilities of none, with the omissions in this list, are
+\begin{equation}\label{eq:local}
+ \Pi,\quad
+ \Pi_1=\prod_{\substack{p\le z\\p\nmid N}}(1-1/(p-1))
+      =(1+o_\eta(1))\Si\Pi,\quad
+ \Pi_2=\prod_{\substack{p\le z\\p\nmid N}}(1-2/p)
+      =(1+o_\eta(1))\frac N{\vp(N)}\Si\Pi^2 .
+\end{equation}
+These comparisons follow by cancellation and the tail bound
+$\sum_{p>z}p^{-2}+\sum_{p\mid N,\ p>z}1/p\ll L/z$.
+
+In the first two laws the expectation of $V$ is the probability
+of none times $1+O(\rho_\eta)$, and the expectation of $E$ is at
+most this probability times $O(\rho_\eta)$. In the third law the
+same assertions hold for $V$ on both sides and for $E$ on one
+side times $V$ on the other. Indeed within each band the mean
+number of total selections is bounded by an absolute $C_0$, and
+the probability of no selection is bounded below. If $j$ is
+the band and $k$ the number selected, the difference between the
+upper product and the indicator vanishes for $k\le r_j$ and
+has magnitude at most $2^{k+1}$ otherwise. The distinguished
+band of the error has the same bound. Counting subsets gives
+probability at most $C_0^k/k!$ for $k$ selections. Divide by
+the probability of none in each band and multiply across bands.
+The sum $\sum_{j\ge0}\sum_{k>r_j}(2C_0)^k/k!$ has the claimed
+decay. This proof also bounds the two-sided error, since
+$0\le V_1V_2-W_1W_2\le E_1V_2+V_1E_2$.
+
+
+\subsection{Two consequences for counting}
+
+Call $(d,e)$ valid if it is squarefree in each coordinate, lies
+in the original divisor rectangle and satisfies $(de,N)=(d,e)=1$.
+Write $\D$ for the valid pairs with $de$ $z$-rough. Fix
+$a+b+2\Delta<w$. On any interval $J$ of length $h$ in the
+central range the number of reflected pairs, with $(x,N)=1$,
+$xy$ $z$-rough and $d\mid x,e\mid y$, before imposing
+squarefreeness, is uniformly
+\begin{equation}\label{eq:jointcount}
+ \frac{h\Si\Pi^2}{de}\left(1+O(\rho_\eta)+o_\eta(1)\right)
+ \qquad ((d,e)\in\D).
+\end{equation}
+Indeed enforce $(x,N)=1$ by inclusion and exclusion, and use
+the third law above at the primes not dividing $N$.
+Two incompatible congruences contribute zero and every compatible
+system contributes the interval length divided by its modulus,
+up to a rounding error of at most one. Thus the local density
+outside $de$ is $(\vp(N)/N)\Pi_2$, with the stated relative
+error. The absolute error from rounding is at most
+$O(N^{2\Delta+o(1)})$ for each pair of indices, since the
+divisor count of $N$ is $N^{o(1)}$.
+
+Two useful consequences hold without any hypothesis on the prime
+distribution in $J$. First, the number $r_J$ of prime pairs is
+$\le C_0' M_h$ by applying \eqref{eq:jointcount} at $(1,1)$
+with one small exponent $\eta_0$ fixed once for all.
+In particular $C_0'$ is independent of any subsequent $\eta$.
+Second, the same proof on $I$ gives the rough count needed
+in Corollary~\ref{cor:sparse}.
+
+We also need a one-variable count on a smaller scale. Suppose
+$d$ is squarefree, $z$-rough and coprime to $N$. For
+$X\le N/2$, $X/d\ge N^{\Delta+\eps}$, $\eps>0$ fixed, put
+\[
+ \A_X=\{u\in(X,2X]:u\text{ squarefree and }z\text{-rough},\ (u,N)=1\}.
+\]
+Then uniformly
+\begin{equation}\label{eq:mob}
+ \sum_{\substack{u\in\A_X\\d\mid u}}(1-\mu(u))
+    =\frac{X\Pi}d\left(1+O(\rho_\eta)+o_\eta(1)\right).
+\end{equation}
+For the term 1, use the first law. Every small sieve divisor
+$l$ is coprime to $d$, and the rounding error $O(N^\Delta)$
+is negligible. After sieving, removing squares and prime factors
+of $N$ costs $O_\eta(XL/(dz))$ by summing over multiples.
+Include the possibilities $p\mid d$ and $p\mid u/d$ together
+by charging $\sum_{p\mid d}1/p$.
+
+For the M\"obius term use $V$ with absolute error bounded by $E$.
+On writing $u=dlk$ we need, uniformly for $Y\ge N^\eps$,
+$Y\le N$ and $m\le N^3$,
+\[
+   \sum_{\substack{Y<k\le2Y\\(k,m)=1}}\mu(k)\ll_C YL^{-C}.
+\]
+As in \cite[\S4]{extremal}, convolve $\mu$ with the indicator of
+integers supported on primes dividing $m$. For the convolution
+variable $v\le\sqrt Y$ use the prime number theorem for $\mu$
+with arbitrary logarithmic savings \cite[(1.1)]{gt} and
+$\sum 1/v\le m/\vp(m)$. The remaining reciprocal sum is bounded
+by $Y^{-1/4}\prod_{p\mid m}(1-1/\sqrt p)^{-1}
+\le Y^{-1/4}\exp(O(\sqrt L))$. Take $m=dl$, $Y=X/(dl)$
+and sum over $l$, losing at most $O(L)$. This proves
+\eqref{eq:mob}.
+
+\section{Making the locations uniform}\label{sec:locations}
+
+Fix a small width $\lambda>0$ and put
+$\sigma=a+2\lambda$, $\tau=b+2\lambda$. Retain strict slack
+in \eqref{eq:w} after replacing $a+b$ in $R$ by $\sigma+\tau$,
+and require $2(\sigma+\tau)<w$. Take
+\[
+ t<\xi<(w-1/6)/2,\qquad
+ \sigma+\tau<\gamma<w-\sigma-\tau .
+\]
+All these choices, apart from $\sigma,\tau$, may be fixed
+uniformly for small $\lambda$. Then take $\eta$ small enough
+that
+\begin{equation}\label{eq:eta}
+ \eta<\min(a,b),\qquad \Delta<\lambda,\qquad
+ t+\Delta<\xi,\qquad a+b+2\Delta<w .
+\end{equation}
+
+\begin{lemma}[Choice of intervals]\label{lem:intervals}
+For each $N$ we may cover $I$, up to a union of intervals with
+$o(M)$ prime pairs in all, by disjoint intervals $J=(u,u+h]$
+of length $h$, each contained in one piece of the partition.
+They have combined length $H-o(H)$ and satisfy the following
+bounds, uniformly in $J$:
+\begin{enumerate}
+\item On $J$ and $N-J$ the sum over $q\le N^\xi$ of the
+maximum absolute error over reduced classes in the prime sum
+weighted by $\log p$, with main term $h/\vp(q)$, is at most
+$hL^{-10}$.
+\item For at most $hN^{-\sigma-\tau}L^{-4}$ integer points $x$
+in $J$, one of $x,N-x$ is divisible by the square of a prime
+exceeding $N^\gamma$. For the threshold $z$ the corresponding
+bound is $hL^{-6}$.
+\item At most $\delta_N M_h$ rows of $\cc_z$ in $J$ are absent
+from $S$, for some $\delta_N=o(1)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Denote the error sum in the first assertion, on $(u,u+h]$, by
+$E(u)$. Koukoulopoulos \cite[Theorem 1.1 and the paragraph
+after it]{kouk}, with the unconditional density estimate there,
+gives
+\[
+                \int_{cN/2}^{2N}E(u)\,\dd u\ll_C hNL^{-C}.
+\]
+Indeed $N^{2\xi}\le h/N^{1/6+\eps}$ with room to spare for
+some fixed $\eps>0$, and finitely many dyadic intervals cover
+the range. This is a mean over the location, with $N$ fixed.
+
+Translate a grid of spacing $h$ uniformly modulo $h$.
+The expected sum of $E(u)+E(N-u-h)$ over cells inside $I$
+is $O_C(NL^{-C})$. Choose a translation with this bound and
+no integer endpoints. The total length lost by the first
+condition is $O_C(NL^{10-C})$. For the second assertion use
+$\sum_{p>v}\lfloor N/p^2\rfloor\ll N/v$. The lengths lost
+are $O(N^{1+\sigma+\tau-\gamma}L^4)$ and $O(NL^6/z)$.
+In particular the same discarded intervals handle \emph{every}
+core used below. For the last condition note that
+$z\ge z_N$ eventually. If $\epsilon_N M$ rows are omitted
+from $\cc_{z_N}$, take $\delta_N=\sqrt{\epsilon_N}+L^{-1}$.
+The length lost is at most $H\epsilon_N/\delta_N=o(H)$.
+
+Take $C>D+16$. By the uniform upper bound $r_J\le C_0'M_h$,
+the discarded full cells contain $o(M)$ prime pairs. Also
+discard the end cells and any cells touching partition points.
+The number of integer positions lost there is
+$O((1+N^{1-\theta})(h+1))=o(M)$, since $w<\theta$.
+\end{proof}
+
+
+\section{Simultaneous completion}\label{sec:completion}
+
+Fix one of the intervals $J$ of Lemma~\ref{lem:intervals}. The
+next lemma uses only its bound for squares beyond $N^\gamma$.
+
+\begin{lemma}[Lifting two cores]\label{lem:lift}
+Let $1<u\le2N^\sigma$, $1<v\le2N^\tau$ be squarefree with
+$(uv,N)=(u,v)=1$. There are $\gg M_h/(uv)$ composite pairs in
+$J$ of the form
+\[
+       x=um,\quad y=vn,\qquad p\mid m\Rightarrow p>N^a,\qquad p\mid n\Rightarrow p>N^b.
+\]
+Every such pair has $P(x,y)=P(u,v)$ for the table on $J$.
+For $uv$ $z$-rough these pairs are in $\cc_z$ before omissions.
+The lower bound constant may be taken independent of sufficiently
+small $\lambda$ and $\eta$.
+\end{lemma}
+\begin{proof}
+Parametrize $um+vn=N$ by integers in an interval of length
+$T=h/(uv)$, with slopes $v,-u$ for $m,n$. If both coordinates
+are sifted at a prime $p$, then the number $\nu_p$ of forbidden
+classes is one for $p\mid Nuv$ and two otherwise.
+For example if $p\mid v$, the first coordinate is a nonzero
+constant modulo $p$ and the second runs through the classes.
+At 2 there is one forbidden class. Put $W_0=L^{12}$.
+
+\paragraph{Common cutoff under \eqref{eq:dhr}.}
+Sift both coordinates by $p<Z=N^t+1$. Choose
+$s>\beta_2$ fixed with $\sigma+\tau+st<w$, and level $Y=Z^s$.
+The lower sieve of Diamond, Halberstam and Richert
+\cite[Theorem 9.1]{dhr}, in the form \cite[(20)--(23)]{fk},
+gives a count at least
+\[
+ T\prod_{p<Z}(1-\nu_p/p)(f_2(s)-o(1))
+             -2\sum_{\substack{d<Y\\ d\mid P_Z}}
+                      4^{\omega(d)}|r_d|.
+\]
+Here $P_Z=\prod_{p<Z}p$ and $\omega(d)$ counts distinct prime factors. The dimension
+condition follows uniformly from Mertens' product, since
+\[
+ \prod_{u_0\le p<v_0}(1-\nu_p/p)^{-1}
+   \le (\log v_0/\log u_0)^2(1+O(1/\log u_0))
+       \qquad(2\le u_0<v_0).
+\]
+For $p>2$ compare to $(1-1/p)^{-2}$ with a relative
+$1+O(1/p^2)$, and absorb 2 in the constant. The Chinese remainder
+theorem gives $|r_d|\le2^{\omega(d)}$, so the remainder is
+$O(Y(1+\log Y)^7)$ by comparison to the eight-fold divisor
+function. This is $o(T/L^2)$. Since $f_2(s)>0$ and
+\[
+              \prod_{p<Z}(1-\nu_p/p)\gg\Si/L^2,
+\]
+we obtain $\gg T\Si/L^2$ survivors. The product bound follows
+by using only the improvement at primes dividing $N$, and
+$\sum_{p\mid N,\ p\ge Z}1/p\ll L/Z$.
+
+\paragraph{Two cutoffs under \eqref{eq:vec}.}
+Set $z_1=N^a+1$, $z_2=N^b+1$, $D_i=z_i^{s_i}$, and
+$\pi_i=\prod_{p<z_i}(1-1/p)$. We give the details needed because
+the two forms are tested on the \emph{same} integer parameter.
+
+First, for $s>2$ fixed, $z_*$ large, $D_*=z_*^s$ and
+$\pi_*=\prod_{p<z_*}(1-1/p)$ there are upper and lower
+linear sieve weights $l_d^\pm$ on squarefree $d\le D_*$
+supported on primes $p<z_*$. For any fixed $\eps>0$ these have
+$|l_d^\pm|\ll_{s,\eps}1$. Writing $A_{R,d}$ for the indicator
+that all primes of $d$ belong to a subset $R$ of the sieving
+primes and $b_R=[R=\varnothing]$, they satisfy
+\begin{equation}\label{eq:weights}
+ Al^-\le b\le Al^+,\qquad
+ \sum_d l_d^-/d\ge(f(s)-\eps)\pi_*,
+ \quad \sum_d l_d^+/d\le(F(s)+\eps)\pi_* .
+\end{equation}
+For a derivation from the error-sum version of the linear sieve
+\cite[Theorem 2]{linear}, write $v_d=1/d$. The upper system
+$Al\ge b,\ v\cdot l\le B_0,\ |l_d|\le C$ is feasible precisely
+when for all row masses $m_R\ge0$ and $X\ge0$
+\[
+       m\cdot b\le X B_0+C\sum_d |(mA)_d-Xv_d| .
+\]
+Indeed separate the point $(b,B_0)$ from the linear image of the
+coefficient box enlarged downwards in the first coordinates and
+upwards in the last. This is a closed convex set. The signs of
+the separating functional are forced and the support function
+of the box is the displayed absolute sum. With $X>0$ the
+linear sieve gives this inequality for $B_0=(F(s)+\eps)\pi_*$
+and suitable $C$, by labeling each subset by an integer and
+using its membership events. If the error sum includes primes
+$z_*\le p\le D_*$, append independent events of probability
+$1/p$ there. For $d=d_0d_1$ with $d_1$ the new part, the error
+is the old error at $d_0$ divided by $d_1$, also for $d_0=1$.
+This increases the error sum by a factor at most
+$\prod_{z_*\le p\le D_*}(1+1/p)=O_s(1)$. The case $X=0$
+follows by passage to the limit. Apply the same argument to
+$-b$ using the lower sieve for the other sign.
+
+First exclude all forbidden classes at
+$p\le W_0$. Set $V_0=\prod_{p\le W_0}(1-\nu_p/p)$.
+For each remaining parameter, on side $i$ test every $p<z_i$.
+Use the real divisibility event unless $p\le W_0$ or $p\mid Nuv$.
+At these exceptional primes substitute independent auxiliary
+events of probability $1/p$, also independent across the two
+sides. This amounts to splitting each parameter into finitely
+many pieces of total mass one.
+
+For indices $d,e$ from the two linear sieves, write $d',e'$
+for their real parts, omitting the auxiliary primes. If
+$(d',e')=1$, the mass of their intersection is
+\[
+           \frac{T}{de}\big(V_0+O_C(L^{-C})\big)+O(N^{o(1)}).
+\]
+Indeed the real conditions impose a single class modulo $d'e'$.
+For the preliminary sieve truncate inclusion and exclusion at
+adjacent even and odd orders near $(\log L)^2$.
+The total number of classes in either expansion is at most
+$(2W_0+1)^{O((\log L)^2)}=N^{o(1)}$. The main term tail is
+bounded by the factorial tail with parameter
+$\sum_{p\le W_0}2/p=O(\log\log W_0)$, smaller than $L^{-C}$
+for every fixed $C$. Multiply by the auxiliary probabilities.
+
+If $(d',e')>1$, the actual intersection is empty. The sum of
+the lost main terms is at most
+\[
+        \ll TV_0 L^2\sum_{p>W_0}p^{-2}\ll TV_0L^2/W_0.
+\]
+Here each of the two harmonic sums over multiples of $p$ is
+$O(L/p)$. Since $V_0\gg(\log W_0)^{-2}$ and
+$D_1D_2N^{o(1)}=o(T/L^4)$, the sum of all absolute errors
+from $TV_0/(de)$ is $o(TV_0/L^2)$.
+
+Denote the two upper and lower evaluations by $U_i,B_i$,
+with survival indicators $b_i$. Pointwise
+\[
+ b_1b_2\ge B_1U_2+U_1B_2-U_1U_2 .
+\]
+Replace $B_i$ by $b_i$ to see this from
+$(U_1-b_1)(U_2-b_2)\ge0$. Put
+$\alpha_i=\sum l_{i,d}^+/(\pi_i d)$,
+$\beta_i=\sum l_{i,d}^-/(\pi_i d)$. The independent $1/p$ law
+gives $\alpha_i\ge1$. By \eqref{eq:weights} and the strict
+inequality in \eqref{eq:vec}, for small fixed $\eps$ the
+integrated right side has main term
+\[
+ TV_0\pi_1\pi_2\alpha_1\alpha_2
+        (\beta_1/\alpha_1+\beta_2/\alpha_2-1)
+                     \gg TV_0/L^2 .
+\]
+Here $\beta_i$ denotes a normalized sieve mean, unrelated to
+the DHR sifting limit. The bounded coefficients absorb the
+absolute errors just estimated. The probability of passing
+the auxiliary tests is at most
+$\prod_{p\le W_0}(1-1/p)^2$. Divide by it to return to the
+real parameters. Since $V_0/\prod_{p\le W_0}(1-1/p)^2\gg\Si$,
+this gives $\gg T\Si/L^2$ survivors before restoring the
+exceptional primes above $W_0$.
+
+
+\paragraph{Restoring coprimality and squarefreeness.}
+In either construction discard parameters for which $p>W_0$,
+$p\mid Nuv$ and $p\mid mn$. At most two classes per prime need
+be removed, at cost $O(TL/W_0+L)$. All smaller prime factors
+of $Nuv$ were already handled. Now $mn$ is coprime to $Nuv$
+and $(m,n)=1$ because a common prime would divide $N$.
+Both $m,n$ exceed one by centrality. A square $p^2$ dividing
+a multiplier, for $p\le N^\gamma$, can occur only above the
+corresponding cutoff. The total cost is
+$O(TN^{-\min(a,b)}+N^\gamma)$ by counting at most one residue
+per multiplier and prime. A prime dividing the slope cannot
+force divisibility because the constant term is then nonzero
+modulo that prime. Larger squares are covered by
+Lemma~\ref{lem:intervals}, at cost
+$O(hN^{-\sigma-\tau}L^{-4})$. These errors are all $o(T/L^2)$.
+The two rough multipliers create no new divisor in the permitted
+ranges. This proves the lemma. The same construction on the
+whole of $I$ works with $T=H/(uv)$ and $M$ in the conclusion.
+There one may discard all larger squares by the bound
+$O(N/N^\gamma)=o(T/L^2)$.
+\end{proof}
+
+\begin{lemma}[Completion multiplicities]\label{lem:tags}
+For each $(d,e)\in\D$ there are $\gg_\lambda M_h/(de)$
+rows of $\cc_z$ on $J$ with the same evaluation as at $(d,e)$
+for every table. These sets of rows can be taken disjoint.
+For arbitrary squarefree coprime cores $u,v>1$ as in
+Lemma~\ref{lem:lift}, the number of core pairs using a given
+row is bounded in terms of $a,b$ alone.
+\end{lemma}
+\begin{proof}
+When $d>1,e>1$ apply the lemma directly. Replace $d=1$ by
+a prime in $(N^a,N^\sigma]$, and similarly replace $e=1$
+using $(N^b,N^\tau]$. Require coprimality with $N$, the other
+core, and any tag already selected. At each choice the
+reciprocal sum of eligible primes is $\gg\lambda$ by Mertens'
+theorem. The exclusions cost $O(L/N^{\min(a,b)})$.
+For each row the product of its left prime factors up to $N^a$
+is precisely $d$, and the analogous right product is $e$.
+This proves disjointness, including the cases with tags.
+For any core pair producing this row, the quotient $m=x/u$
+is supported on prime factors of $x$ above $N^a$, of which there
+are at most $1/a$. Similarly $n=y/v$ has at most $1/b$.
+Hence at most $2^{1/a+1/b}$ core choices occur. This bounds
+the overlap in the tag summation as well.
+\end{proof}
+
+\section{A single height in the presence of omissions}\label{sec:height}
+
+We work with finite $K\ge2$. Write $S_J$ for the retained rows
+of $\cc_z$ in $J$ and $E_J$ for the omitted ones. Thus
+$\#E_J\le\delta_N M_h$. We are free to ignore all other costs.
+It suffices to consider tables with
+\begin{equation}\label{eq:budget}
+       \sum_{S_J}\Phi_K(P)\le C_1 M_h,
+            \qquad C_1=C_0'+|\Lambda|+1,
+\end{equation}
+since otherwise the local score is at most $(\Lambda-1)M_h$.
+The restriction of the table to $\D$ does not change its
+evaluation on any of these rough rows. We use $P$ for this
+restricted table until the end of the proof.
+
+Put $U_0=\min(L,\delta_N^{-1/2})$, so $U_0\to\infty$ and
+$U_0\delta_N=o(1)$. Lemma~\ref{lem:tags} and $\Phi_K(q)\ge|q|$
+give
+\begin{equation}\label{eq:harm}
+ \sum_{(d,e)\in\D}\frac{\min(|P(d,e)|,U_0)}{de}
+ \ll_\lambda M_h^{-1}
+       \left(\sum_{S_J}|P|+U_0\#E_J\right)\ll_\lambda 1 .
+\end{equation}
+The clip is needed here. An entire set of completions of a
+single large index could be absent, leaving its value unrestricted.
+The constants in \eqref{eq:harm} are independent of $\eta$ and $K$.
+
+Choose a dyadic $T_*\ge2$ with $T_*\le\sqrt{U_0}$ such that,
+for $\B=\{(d,e)\in\D:|P(d,e)|>T_*\}$,
+\begin{equation}\label{eq:tail}
+            T_*\sum_{\B}\frac1{de}=o(1).
+\end{equation}
+Indeed sum the left side over the permitted dyadic heights.
+The total is at most twice \eqref{eq:harm}, and the number
+of heights tends to infinity. In particular $(1,1)\notin\B$.
+Set $\widetilde c_{de}=0$ if some $(d',e')\in\B$ divides
+$(d,e)$ coordinatewise, and keep $c_{de}$ otherwise.
+Write $\widetilde P$ for its divisor sum. It agrees with $P$
+on every input divisible by no member of $\B$.
+
+\begin{lemma}[Bounds after cutting]\label{lem:norm}
+Uniformly under \eqref{eq:budget},
+\[
+ |\widetilde c_{de}|\ll_\eta T_*,
+ \qquad |\widetilde P(u,v)|\ll_\eta T_*
+        \quad(u,v\le2N),\qquad
+ \sum_{\D}\frac{|\widetilde c_{de}|}{de}\ll_\lambda\eta^{-2}.
+\]
+\end{lemma}
+\begin{proof}
+For a surviving coefficient use M\"obius inversion in each
+coordinate. All lower divisors are valid, and the absolute
+values of their evaluations are at most $T_*$. The number of
+$z$-rough divisors of an integer up to $2N$ is at most
+$2^{\lceil2/\eta\rceil}$. This proves the first two bounds.
+For the last one, reverse the order of summation in the
+absolute inversion bound. Each lower divisor pair contributes
+at most its summand in \eqref{eq:harm} times
+\[
+        \left(\sum_{\substack{m\le N\\m\ z\text{-rough}}}1/m\right)^2
+        \le\prod_{z<p\le N}(1-1/p)^{-2}\ll\eta^{-2}.
+\]
+The bound is for the cut coefficients only.
+\end{proof}
+
+From \eqref{eq:jointcount} each $(d,e)\in\D$ divides at most
+$O_\eta(M_h/(de))$ rough pairs on $J$. By \eqref{eq:tail},
+the total of $|\widetilde P|$ on rows divisible by a bad index
+is $o_\eta(M_h)$. Its total on $E_J$ is also $o_\eta(M_h)$,
+since $T_*\delta_N=o(1)$. Write
+\[
+                    D_-=\frac1{M_h}\sum_{S_J}P^- .
+\]
+Let $\widetilde X,\widetilde Y,\widetilde Z$ be the three sums
+formed with $\widetilde P$ on \emph{all} $z$-rough, squarefree
+and coprime rows of $J$, including the omitted ones. Then
+\begin{equation}\label{eq:realbound}
+ \frac{r_J-\sum_{S_J}\Phi_K(P)}{M_h}+(K-1)D_-
+ \le\frac{\widetilde X+\widetilde Y-\widetilde Z}{M_h}+o_\eta(1).
+\end{equation}
+Indeed the left side is $(r_J-\sum_{S_J}P^+)/M_h$.
+Off the bad and omitted rows $\widetilde P=P\le P^+$, and
+elsewhere the cut table costs $o_\eta(M_h)$ in absolute value.
+Apply \eqref{eq:reflection} to that table.
+
+
+\section{From the reflection to two independent tests}\label{sec:probes}
+
+Define three scalar quantities
+\[
+ G_1=U\sum_{(d,1)\in\D}\frac{\widetilde c_{d1}}d,\qquad
+ G_2=U\sum_{(1,e)\in\D}\frac{\widetilde c_{1e}}e,\qquad
+ J_0=U^2\sum_{\D}\frac{\widetilde c_{de}}{de}.
+\]
+In this section the symbol $\mathcal E$ denotes an error of
+size $O_\lambda(\rho_\eta/\eta^4)+o_\eta(1)$ which can vary
+between occurrences. In particular its absolute upper limit tends to zero on taking
+$N\to\infty$ and then $\eta\downarrow0$ at each fixed $\lambda$.
+All estimates are uniform in the chosen good interval and table
+under \eqref{eq:budget}.
+
+\begin{lemma}[The actual sums]\label{lem:actual}
+Componentwise we have
+\[
+   M_h^{-1}(\widetilde X,\widetilde Y,\widetilde Z)
+                         =(G_1,G_2,J_0)+\mathcal E .
+\]
+\end{lemma}
+\begin{proof}
+For the total sum, use \eqref{eq:jointcount} and sum against
+$\widetilde c$. Lemma~\ref{lem:norm} controls the relative errors
+after multiplying by $U^2$. Restoring squarefreeness costs
+$O_\eta(T_*hL^{-6})$ by Lemma~\ref{lem:intervals}.
+
+For the first mixed sum insert the factor $\log y/L$.
+Temporarily drop squarefreeness on $x$. The prime $y$ is already
+rough. It can divide $N$ for only $O(1)$ possible values since
+$y\ge cN$. In that case the evaluation on $x$ is bounded by
+Lemma~\ref{lem:norm}. Otherwise $(x,N)=1$ is automatic.
+Sieve $x$ at $p\le z$ with $p\nmid N$. For a rough $d$ and
+a small sieve divisor $l$, the prime condition is counted
+in $y\equiv N\bmod dl$. Here $dl\le N^{a+\Delta}<N^\xi$,
+$(dl,N)=1$ and the factorization of $dl$ into rough and small
+parts is unique. Using $V$ and controlling the replacement error
+by $E$ against the absolute coefficients therefore costs
+$O_\eta(T_*hL^{-11})$ in progression errors. The local density
+for $l$ is $1/\vp(l)$, the second law in Section~\ref{sec:short}.
+The resulting main expression before division by $M_h$ is
+\[
+             \frac{h\Pi_1}L
+                   \sum_{(d,1)\in\D}\frac{\widetilde c_{d1}}{\vp(d)}
+\]
+with error at most $O(\rho_\eta)$ times the corresponding
+absolute expression, plus the progression error and the
+$O(1)$ exceptional prime positions. The latter can be removed
+before or after expanding the short weights, since on an
+individual integer the number of divisors is $N^{o(1)}$.
+For rough $d$, $\vp(d)/d=1+O_\eta(1/z)$ uniformly. Now
+\eqref{eq:local} and Lemma~\ref{lem:norm} give $G_1+\mathcal E$.
+The same estimates with $|\widetilde c_{d1}|$ bound the
+absolute weighted sum by $O_\eta(M_h)$, allowing dependence
+on the fixed width. Thus dropping $\log y/L=1+O(1/L)$ costs
+$o_\eta(M_h)$. The square exclusion is as for the total sum.
+Interchanging the sides gives the remaining assertion.
+\end{proof}
+
+\subsection{Why the scale of a test varies}
+
+A test on one dyadic interval at scale $X$ would assign a mass
+of order $L/X$ to a single surviving integer. To charge a missing
+row to a completion, we want a mass bounded by a constant times
+$1/X$. This is achieved by averaging over disjoint dyadic intervals.
+
+Set $k=\lfloor\lambda L/\log2\rfloor$,
+$X_i=2^iN^{a+\lambda}$, $Y_i=2^iN^{b+\lambda}$ for
+$0\le i<k$. Define a positive finite measure $\mu_1$ by giving
+each $u\in\A_{X_i}$ mass
+\begin{equation}\label{eq:mass}
+       \mu_1(u)=\frac{L(1-\mu(u))}{kX_i}\ll\frac1{\lambda u},
+\end{equation}
+and similarly define $\mu_2$ on $\A_{Y_i}$, with
+$\mu_2(v)\ll1/(\lambda v)$. These are not probability measures.
+The notation $\mu$ without a subscript denotes the M\"obius
+function. The implied constants in the pointwise bounds are
+absolute once $N$ is sufficiently large in terms of $\lambda$.
+
+By \eqref{eq:mob} and the strict slack $\Delta<\lambda$, the
+first mass on multiples of each allowed rough $d$ is
+$(U/d)(1+O(\rho_\eta)+o_\eta(1))$. The second side is similar.
+In particular the three integrals
+\begin{align*}
+  g_1&=\int\widetilde P(u,1)\,\dd\mu_1(u),&
+  g_2&=\int\widetilde P(1,v)\,\dd\mu_2(v),\\
+  j_0&=\iint\widetilde P(u,v)\,\dd\mu_1(u)\dd\mu_2(v)
+\end{align*}
+equal $G_1,G_2,J_0$, respectively, up to $\mathcal E$, by
+Lemma~\ref{lem:norm}. Write $\alpha,\beta$ for the masses on
+primes. By the prime number theorem and a Riemann sum,
+\begin{equation}\label{eq:atoms}
+ \alpha=\frac2\lambda\log\frac{a+2\lambda}{a+\lambda}+o(1)
+        = A+O(\lambda)+o(1),\qquad
+ \beta=B+O(\lambda)+o(1).
+\end{equation}
+In fact the first mass is the average of $2L/\log X_i+o(1)$.
+Excluding the prime divisors of $N$ costs $o(1)$. Thus both
+prime masses exceed one, and prime entries on either side give
+exactly the substitutions by one in the divisor table.
+
+\begin{lemma}[The negative mass]\label{lem:neg}
+There is a constant $C_2$ independent of $\eta,\lambda,K$ such that
+\[
+  \iint(\widetilde P(u,v))^-\,\dd\mu_1(u)\dd\mu_2(v)
+                 \le C_2\lambda^{-2}D_-+o_\eta(1).
+\]
+\end{lemma}
+\begin{proof}
+Bad divisibility events cost $o_\eta(1)$ as before, since the
+product mass on multiples of $(d,e)$ is $O_\eta(1/(de))$.
+Pairs sharing a prime have mass $O(L^2/z)$ by counting
+multiples separately in each dyadic interval and summing over
+$p>z$. Both statements use $|\widetilde P|\ll_\eta T_*$.
+
+Every remaining pair of cores has $\widetilde P(u,v)=P(u,v)$.
+For every completion this equals $P(x,y)$. By
+Lemma~\ref{lem:lift}, for its set $\mathcal C_{uv}$ of completions
+in $\cc_z$ on $J$,
+\[
+ \frac{\widetilde P(u,v)^-}{uv}\ll
+  \frac{1}{M_h}\left(\sum_{\mathcal C_{uv}\cap S_J}P(x,y)^-
+          +O_\eta(T_*)\#(\mathcal C_{uv}\cap E_J)\right).
+\]
+For the omitted completions we have bounded the \emph{core}
+value using the cut table. Sum this inequality with
+\eqref{eq:mass}. The uniform multiplicity bound of
+Lemma~\ref{lem:tags} and $T_*\delta_N=o(1)$ give the claim.
+In particular no factor depending on $\eta$ multiplies $D_-$.
+\end{proof}
+
+
+\subsection{The two prime components and the conclusion}
+
+Collapse the prime mass of each measure onto the symbol 1.
+Denote the remaining restrictions to composite integers by
+$\nu_1,\nu_2$. Using $\widetilde P(1,1)=1$ gives the exact identity
+\begin{align}
+ g_1+g_2-j_0
+    &=\alpha+\beta-\alpha\beta-\mathcal S(\widetilde P),\label{eq:slack}\\
+ \mathcal S(F)
+    &=(\beta-1)\int F(u,1)\,\dd\nu_1
+       +(\alpha-1)\int F(1,v)\,\dd\nu_2
+       +\iint F(u,v)\,\dd\nu_1\dd\nu_2 .\notag
+\end{align}
+For $F=\widetilde P^-$ the last expression is nonnegative and
+at most the integral in Lemma~\ref{lem:neg}. Indeed the coefficients
+in the full product measure are $\beta,\alpha,1$ instead of
+$\beta-1,\alpha-1,1$. The prime-prime part of the negative
+mass is zero. Also $\mathcal S(\widetilde P^+)\ge0$.
+
+Combining \eqref{eq:realbound}, Lemma~\ref{lem:actual},
+\eqref{eq:atoms}, \eqref{eq:slack} and Lemma~\ref{lem:neg} gives
+\begin{equation}\label{eq:ending}
+ \frac{r_J-\sum_{S_J}\Phi_K(P)}{M_h}
+  +(K-1-C_2\lambda^{-2})D_-
+ \le\Lambda+O(\lambda)+O_\lambda(\rho_\eta/\eta^4)+o_\eta(1).
+\end{equation}
+The first implied constant is independent of $\lambda$.
+The estimate applies to all tables satisfying \eqref{eq:budget}.
+Take $K\ge1+C_2\lambda^{-2}$. We may drop the second term on the
+left. The same upper bound for the score then holds also for
+tables outside \eqref{eq:budget} by the choice of $C_1$.
+
+Sum over the good intervals of Lemma~\ref{lem:intervals}.
+The partition and the omissions were arbitrary. The uncovered
+part contributes at most $o(M)$ to the score since every cost
+is nonnegative, and the sum of $M_h$ over good intervals is
+$(1-o(1))M$. This last fact is needed even for a negative
+main term. Let $N\to\infty$ and then $\eta\downarrow0$ for each
+fixed small $\lambda$. Taking
+$\lambda=(C_3/(K-1))^{1/2}$ with $C_3>\max(1,C_2)$ proves
+\eqref{eq:finitecap} for sufficiently large fixed $K$.
+Monotonicity of the optimum in the cap and the lower example
+give the result for every $K_N\to\infty$, completing the proofs
+of Theorems~\ref{thm:robust} and~\ref{thm:main}.
+\hfill$\square$
+
+\section{Verification and scope}\label{sec:check}
+
+The repository \cite{data} contains Lean 4 proofs of
+\eqref{eq:reflection}, the two versions of finite duality and
+Proposition~\ref{prop:example}. The example includes the interval
+enumeration, the two exact optima and all real $s\ge0$.
+The following names are in the namespace \texttt{Goldbach}.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Result & Selected Lean declarations\\
+\midrule
+Reflection & \texttt{joint\_exact}, \texttt{joint\_obstruction\_iff}\\
+Nonnegative cost & \texttt{joint\_moments\_verified}, \texttt{joint\_minimum\_verified}\\
+Capped weights & \texttt{bounded\_moments}, \texttt{bounded\_minimum}\\
+Enumeration & \texttt{primeCount1978}, \texttt{maskCount1978}\\
+Sharp scores & \texttt{seven\_joint\_optimum}, \texttt{seven\_product\_optimum}\\
+Additional floor & \texttt{mixed\_optimum}\\
+Finite penalty & \texttt{priced1978\_optimum}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The finite duality formalization works on one arbitrary finite
+set of rows. Sums over pieces in Proposition~\ref{prop:dual}
+are taken on paper. Additional formal results prove the effect
+of a completion, the estimates with clipping, the absolute
+M\"obius inversion bounds, the vector inequality and the
+two-component calculation. In particular
+\texttt{joint\_absorb} checks the absorption following
+\eqref{eq:ending} from comparison inequalities. The needed completion counts,
+prime distribution, asymptotic comparisons and passage from
+the grid to the partition are paper arguments. No formal proof
+of the asymptotic theorems is claimed.
+
+The ranges \eqref{eq:dhr} and \eqref{eq:vec} come from sufficient
+conditions for completion. Their endpoints have not been shown
+to be optimal. The order $K^{-1/2}$ in \eqref{eq:finitecap} is
+an upper bound for the possible excess. Determining the optimum
+asymptotically for fixed finite $K$ is a separate problem.
+
+\paragraph{Provenance.}
+OpenAI Codex assisted with the proofs, literature checks, exact
+experiments, Lean development, writing and internal review.
+Independent expert review and the assessment of priority remain
+open.
+
+\begin{thebibliography}{99}
+
+\bibitem{booker}
+A.~R.~Booker and T.~D.~Browning,
+\href{https://arxiv.org/abs/1511.00601}{Square-free values of
+reducible polynomials}, with the
+\href{https://arxiv.org/src/1511.00601v2/anc/dhr.html}{table of
+sieve parameters}, row $\kappa=2$.
+
+\bibitem{dhr}
+H.~G.~Diamond and H.~Halberstam, with an appendix by W.~F.~Galway,
+\emph{A Higher-Dimensional Sieve Method}, Cambridge Tracts in
+Mathematics 177, 2008.
+\href{https://doi.org/10.1017/CBO9780511542909.011}{Chapter 9},
+Theorem 9.1, as quoted in \cite{fk}.
+
+\bibitem{fm}
+K.~Ford and J.~Maynard,
+\href{https://arxiv.org/abs/2407.14368}{On the theory of
+prime-producing sieves}, preprint, 2024.
+
+\bibitem{fk}
+C.~S.~Franze and P.~H.~Kao,
+\href{https://arxiv.org/pdf/1812.11280\#page=5}{Almost-prime values of
+reducible polynomials at prime arguments}, \S4, formulas (19)--(23).
+
+\bibitem{gt}
+B.~Green and T.~Tao,
+\href{https://arxiv.org/pdf/0807.1736\#page=2}{The M\"obius function
+is strongly orthogonal to nilsequences},
+\emph{Ann. of Math.} (2) \textbf{175} (2012), 541--566.
+
+\bibitem{hb}
+D.~R.~Heath-Brown,
+\href{https://arxiv.org/pdf/math/0209360\#page=23}{Lectures on sieves},
+\S4.
+
+\bibitem{kouk}
+D.~Koukoulopoulos,
+\href{https://dms.umontreal.ca/~koukoulo/documents/publications/shortaps.pdf\#page=2}
+{Primes in short arithmetic progressions}, Theorem 1.1.
+
+\bibitem{maynard}
+J.~Maynard, \href{https://arxiv.org/abs/1311.4600}{Small gaps between
+primes}, \emph{Ann. of Math.} (2) \textbf{181} (2015), 383--413.
+
+\bibitem{extremal}
+neibc,
+\href{https://github.com/neibc/goldbach/blob/main/papers/extremal-pairs.pdf}
+{The optimal three-term bound from two nonnegative divisor sums},
+companion working paper, 2027, \S\S2 and 4.
+
+\bibitem{data}
+neibc,
+\href{https://github.com/neibc/goldbach}{Goldbach}, 2027.
+\href{https://github.com/neibc/goldbach/blob/main/verification/README.md}
+{Formal verification notes} and
+\href{https://github.com/neibc/goldbach/blob/main/experiments/joint/README.md}
+{finite examples}.
+
+\bibitem{linear}
+T.~Tao,
+\href{https://terrytao.wordpress.com/2015/01/29/254a-supplement-5-the-linear-sieve-and-chens-theorem-optional/}
+{\emph{254A, Supplement 5. The linear sieve and Chen's theorem}}.
+Lecture notes, 2015, Theorem 2 and formulas (10)--(13).
+
+\bibitem{wakid}
+M.~Wakid,
+\href{https://hexagonmath.org/pdf/2612.07344v1\#page=26}
+{Signed composite correlations and the parity problem in binary
+Goldbach}, preprint, December 2026, \S10.
+
+\bibitem{wronski}
+M.~Wro\'nski,
+\href{https://hexagonmath.org/pdf/2612.13167v1\#page=4}
+{Coupled sieve weights for the binary Goldbach exceptional set},
+preprint, December 2026, \S2.
+
+\end{thebibliography}
+\end{document}

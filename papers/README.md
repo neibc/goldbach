@@ -66,6 +66,12 @@ Removing the upper cap of one changes the optimization problem. The central case
 
 If the first endpoint is $N^{\delta+o(1)}$ with $0<\delta<a/3$, the paper bounds the cost from both sides. Each of $I,J$ must separately have a central, intermediate or small endpoint, with its own exponent. For a small endpoint $\log(\inf I)=o(\log N)$ or the corresponding condition on $J$. The gap between the two first-side cost coefficients is less than $0.108/a$. The construction and the obstruction use different tests of the prime factors. The exact optimum in this range remains open.
 
+### 12. [Joint divisor tests for the binary Goldbach problem](joint-divisors.pdf) · [TeX](joint-divisors.tex)
+
+Here one table may depend on both divisors. Only the values on actual pairs of two composites must be nonnegative. Section 2 gives a [fully checked example](../verification/README.md#joint-divisor-tests) where this freedom improves the best score from 0 to 3. It also solves two variants with an extra floor or a penalty.
+
+For even $N$, use ordered coprime odd squarefree pairs $x+y=N$ with $x$ in a central interval of length $H\ge N/(\log N)^D$. Theorem 1 gives the sharp main term of the best lower bound in the stated ranges of cutoffs $N^a,N^b$ and partitions. In units of $\mathfrak S(N)H/\log^2 N$ it is $2/a+2/b-4/(ab)$, attained to leading order by a product. Examples include $a=b=1/7$ for one table and $a=b=1/26$ for up to $N^{3/4}$ tables. Theorem 2 allows omissions and penalized negative values. The analytic proofs are open to review.
+
 ## Typesetting
 
 The sources are self-contained LaTeX files with inline bibliographies. Each PDF can be built separately from this directory. For example,

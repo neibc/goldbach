@@ -4,6 +4,7 @@ Compiling Goldbach/Coupling.lean
 Compiling Goldbach/GridLoss.lean
 Compiling Goldbach/BandMass.lean
 Compiling Goldbach/BinaryStatements.lean
+Compiling Goldbach/PositiveMoments.lean
 Compiling Goldbach/Statements.lean
 Compiling Goldbach/FactorMeans.lean
 Compiling Goldbach/PrimeGrid.lean
@@ -11,12 +12,14 @@ Compiling Goldbach/Chebyshev.lean
 Compiling Goldbach/CriticalStatements.lean
 Compiling Goldbach/PrimeShell.lean
 Compiling Goldbach/Ramsey.lean
+Compiling Goldbach/JointStatements.lean
 Compiling Goldbach/LandauDisc.lean
 Compiling Goldbach/LogDerivativeDisc.lean
 Compiling Goldbach/LogResidue.lean
 Compiling Goldbach/Pairs.lean
 Compiling Goldbach/ShortExceptions.lean
 Compiling Goldbach/AdaptiveBands.lean
+Compiling Goldbach/BoxMoments.lean
 Compiling Goldbach/Central.lean
 Compiling Goldbach/DivisorCube.lean
 Compiling Goldbach/GridMod.lean
@@ -24,6 +27,7 @@ Compiling Goldbach/Packing.lean
 Compiling Goldbach/Deletion.lean
 Compiling Goldbach/GapStep.lean
 Compiling Goldbach/PrimeSupply.lean
+Compiling Goldbach/JointDuality.lean
 Compiling Goldbach/PositiveMellin.lean
 Compiling Goldbach/ZetaShift.lean
 Compiling Goldbach/Mass.lean
@@ -32,6 +36,7 @@ Compiling Goldbach/CubeInterpolation.lean
 Compiling Goldbach/IndicatorData.lean
 Compiling Goldbach/Calibration.lean
 Compiling Goldbach/ShellRecovery.lean
+Compiling Goldbach/JointMinimum.lean
 Compiling Goldbach/ChebyshevWeight.lean
 Compiling Goldbach/Cost.lean
 Compiling Goldbach/GridSelection.lean
@@ -39,30 +44,43 @@ Compiling Goldbach/PrimeMoment.lean
 Compiling Goldbach/Completion.lean
 Compiling Goldbach/Persistence.lean
 Compiling Goldbach/JointMean.lean
+Compiling Goldbach/JointBounded.lean
+Compiling Goldbach/JointReflection.lean
 Compiling Goldbach/FloorMellin.lean
 Compiling Goldbach/ZeroFree.lean
 Compiling Goldbach/Colors.lean
 Compiling Goldbach/GridRigidity.lean
 Compiling Goldbach/Recovery.lean
 Compiling Goldbach/Strata.lean
+Compiling Goldbach/JointVector.lean
+Compiling Goldbach/JointInterval.lean
+Compiling Goldbach/JointLift.lean
 Compiling Goldbach/ZeroStrip.lean
 Compiling Goldbach/Threshold.lean
 Compiling Goldbach/Alphabet.lean
 Compiling Goldbach/GapRecovery.lean
 Compiling Goldbach/Indicator.lean
 Compiling Goldbach/LevelSelection.lean
+Compiling Goldbach/JointSeven.lean
+Compiling Goldbach/JointHeight.lean
 Compiling Goldbach/VerticalKernel.lean
 Compiling Goldbach/IntegerInverse.lean
 Compiling Goldbach/LevelBands.lean
 Compiling Goldbach/LevelCompletion.lean
+Compiling Goldbach/JointPrice.lean
+Compiling Goldbach/JointProduct.lean
+Compiling Goldbach/JointInversion.lean
 Compiling Goldbach/MellinPrimitive.lean
 Compiling Goldbach/PowerIncrement.lean
 Compiling Goldbach/VerticalShift.lean
 Compiling Goldbach/PowerInverse.lean
 Compiling Goldbach/LevelGap.lean
+Compiling Goldbach/JointMixed.lean
+Compiling Goldbach/JointProbes.lean
 Compiling Goldbach/PsiPrimitive.lean
 Compiling Goldbach/ZeroColumns.lean
 Compiling Goldbach/Levels.lean
+Compiling Goldbach/JointRobust.lean
 Compiling Goldbach/PsiInversion.lean
 Compiling Goldbach/LogRecovery.lean
 Compiling Goldbach/ZeroUpper.lean
@@ -101,12 +119,12 @@ Compiling Goldbach/BarrierAtSquare.lean
 Compiling Goldbach/BarrierAtSmall.lean
 Compiling Goldbach/FiniteBinary.lean
 Compiling Goldbach.lean
-Checked 948 named declarations {'def': 213, 'theorem': 731, 'structure': 4}
+Checked 1114 named declarations {'def': 267, 'theorem': 841, 'structure': 5, 'abbrev': 1}
 Axioms used ['Classical.choice', 'Quot.sound', 'propext']
 replaying Goldbach with --fresh
 Fresh Lean replay passed
 Exporting named declarations with their transitive dependencies
-Export bytes 610539616
+Export bytes 621196879
 Checking export with nanoda
 axiom propext {a b : Prop} : Iff a b → Eq a b
 
@@ -114,15 +132,15 @@ axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b �
 
 axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
 
-Checked 76872 declarations with no errors
+Checked 77171 declarations with no errors
 Accepted by nanoda
 Checking export with con-ron
 con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
-con-ron: accepted 74257 declarations (--verified)
+con-ron: accepted 74554 declarations (--verified)
 Accepted by con-ron
 Checking export with con-leche
 con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
-con-leche: accepted 74257 declarations (--verified)
+con-leche: accepted 74554 declarations (--verified)
 Accepted by con-leche
 Checking export with leanchecker
 Lean default kernel accepts the solution
