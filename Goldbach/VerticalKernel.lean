@@ -46,15 +46,13 @@ theorem log_square_majorant {A δ T : ℝ} (ha : 1 < A) (hd : 0 < δ) (ht : 1 �
   simp only [div_eq_mul_inv] at h₂ ⊢
   linarith only [h₁,h₂]
 
-theorem regularKernel_bound (hrh : RiemannHypothesis) {b δ : ℝ}
-    (hb : 1/2 < b) (hd : 0 < δ) :
-    ∃ M : ℝ, 0 < M ∧ ∀ s : ℂ, b ≤ s.re → s.re ≤ 2 →
-      ‖regularKernel s‖ ≤ M * (1+|s.im|) ^ (-(2-δ)) := by
-  obtain ⟨A,ha,C,hc,h⟩ := regularZeta_log_bound hrh hb
-  have hl := Real.log_pos ha
+theorem kernel_from_log {b δ A C : ℝ} (hb : 1/2 < b) (hd : 0 < δ) (ha : 1 < A) (hc : 0 < C)
+    (h : ∀ s : ℂ, b ≤ s.re → s.re ≤ 2 →
+      ‖logDeriv regularZeta s‖ ≤ C * Real.log (A * (1+|s.im|)^2)) :
+    ∀ s : ℂ, b ≤ s.re → s.re ≤ 2 →
+      ‖regularKernel s‖ ≤ 9 * (C * (Real.log A + 2/δ)) * (1+|s.im|) ^ (-(2-δ)) := by
   let D := C * (Real.log A + 2/δ)
-  have hD : 0 < D := by unfold D; positivity
-  refine ⟨9*D,by positivity,?_⟩
+  have hD : 0 < D := by have := Real.log_pos ha; unfold D; positivity
   intro s hs hs'
   let T := 1+|s.im|
   have ht : 1 ≤ T := le_add_of_nonneg_right (abs_nonneg _)
@@ -73,8 +71,17 @@ theorem regularKernel_bound (hrh : RiemannHypothesis) {b δ : ℝ}
       exact (h s hs hs').trans (mul_le_mul_of_nonneg_left
         (log_square_majorant ha hd ht) hc.le)
     _ ≤ _ := by
+      change _ ≤ 9*D*(T^δ/T^2)
       field_simp
       linarith
+
+theorem regularKernel_bound (hrh : RiemannHypothesis) {b δ : ℝ}
+    (hb : 1/2 < b) (hd : 0 < δ) :
+    ∃ M : ℝ, 0 < M ∧ ∀ s : ℂ, b ≤ s.re → s.re ≤ 2 →
+      ‖regularKernel s‖ ≤ M * (1+|s.im|) ^ (-(2-δ)) := by
+  obtain ⟨A,ha,C,hc,h⟩ := regularZeta_log_bound hrh hb
+  have hl := Real.log_pos ha
+  exact ⟨9 * (C * (Real.log A + 2/δ)),by positivity,kernel_from_log hb hd ha hc h⟩
 
 end
 end Goldbach

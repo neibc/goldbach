@@ -69,11 +69,19 @@ def tiny(n):
     return dict(n=n, X=x, cutoff=cutoff, zero_columns=via_rows)
 
 
+def range_product(values, start, stop):
+    """A balanced product keeps the large integer certificates inexpensive."""
+    if stop - start <= 64:
+        return prod(values[start:stop])
+    mid = (start + stop)//2
+    return range_product(values, start, mid)*range_product(values, mid, stop)
+
+
 def block_price(i, j, ps):
     """A lower bound for any silent divisor with floor(X/d) in [i,j]."""
     if j >= 2*i:
         return 1
-    forced = prod(ps[bisect_right(ps, j):bisect_right(ps, 2*i)])
+    forced = range_product(ps, bisect_right(ps, j), bisect_right(ps, 2*i))
     z = isqrt(2*i)
     used = set()
     for p in reversed(ps[1:bisect_right(ps, z)]):

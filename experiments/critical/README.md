@@ -61,3 +61,47 @@ $$
 $$
 
 Here $\sum_{p>z}1/p^2\le1/z$ by telescoping. The code rounds each reciprocal upwards in units of $2^{-64}$ and the final main term downwards. These are finite certificates with a mathematical explanation and a Python implementation. They have not been replayed in Lean.
+
+## Two ranges of endpoints
+
+[Corollary 3A](../../papers/critical-columns.pdf#page=2) · [Lean statements](../../Goldbach/BinaryStatements.lean) · [Source](switch.py) · [Results](switch.json)
+
+Run `python3 -B experiments/critical/switch.py`. The base $g$ determines the digit count $\ell$ of $n$. Use $m=n^2$, $h=n\ell^5$, $A(q)=\lfloor(1+1/q)^{q^2}\rfloor$ for $q>0$ and $A(0)=1$. The integer endpoints are $L=A(\max(m-h,0))$ and $R=A(m+h)$. For each pair in the first two lines below the program proves that all columns are hit for every integer $1\le X\le L$, while at least one column vanishes for every integer $X\ge R$.
+
+| Base | Indices | Result |
+|---|---|---|
+| 10 | 127, 244, 245, 733 | Both ranges. At 127 the left range has no columns |
+| 1000 | 127, 187, 243, 244, 245, 395, 733 | Both ranges. At 733 at least $2^{1216}$ columns vanish for every $X\ge R$ |
+| 10 | 2 | All columns are hit at $R=257$, so the upper range fails |
+| Every base $\ge1000$ | 999 | One digit gives $R=A(999000)$. All columns are hit for $1\le X\le R$, so the upper range fails |
+
+For the left side we use the block recursion above. At 999 it certifies 18 blocks for the larger endpoint $R$. In each case the bit length $s$ of the outward upper bound is checked against $3s\le\max(2^{14},5m)$, so the infinite tail is excluded as well. The code treats $q=0$ separately. The function `range_product` multiplies the factors in a balanced tree.
+
+For the right side put $u=m$, $v=2(m+1)$, $z=\lceil\sqrt v\rceil$, and let $D$ be the product of the primes in $(2,z]$ and $(m,v]$. Now $b=X/(Dm)$ varies continuously in the estimate. The target interval for the cofactor is $(bm/(m+1),b]$. Let $\rho<1$ be the rounded-up reciprocal bound for $F$ and the large squares above. The same inclusion and exclusion gives a lower bound of
+
+$$
+f(b)=\delta(1-\rho)b/(m+1)-E(1+|F|+\sqrt b).
+$$
+
+Take $t=\lfloor\sqrt{R_-/(Dm)}\rfloor$ with $R_-\le R$ computed by outward rounding. Then $b\ge t^2>0$. The ratio $f(b)/b$ increases, so a positive integer lower bound for $f(t^2)$ works for all $X\ge R$. The field `guaranteed_log2_floor` gives the floor of the base-two logarithm of that certified lower bound. The base-two result over a consecutive range of **indices** has a separate [Lean proof](../../Goldbach/FiniteBinary.lean).
+
+## The first missing column
+
+Run `python3 -B experiments/critical/first.py` to reproduce [the two certificates](first.json) in [Section 3.8](../../papers/critical-columns.pdf). For integers $m\ge2$ and $j\ge m$ let $P_j$ be the least positive odd squarefree integer that shares a factor with every odd squarefree integer in $(j,2j]$. The first positive $X$ with any zero column equals $\min_{j\ge m}jP_j$. Indeed every zero column $a$ has $j=\lfloor X/a\rfloor$ and $a\ge P_j$. Conversely $P_j$ vanishes at $X=jP_j$.
+
+For each row of this table put $D=\prod_{2<p\le s}p\prod_{k<p\le2k}p$ over primes.
+
+| $n$ | $k$ | $s$ | $q$ | Bits in $kD$ |
+|---:|---:|---:|---:|---:|
+| 733 | 537,289 | 1,033 | 537,162 | 774,962 |
+| 999 | 998,029 | 1,399 | 999,127 | 1,441,436 |
+
+For $1\le X<(k+2)D$ the only zero column ever seen is $D$, present exactly for $kD\le X<\lceil(2k+3)D/2\rceil$. The program checks $A(q)<kD<(k+2)D<A(q+1)$. Thus checking just the endpoints $A(q)$ and $A(q+1)$ would miss this entire first interval.
+
+The program uses three kinds of comparisons.
+
+1. Exclude $j\ge5m$ by the infinite tail. Cover $[m,5m)$ outside $k,k+1$ by the blocks in the JSON file, using a product lower bound for each block.
+2. At $k,k+1$, pair the odd small primes with distinct large ones. For 733, reserve four primes first. All six pairwise products of those four fall in $(j,2j]$, forcing at least three factors. Any product different from the minimum costs a factor of at least $(s+1)/s$, which rules out a second zero column below $(k+2)D$.
+3. Check the first prime above $2k$ and the first two primes above $s$. The only candidate $D$ is forced to vanish until the valid row $(2k+3)D$ enters the interval.
+
+These finite certificates use the [integer program](first.py) and the argument in the paper. They are outside the Lean proof.

@@ -63,6 +63,12 @@ Lean의 [세 항 정리](../Goldbach/Threshold.lean)는 충분조건을 보인�
 
 **리만 가설에서 빈 열의 성장률로 가는 증명**에는 [정칙화한 제타함수의 로그미분 추정](../Goldbach/ZeroStrip.lean)을 사용했다. $\psi$는 소수 거듭제곱에서 불연속이므로 $\mathcal P(x)=\int_{(1,x]}(\psi(u)-u+1)\,du/u$에 [멜린 역변환](../Goldbach/PsiInversion.lean)을 적용한다. 양쪽 길이 1인 구간에서 단조성을 이용하면 $1/2<b<1$인 고정된 각 $b$에 대해 $\lvert\psi(x)-x\rvert\le K_b x^b$가 [모든 $x\ge3$에서 성립한다](../Goldbach/PsiRecovery.lean). 이로써 두 성장 판정식의 [역방향도 검증했다](../Goldbach/VonKochBridges.lean). 이 증명에는 Mathlib 이외의 수학 라이브러리가 필요 없다. 더 정밀한 $\sqrt{x}\log^2 x$ 경계는 이 형식화의 범위 밖이다.
 
+**빈 열이 하나라도 있는지에 대한 검사**로 바꾸려면 모든 $X>0$에서 같은 오차를 써야 한다. $m=n^2$, $\nu=\inf_{u\ge m}(\psi(2u)-\psi(u))$라 두자. [양쪽 경계](../Goldbach/ColumnSwitch.lean)는 충분히 큰 각 $n$에서 $\log X<\nu$이면 빈 열이 없고, 빈 열이 없다면 $\log X\le\nu+2n$이 된다고 한다. 이로써 개수를 세지 않고도 리만 가설과 동치인 [두 가지 정수 조건](../Goldbach/BinaryStatements.lean)을 얻는다.
+
+진법의 밑 $g\ge2$를 먼저 정한다. 이때 $n$의 자릿수를 $\ell$이라 하고 $h=n\ell^5$로 둔다. 리만 가설이 성립하면 $n(\log n)^4$ 정도의 오차를 $h$로 흡수할 수 있다. 앞에서 고정했던 적분 경로의 실수부를 $1/2+1/\log x$로 바꿔 [$\psi(x)$의 네제곱 로그 오차](../Goldbach/LogarithmicLoss.lean)를 얻었고, 이 결과로 [$\nu$의 오차](../Goldbach/EnvelopeLoss.lean)를 제어했다. 역방향에서는 $h$가 모든 고정 $b>1/2$에 대해 $o(n^{2b})$이면 충분하다.
+
+[이진법의 유한 구간](../Goldbach/FiniteBinary.lean)에서는 정수 $n$의 자릿수에 따라 경우를 나눴다. [소수 곱의 하계](../Goldbach/DyadicTheta.lean)는 $\vartheta(2k)-\vartheta(k)>11k/20$을 $k\ge2^{40}$에서 보장한다. 한쪽 범위에서는 이 부등식이 빈 열의 존재를 배제한다. 다른 쪽에서는 [곱에 붙일 정수](../Goldbach/BarrierAtSquare.lean)를 체로 골라 빈 열을 만든다. 작은 지수에는 [다른 체](../Goldbach/BarrierAtSmall.lean)를 쓴다. 따라서 $2\le n\le21{,}701{,}388$은 지수의 범위이고 오른쪽의 $X$에는 상한이 없다. $n\le6{,}436{,}343$인 이 구간의 처음 부분에서는 왼쪽에 검사할 열이 없다.
+
 **진동과 분포의 지필 증명**은 [Guth–Maynard, 따름정리 1.3](https://arxiv.org/pdf/2405.20552#page=2)으로 하한을 취하는 구간을 줄인다. 이어 [명시공식](https://www2.math.uu.se/~ast10761/analtalt08/www_notes.pdf#page=200)과 [영점 개수](https://arxiv.org/abs/2107.06506)를 사용한다. [Akbary–Ng–Shahabi](https://arxiv.org/abs/1306.1657)가 연구한 소수 오차의 극한분포와 비교할 때, 여기서는 하한을 취하고 양의 부분을 남긴 뒤 드문 표본까지 옮기는 세 과정이 추가된다. 특히 거의 모든 점에서만 성립하는 공식을 수열에 대입할 수 없다. 원고 6.2절에서는 인접한 작은 구간의 평균으로 이 문제를 처리한다.
 
 ## 3. AI 보조 연구의 공개와 검증

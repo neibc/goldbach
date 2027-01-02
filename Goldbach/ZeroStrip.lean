@@ -81,15 +81,15 @@ theorem translated_logDeriv (f : ℂ → ℂ) (c z : ℂ) :
     logDeriv (fun w => f (w+c)) z = logDeriv f (z+c) := by
   rw [logDeriv_apply,logDeriv_apply,deriv_comp_add_const]
 
-theorem regularZeta_log_bound (hrh : RiemannHypothesis) {b : ℝ} (hb : 1/2 < b) :
-    ∃ A : ℝ, 1 < A ∧ ∃ C : ℝ, 0 < C ∧ ∀ s : ℂ, b ≤ s.re → s.re ≤ 2 →
-      ‖logDeriv regularZeta s‖ ≤ C * Real.log (A * (1+|s.im|)^2) := by
+theorem regularZeta_log_uniform (hrh : RiemannHypothesis) :
+    ∃ A : ℝ, 1 < A ∧ ∀ b : ℝ, 1/2 < b → ∀ s : ℂ, b ≤ s.re → s.re ≤ 2 →
+      ‖logDeriv regularZeta s‖ ≤ 12 / (b-1/2)^2 * Real.log (A * (1+|s.im|)^2) := by
   obtain ⟨K,hK,hk⟩ := regularZeta_center_bound
+  have hA : 1 < 44*K := by linarith
+  refine ⟨44*K,hA,?_⟩
+  intro b hb s hs hs'
   let δ := (b-1/2)/2
   have hδ : 0 < δ := by unfold δ; linarith
-  have hA : 1 < 44*K := by linarith
-  refine ⟨44*K,hA,2*(3/2)/δ/δ,by positivity,?_⟩
-  intro s hs hs'
   let z : ℂ := ((s.re - 2 : ℝ) : ℂ)
   let c := s-z
   have hc : c.re = 2 := by simp [c,z]
@@ -119,8 +119,17 @@ theorem regularZeta_log_bound (hrh : RiemannHypothesis) {b : ℝ} (hb : 1/2 < b)
   have h := logDeriv_disc_bound hm hδ hz hd hn hu
   rw [translated_logDeriv,he] at h
   apply h.trans_eq
-  unfold T
+  unfold T δ
+  have hβ := sub_pos.mpr hb
+  field_simp
   ring
+
+theorem regularZeta_log_bound (hrh : RiemannHypothesis) {b : ℝ} (hb : 1/2 < b) :
+    ∃ A : ℝ, 1 < A ∧ ∃ C : ℝ, 0 < C ∧ ∀ s : ℂ, b ≤ s.re → s.re ≤ 2 →
+      ‖logDeriv regularZeta s‖ ≤ C * Real.log (A * (1+|s.im|)^2) := by
+  obtain ⟨A,ha,h⟩ := regularZeta_log_uniform hrh
+  have hd := sub_pos.mpr hb
+  exact ⟨A,ha,_,by positivity,h b hb⟩
 
 end
 end Goldbach

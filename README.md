@@ -49,6 +49,23 @@ A separate upper bound detects exact absence. The subtraction of $\sqrt Y$ accou
 
 [Finite certificates](experiments/critical/README.md) show $N_{243}=N_{245}=0$, while $N_{244}\ge787{,}395$ and $N_{733}>2^{158}$. These last two bounds count explicit families of columns.
 
+### One endpoint at each index
+
+Can we ask only whether every column is nonzero? Fix a base $g\ge2$, let $\ell$ be the number of digits of $n$ in that base, and put
+
+$$
+h=n\ell^5,\quad A(q)=\left\lfloor(1+1/q)^{q^2}\right\rfloor,\quad A(0)=1,\quad L=A(\max(n^2-h,0)),\quad R=A(n^2+h).
+$$
+
+For $Y=n^2$, write $W(X)$ when **every** odd squarefree $a\le X/Y$ has an odd squarefree multiple in $(X,2X]$. [Lean verifies](Goldbach/ColumnSwitch.lean) that each of the following [integer tests](Goldbach/BinaryStatements.lean) is equivalent to RH, for each fixed base.
+
+* At every sufficiently large $n$, $W(L)$ holds.
+* At every sufficiently large $n$, $W(X)$ holds for all integers $1\le X\le L$ and fails for all integers $X\ge R$.
+
+No monotonicity is assumed. At $Y=4$ the column for 7 vanishes at $X=35$ and all columns are hit at $X=39$. The [moving line argument](Goldbach/LogarithmicLoss.lean) gives the conditional error $O(\sqrt{x}\log^4 x)$ for $\psi(x)$ used in the forward direction.
+
+[The base-two proof](Goldbach/FiniteBinary.lean) covers both ranges for **every $2\le n\le21{,}701{,}388$** without assuming RH. For $2\le n\le6{,}436{,}343$, the left range contains no eligible columns. The first nonempty cutoff occurs at $n=6{,}436{,}344$ among indices $n\ge2$. At $n=1$ the left test fails. These indices refer to a divisibility matrix. They do not measure a range of even integers checked for Goldbach. The [other bases](experiments/critical/README.md) have separate arithmetic certificates. At $n=733,999$ we also [locate the first disappearance and return](experiments/critical/first.py) exactly.
+
 ## What a short sum must pay for covering primes
 
 Now take $C=2$, $D=X^\alpha$ with $0<\alpha<1/2$ and real coefficients. Let $0\le F\le1$ equal one at every prime in the interval. Assume
@@ -81,6 +98,6 @@ lake env python3 -B tools/verify.py
 python3 -B tools/check_examples.py
 ```
 
-[The first seven statements](Goldbach/Statements.lean) import only Mathlib. Two take the short-interval estimate as a hypothesis. The [proofs](Goldbach/Bridges.lean) connect them to the implementation. [Nine additional statements](Goldbach/CriticalStatements.lean) address the boundary case. The [verification guide](verification/README.md) describes kernel replay, external checks, exact pins and the limits of the checks.
+[The first seven statements](Goldbach/Statements.lean) import only Mathlib. Two take the short-interval estimate as a hypothesis. The [proofs](Goldbach/Bridges.lean) connect them to the implementation. [Nine additional statements](Goldbach/CriticalStatements.lean) address the boundary case. [Three more statements](Goldbach/BinaryStatements.lean) use only the presence or absence of zero columns. The [verification guide](verification/README.md) describes kernel replay, external checks, exact pins and the limits of the checks.
 
 OpenAI Codex assisted with proof search, literature review, writing, formalization and testing. This is an AI-assisted research release. Priority and independent expert review remain open. The [Korean research survey](docs/research.ko.md) compares recent results and public verification practices.

@@ -34,14 +34,11 @@ theorem kernelIncrement_majorant {M δ b x : ℝ} (hd : 0 < δ) (hd' : 2*δ ≤ 
     Real.rpow_add (by positivity : 0 < 1+|t|)]
   ring
 
-theorem psiPrimitive_increment (hrh : RiemannHypothesis) {δ b : ℝ}
-    (hd : 0 < δ) (hd' : 2*δ ≤ 1) (hb : 1/2 < b) (hb' : b ≤ 1) :
-    ∃ K : ℝ, 0 ≤ K ∧ ∀ x : ℝ, 1 < x →
-      ‖psiPrimitive (x+1) - psiPrimitive x‖ ≤ K * x^(b-1+2*δ) := by
-  obtain ⟨M,hM,hu⟩ := regularKernel_bound hrh hb hd
-  let J := ∫ t : ℝ, (1+|t|)^(-(1+δ))
-  have hj : 0 ≤ J := integral_nonneg (fun _ => by positivity)
-  refine ⟨‖1/(2*Real.pi)‖ * (3*M*J),by positivity,?_⟩
+theorem increment_from_kernel (hrh : RiemannHypothesis) {δ b M : ℝ}
+    (hd : 0 < δ) (hd' : 2*δ ≤ 1) (hb : 1/2 < b) (hb' : b ≤ 1)
+    (hu : ∀ s : ℂ, b ≤ s.re → s.re ≤ 2 → ‖regularKernel s‖ ≤ M * (1+|s.im|)^(-(2-δ))) :
+    ∀ x : ℝ, 1 < x → ‖psiPrimitive (x+1) - psiPrimitive x‖ ≤
+      ‖1/(2*Real.pi)‖ * (3*M*(∫ t : ℝ, (1+|t|)^(-(1+δ)))) * x^(b-1+2*δ) := by
   intro x hx
   have hb₂ : b ≤ 2 := by linarith
   have hx' : 1 < x+1 := by linarith
@@ -55,8 +52,16 @@ theorem psiPrimitive_increment (hrh : RiemannHypothesis) {δ b : ℝ}
     hi (Eventually.of_forall (kernelIncrement_majorant hd hd' (by linarith) hb' hx.le hu))
   rw [integral_const_mul] at h₀
   apply (mul_le_mul_of_nonneg_left h₀ (norm_nonneg _)).trans_eq
-  unfold J
   ring
+
+theorem psiPrimitive_increment (hrh : RiemannHypothesis) {δ b : ℝ}
+    (hd : 0 < δ) (hd' : 2*δ ≤ 1) (hb : 1/2 < b) (hb' : b ≤ 1) :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ x : ℝ, 1 < x →
+      ‖psiPrimitive (x+1) - psiPrimitive x‖ ≤ K * x^(b-1+2*δ) := by
+  obtain ⟨M,hM,hu⟩ := regularKernel_bound hrh hb hd
+  let J := ∫ t : ℝ, (1+|t|)^(-(1+δ))
+  have hj : 0 ≤ J := integral_nonneg (fun _ => by positivity)
+  refine ⟨‖1/(2*Real.pi)‖ * (3*M*J),by positivity,increment_from_kernel hrh hd hd' hb hb' hu⟩
 
 theorem psiErrorRatio_interval (hrh : RiemannHypothesis) {a : ℝ}
     (ha : 1/2 < a) (ha' : a < 1) :

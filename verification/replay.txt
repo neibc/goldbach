@@ -3,6 +3,7 @@ Mathlib pin fc4f59e577feb1a4956671bc04ac18aaaf8cd842
 Compiling Goldbach/Coupling.lean
 Compiling Goldbach/GridLoss.lean
 Compiling Goldbach/BandMass.lean
+Compiling Goldbach/BinaryStatements.lean
 Compiling Goldbach/Statements.lean
 Compiling Goldbach/FactorMeans.lean
 Compiling Goldbach/PrimeGrid.lean
@@ -71,6 +72,7 @@ Compiling Goldbach/ZeroLower.lean
 Compiling Goldbach/PsiRecovery.lean
 Compiling Goldbach/Bridges.lean
 Compiling Goldbach/SiftInterval.lean
+Compiling Goldbach/LogarithmicLoss.lean
 Compiling Goldbach/RoughCompletion.lean
 Compiling Goldbach/CompletionBound.lean
 Compiling Goldbach/CriticalScale.lean
@@ -86,18 +88,25 @@ Compiling Goldbach/CriticalUpper.lean
 Compiling Goldbach/CriticalCount.lean
 Compiling Goldbach/LatticeCost.lean
 Compiling Goldbach/ChebyshevLower.lean
+Compiling Goldbach/EnvelopeLoss.lean
 Compiling Goldbach/SquareSampling.lean
 Compiling Goldbach/IntegerWindow.lean
 Compiling Goldbach/BitLength.lean
+Compiling Goldbach/IntegerMargin.lean
 Compiling Goldbach/CriticalBridges.lean
+Compiling Goldbach/ColumnSwitch.lean
 Compiling Goldbach/VonKochBridges.lean
+Compiling Goldbach/DyadicTheta.lean
+Compiling Goldbach/BarrierAtSquare.lean
+Compiling Goldbach/BarrierAtSmall.lean
+Compiling Goldbach/FiniteBinary.lean
 Compiling Goldbach.lean
-Checked 881 named declarations {'def': 204, 'theorem': 673, 'structure': 4}
+Checked 948 named declarations {'def': 213, 'theorem': 731, 'structure': 4}
 Axioms used ['Classical.choice', 'Quot.sound', 'propext']
 replaying Goldbach with --fresh
 Fresh Lean replay passed
 Exporting named declarations with their transitive dependencies
-Export bytes 602381205
+Export bytes 610539616
 Checking export with nanoda
 axiom propext {a b : Prop} : Iff a b → Eq a b
 
@@ -105,15 +114,15 @@ axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b �
 
 axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
 
-Checked 76599 declarations with no errors
+Checked 76872 declarations with no errors
 Accepted by nanoda
 Checking export with con-ron
 con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
-con-ron: accepted 73984 declarations (--verified)
+con-ron: accepted 74257 declarations (--verified)
 Accepted by con-ron
 Checking export with con-leche
 con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
-con-leche: accepted 73984 declarations (--verified)
+con-leche: accepted 74257 declarations (--verified)
 Accepted by con-leche
 Checking export with leanchecker
 Lean default kernel accepts the solution

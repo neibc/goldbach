@@ -11,3 +11,5 @@ public import Goldbach.Levels
 public import Goldbach.Threshold
 public import Goldbach.CriticalBridges
 public import Goldbach.VonKochBridges
+public import Goldbach.ColumnSwitch
+public import Goldbach.FiniteBinary

@@ -38,11 +38,25 @@ In both removal results the columns in the exceptional set are deleted from the 
 | `sparseIffRHStatement` | `sparse_iff_RH_verified` | For each fixed ratio greater than one the family of sparse bounds is equivalent to RH |
 | `arithmeticIffRHStatement` | `arithmetic_iff_RH_verified` | The test with only natural numbers is equivalent to RH |
 
-**Check the quantifiers.** The public theorem `Goldbach.arithmeticTest_iff_RiemannHypothesis` reads `Goldbach.arithmeticTest ↔ RiemannHypothesis`. Here `RiemannHypothesis` is Mathlib's proposition. No proof of either side by itself is used or supplied. The [finite computations](../experiments/critical/README.md), the mean-square estimate over moving endpoints, oscillations and limiting distributions are outside these Lean statements.
+**Check the quantifiers.** The public theorem `Goldbach.arithmeticTest_iff_RiemannHypothesis` reads `Goldbach.arithmeticTest ↔ RiemannHypothesis`. Here `RiemannHypothesis` is Mathlib's proposition. No proof of either side by itself is used or supplied. The [Python computations](../experiments/critical/README.md), the mean-square estimate over moving endpoints, oscillations and limiting distributions are outside these Lean statements.
 
 The [count proof](../Goldbach/CriticalCount.lean) combines a [cofactor sieve](../Goldbach/CriticalLower.lean) with [forced products](../Goldbach/CriticalUpper.lean) and a [prime-power correction](../Goldbach/PrimePowers.lean). For any positive $X$, [cost localization](../Goldbach/NearMinimum.lean) and a [separate injection](../Goldbach/FarDivisors.lean) handle near and distant multipliers. A [sampling result](../Goldbach/LatticeCost.lean) and [iteration](../Goldbach/ChebyshevLower.lean) yield a one-sided bound on $\psi$. The [zero exclusion](../Goldbach/ZeroFree.lean) uses a [disc comparison](../Goldbach/LandauDisc.lean), [positivity on the real ray](../Goldbach/PositiveMellin.lean) and the [Mellin integral](../Goldbach/ChebyshevWeight.lean).
 
 In the direction from RH, [disc estimates](../Goldbach/ZeroStrip.lean) control the logarithmic derivative of the regularized zeta function. We [compute the Mellin transform](../Goldbach/PsiPrimitive.lean) of an integrated error, [invert and shift it](../Goldbach/PsiInversion.lean), and use [unit intervals](../Goldbach/PsiRecovery.lean) to recover the pointwise error. [Section 3.3](../papers/critical-columns.pdf#page=7) describes this proof. The sharper classical bound with $\sqrt{x}\log^2 x$ appears in a separate paper argument.
+
+### One endpoint per index
+
+The [three statements](../Goldbach/BinaryStatements.lean) import Mathlib alone. The base $B$ is fixed before the eventual threshold is chosen. The exponent in `integerMargin` is exactly five. Natural subtraction truncates the left argument at zero. The quotient at zero is one because $0^0=1$ in these definitions.
+
+| Statement | Proof | Scope |
+|---|---|---|
+| `singleTestStatement` | [`single_test_verified`](../Goldbach/ColumnSwitch.lean) | RH is equivalent to eventual success at the left endpoint |
+| `twoRangesStatement` | [`two_ranges_verified`](../Goldbach/ColumnSwitch.lean) | RH is equivalent to eventual success for all positive integers through the lower endpoint and failure for all integers from the upper endpoint |
+| `finiteBinaryStatement` | [`finite_binary_verified`](../Goldbach/FiniteBinary.lean) | Both conclusions at every index from 2 through 21,701,388 in base two, without assuming RH |
+
+In particular, the first statement has the form `∀ B, 2 ≤ B → ((∃ N, ∀ n ≥ N, …) ↔ RiemannHypothesis)`. The equivalence concerns an entire sequence. It does not attach to an individual integer. The proof derives a [four-logarithm error bound](../Goldbach/LogarithmicLoss.lean) under RH, controls the [future infimum](../Goldbach/EnvelopeLoss.lean) and compares it to the [integer margin](../Goldbach/IntegerMargin.lean).
+
+The finite theorem uses an [explicit dyadic prime estimate](../Goldbach/DyadicTheta.lean) and two constructions of a zero column, [above a square-dependent threshold](../Goldbach/BarrierAtSquare.lean) and [for the initial indices](../Goldbach/BarrierAtSmall.lean). The same file as the finite theorem verifies failure at $n=1$, the first nonempty left cutoff among $n\ge2$ and the nonmonotonicity example at $X=35,39$. The [computer certificates for other bases](../experiments/critical/README.md) and the quantitative dependence of the threshold on the base are separate arguments.
 
 ### How the proofs relate to the papers
 
@@ -89,12 +103,12 @@ cmp fresh.json verification/audit.json
 
 | Check | Recorded result |
 |---|---|
-| Source rebuild | 91 local modules plus the import root |
-| `#print axioms` | 673 theorems, 204 definitions and 4 structures. The union of dependencies is `propext`, `Classical.choice` and `Quot.sound`. |
+| Source rebuild | 100 local modules plus the import root |
+| `#print axioms` | 731 theorems, 213 definitions and 4 structures. The union of dependencies is `propext`, `Classical.choice` and `Quot.sound`. |
 | `leanchecker --fresh` | Passed replay using Lean's kernel |
-| `leanexport` | 602,381,205 bytes, including dependencies of the 881 named declarations |
-| Nanoda | 76,599 declarations checked |
-| Con-ron and Con-leche | 73,984 declarations accepted by each in verified mode |
+| `leanexport` | 610,539,616 bytes, including dependencies of the 948 named declarations |
+| Nanoda | 76,872 declarations checked |
+| Con-ron and Con-leche | 74,257 declarations accepted by each in verified mode |
 | `leanchecker --from-export` | Lean's default kernel accepted the export |
 
 The export tools count dependencies and generated declarations differently. Both Con-ron and Con-leche report reconstructing a block of 30 generated records for `Lean.Syntax`. The checkers share parts of their design. These numbers count neither new mathematical results nor independent reviewers. The replay checks proof terms for the statements actually given. Relevance to the papers, originality and the unformalized arguments require mathematical review.

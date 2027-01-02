@@ -10,6 +10,8 @@ CASES = (
     "rank/rank",
     "rank/obstructions",
     "critical/columns",
+    "critical/switch",
+    "critical/first",
     "constants/bounds",
     "rounding/rounding",
     "grid-profile/profiles",

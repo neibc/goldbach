@@ -52,6 +52,23 @@ $$
 
 [정수 검산 자료](experiments/critical/README.md)에 따르면 $N_{243}=N_{245}=0$, $N_{244}\ge787{,}395$, $N_{733}>2^{158}$이다. 뒤의 두 값은 하한이다. 무한히 많은 표본에 관한 진동과 분포는 별도의 지필 논증을 사용한다.
 
+### 매번 한 지점에서 빈 열이 있는지만 물어도 될까
+
+진법의 밑 $g\ge2$를 고정하고 $\ell$을 이 진법에서 $n$의 자릿수로 둔다. $q\ge1$일 때 $A(q)=\lfloor(1+1/q)^{q^2}\rfloor$이고 $A(0)=1$로 정한다.
+
+$$
+h=n\ell^5,\qquad L=A(\max(n^2-h,0)),\qquad R=A(n^2+h).
+$$
+
+$W(X)$는 **모든 홀수 무제곱수** $1\le a\le X/n^2$에 대해 $(X,2X]$에 홀수 무제곱수인 $a$의 배수가 하나 이상 있다는 뜻이다. 다음 [두 조건](Goldbach/BinaryStatements.lean)이 각각 리만 가설과 동치임을 [Lean으로 증명했다](Goldbach/ColumnSwitch.lean).
+
+* 충분히 큰 모든 $n$에서 $W(L)$이 성립한다.
+* 충분히 큰 모든 $n$에서 정수 $1\le X\le L$이면 언제나 $W(X)$가 성립하고 정수 $X\ge R$이면 언제나 실패한다.
+
+두 조건 모두 진법에 따라 시작점이 달라질 수 있다. $n=2$에서 $X=35$이면 열 7이 비는데 $X=39$에서는 모든 열에 배수가 있다. 이처럼 판정 결과는 $X$에 따라 되돌아올 수 있다. 리만 가설에서 두 조건을 유도할 때는 [적분 경로를 바꾸는 증명](Goldbach/LogarithmicLoss.lean)으로 $\psi(x)$의 오차를 $O(\sqrt{x}\log^4 x)$까지 줄였다.
+
+이진법은 리만 가설을 쓰지 않고 **$2\le n\le21{,}701{,}388$에서 두 범위 모두** [증명했다](Goldbach/FiniteBinary.lean). 이 중 $2\le n\le6{,}436{,}343$에서는 왼쪽에 검사할 열이 없다. $n=6{,}436{,}344$부터 왼쪽 끝점 $L$에서도 검사할 열이 생긴다. $n=1$은 왼쪽 조건이 거짓이다. 이 범위는 행렬의 지수에 관한 것이다. 골드바흐의 짝수 검증 범위와는 별개다. [다른 진법의 사례](experiments/critical/README.md)는 정수 연산으로 검산했다. $n=733,999$에서는 [빈 열이 처음 나타났다가 사라지는 구간](experiments/critical/first.py)도 정확히 구했다.
+
 ## 짧은 약수합으로 소수를 얼마나 가려낼 수 있을까
 
 위 조건에서 $C=2$, $D=X^\alpha$, $0<\alpha<1/2$로 두자. 소수에서 1이 되는 함수 $0\le F\le1$을 실수 계수의 약수합으로 근사한다고 하자. 전체 절대오차가 $o(X/\log X)$이고 $F$가 취하는 값의 종류가 고정된 $h$개 이하라면
@@ -80,6 +97,6 @@ lake env python3 -B tools/verify.py
 python3 -B tools/check_examples.py
 ```
 
-[기존 일곱 명제](Goldbach/Statements.lean)는 Mathlib만 가져온다. 이 중 두 명제가 짧은 구간 추정을 가정한다. [연결 증명](Goldbach/Bridges.lean)에서 각각의 명제를 증명한다. [추가 아홉 명제](Goldbach/CriticalStatements.lean)도 Mathlib만 가져온다. [검증 안내](verification/README.md)에 도구 버전, 외부 검사기 실행법, 지필 증명으로 남은 범위를 기록했다.
+[기존 일곱 명제](Goldbach/Statements.lean)는 Mathlib만 가져온다. 이 중 두 명제가 짧은 구간 추정을 가정한다. [연결 증명](Goldbach/Bridges.lean)에서 각각의 명제를 증명한다. [임계 구간의 아홉 명제](Goldbach/CriticalStatements.lean)와 [빈 열의 유무에 관한 세 명제](Goldbach/BinaryStatements.lean)도 Mathlib만 가져온다. [검증 안내](verification/README.md)에 도구 버전, 외부 검사기 실행법, 지필 증명으로 남은 범위를 기록했다.
 
 OpenAI Codex가 증명 탐색, 선행 연구 조사, 원고 작성, 형식화와 검산에 참여했다. 현재 공개물은 검토용 초안이다. 기존 문헌 대비 최초성과 독립적인 전문가 심사는 아직 확인되지 않았다.

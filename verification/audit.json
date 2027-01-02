@@ -5,9 +5,9 @@
     "propext"
   ],
   "counts": {
-    "def": 204,
+    "def": 213,
     "structure": 4,
-    "theorem": 673
+    "theorem": 731
   },
   "declarations": {
     "Goldbach.Box": {
@@ -99,6 +99,15 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.ZeroFree"
+    },
+    "Goldbach.RH_of_singleTest": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.ColumnSwitch"
     },
     "Goldbach.RH_of_smallOn": {
       "axioms": [
@@ -207,6 +216,15 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.ZeroLower"
+    },
+    "Goldbach.all_hit_below": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.DyadicTheta"
     },
     "Goldbach.almostInverseStatement": {
       "axioms": [
@@ -711,6 +729,42 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.PrimeShell"
+    },
+    "Goldbach.binary_digit_cases": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.FiniteBinary"
+    },
+    "Goldbach.binary_digit_margin": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.FiniteBinary"
+    },
+    "Goldbach.binary_left_active": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.FiniteBinary"
+    },
+    "Goldbach.binary_left_arg": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.FiniteBinary"
     },
     "Goldbach.bitDist": {
       "axioms": [
@@ -1234,6 +1288,42 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.Central"
+    },
+    "Goldbach.central_dyadic_lower": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.DyadicTheta"
+    },
+    "Goldbach.central_factor_majorant": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.DyadicTheta"
+    },
+    "Goldbach.central_log_eq": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.DyadicTheta"
+    },
+    "Goldbach.central_log_majorant": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.DyadicTheta"
     },
     "Goldbach.central_map_bound": {
       "axioms": [
@@ -2223,6 +2313,15 @@
       "kind": "def",
       "module": "Goldbach.CriticalCount"
     },
+    "Goldbach.column_reappears": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.FiniteBinary"
+    },
     "Goldbach.compatibleDivisors": {
       "axioms": [
         "Classical.choice",
@@ -2825,6 +2924,15 @@
       "kind": "theorem",
       "module": "Goldbach.Deletion"
     },
+    "Goldbach.digit_length_bounds": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.IntegerMargin"
+    },
     "Goldbach.disc_re_lower": {
       "axioms": [
         "Classical.choice",
@@ -3005,6 +3113,15 @@
       "kind": "theorem",
       "module": "Goldbach.SquareSampling"
     },
+    "Goldbach.dyadic_increment_error": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.EnvelopeLoss"
+    },
     "Goldbach.dyadic_interior_card": {
       "axioms": [
         "Classical.choice",
@@ -3023,6 +3140,15 @@
       "kind": "def",
       "module": "Goldbach.IntegerWindow"
     },
+    "Goldbach.edge_bounds": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.IntegerMargin"
+    },
     "Goldbach.edge_comparison": {
       "axioms": [
         "Classical.choice",
@@ -3040,6 +3166,15 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.IntegerWindow"
+    },
+    "Goldbach.elementary_sieve_room": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.BarrierAtSmall"
     },
     "Goldbach.emptyColumnsAt": {
       "axioms": [
@@ -3113,6 +3248,24 @@
       "kind": "theorem",
       "module": "Goldbach.LogResidue"
     },
+    "Goldbach.envelope_log_four": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.EnvelopeLoss"
+    },
+    "Goldbach.envelope_lower_of_singleTest": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.ColumnSwitch"
+    },
     "Goldbach.eventual_pairs_below_threshold": {
       "axioms": [
         "Classical.choice",
@@ -3139,6 +3292,22 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.PrimeSupply"
+    },
+    "Goldbach.everyColumnHit": {
+      "axioms": [
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.BinaryStatements"
+    },
+    "Goldbach.everyColumnHit_iff": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.ColumnSwitch"
     },
     "Goldbach.exceptional_products": {
       "axioms": [
@@ -3184,6 +3353,15 @@
       ],
       "kind": "def",
       "module": "Goldbach.FactorMeans"
+    },
+    "Goldbach.failure_at_one": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.FiniteBinary"
     },
     "Goldbach.farBin": {
       "axioms": [
@@ -3284,6 +3462,30 @@
       "kind": "theorem",
       "module": "Goldbach.PrimeMoment"
     },
+    "Goldbach.fifth_below_binary": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.FiniteBinary"
+    },
+    "Goldbach.finiteBinaryStatement": {
+      "axioms": [
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.BinaryStatements"
+    },
+    "Goldbach.finite_binary_verified": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.FiniteBinary"
+    },
     "Goldbach.finite_grid_rigidity": {
       "axioms": [
         "Classical.choice",
@@ -3346,6 +3548,15 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.GridSelection"
+    },
+    "Goldbach.first_carry_dvd": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.DyadicTheta"
     },
     "Goldbach.fixed_gap_limit": {
       "axioms": [
@@ -3454,6 +3665,33 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.ZeroUpper"
+    },
+    "Goldbach.full_barrier_cost": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.BarrierAtSmall"
+    },
+    "Goldbach.full_completion": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.BarrierAtSmall"
+    },
+    "Goldbach.full_completion_exists": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.BarrierAtSmall"
     },
     "Goldbach.gapCompletion": {
       "axioms": [
@@ -3840,6 +4078,15 @@
       "kind": "theorem",
       "module": "Goldbach.ZeroStrip"
     },
+    "Goldbach.hit_of_small_argument": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.FiniteBinary"
+    },
     "Goldbach.homogeneous_drop": {
       "axioms": [
         "Classical.choice",
@@ -3875,6 +4122,15 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.IntegerInverse"
+    },
+    "Goldbach.increment_from_kernel": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.PsiIncrement"
     },
     "Goldbach.indicator_divergence": {
       "axioms": [
@@ -3936,6 +4192,31 @@
       ],
       "kind": "def",
       "module": "Goldbach.Statements"
+    },
+    "Goldbach.integerMargin": {
+      "axioms": [
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.BinaryStatements"
+    },
+    "Goldbach.integerMargin_large": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.IntegerMargin"
+    },
+    "Goldbach.integerMargin_small": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.IntegerMargin"
     },
     "Goldbach.integer_column_count": {
       "axioms": [
@@ -4378,6 +4659,15 @@
       "kind": "theorem",
       "module": "Goldbach.VerticalShift"
     },
+    "Goldbach.kernel_from_log": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.VerticalKernel"
+    },
     "Goldbach.landau_disc": {
       "axioms": [
         "Classical.choice",
@@ -4449,6 +4739,13 @@
       ],
       "kind": "def",
       "module": "Goldbach.LatticeCost"
+    },
+    "Goldbach.leftEdge": {
+      "axioms": [
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.BinaryStatements"
     },
     "Goldbach.level_accumulation": {
       "axioms": [
@@ -4576,6 +4873,24 @@
       "kind": "theorem",
       "module": "Goldbach.LogDerivativeDisc"
     },
+    "Goldbach.log_four_bounds": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.DyadicTheta"
+    },
+    "Goldbach.log_four_scale": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.EnvelopeLoss"
+    },
     "Goldbach.log_mul_small": {
       "axioms": [
         "Classical.choice",
@@ -4656,6 +4971,15 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.PrimeSupply"
+    },
+    "Goldbach.margin_below_square": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.IntegerMargin"
     },
     "Goldbach.mass_lower_bound": {
       "axioms": [
@@ -4963,6 +5287,24 @@
       "kind": "theorem",
       "module": "Goldbach.CriticalScale"
     },
+    "Goldbach.missing_above_large": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.BarrierAtSquare"
+    },
+    "Goldbach.missing_above_small": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.BarrierAtSmall"
+    },
     "Goldbach.missing_prime_cancels": {
       "axioms": [
         "Classical.choice",
@@ -5034,6 +5376,33 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.Calibration"
+    },
+    "Goldbach.moving_interval": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.LogarithmicLoss"
+    },
+    "Goldbach.moving_line_majorant": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.LogarithmicLoss"
+    },
+    "Goldbach.moving_rpow": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.LogarithmicLoss"
     },
     "Goldbach.multiple_card_bound": {
       "axioms": [
@@ -5385,6 +5754,24 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.GridRigidity"
+    },
+    "Goldbach.pi_at_twice": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.BarrierAtSmall"
+    },
+    "Goldbach.pi_below_quarter": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.BarrierAtSquare"
     },
     "Goldbach.polynomial_period": {
       "axioms": [
@@ -5825,6 +6212,24 @@
       "kind": "def",
       "module": "Goldbach.Colors"
     },
+    "Goldbach.primesLE_count": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.DyadicTheta"
+    },
+    "Goldbach.primesLE_cut": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.DyadicTheta"
+    },
     "Goldbach.primesThrough_bound": {
       "axioms": [
         "Classical.choice",
@@ -6031,6 +6436,15 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.PsiRecovery"
+    },
+    "Goldbach.psi_log_four_of_RH": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.LogarithmicLoss"
     },
     "Goldbach.psi_lower_of_deficit": {
       "axioms": [
@@ -6617,6 +7031,15 @@
       "kind": "theorem",
       "module": "Goldbach.ZeroStrip"
     },
+    "Goldbach.regularZeta_log_uniform": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.ZeroStrip"
+    },
     "Goldbach.regularZeta_ne_zero": {
       "axioms": [
         "Classical.choice",
@@ -6679,6 +7102,13 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.LandauDisc"
+    },
+    "Goldbach.rightEdge": {
+      "axioms": [
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.BinaryStatements"
     },
     "Goldbach.rightMellin": {
       "axioms": [
@@ -7157,6 +7587,58 @@
       "kind": "theorem",
       "module": "Goldbach.PrimePairs"
     },
+    "Goldbach.singleTest": {
+      "axioms": [
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.BinaryStatements"
+    },
+    "Goldbach.singleTestStatement": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.BinaryStatements"
+    },
+    "Goldbach.singleTest_of_twoRanges": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.ColumnSwitch"
+    },
+    "Goldbach.single_test_verified": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.ColumnSwitch"
+    },
+    "Goldbach.sixfold_cover": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.DyadicTheta"
+    },
+    "Goldbach.sixfold_upper": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.DyadicTheta"
+    },
     "Goldbach.smallError": {
       "axioms": [
         "Classical.choice",
@@ -7210,6 +7692,15 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.LatticeCost"
+    },
+    "Goldbach.small_log_at_square": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.DyadicTheta"
     },
     "Goldbach.sparseBound": {
       "axioms": [
@@ -7346,6 +7837,24 @@
       "kind": "theorem",
       "module": "Goldbach.BitLength"
     },
+    "Goldbach.square_barrier_cost": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.BarrierAtSquare"
+    },
+    "Goldbach.square_completion_scale": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.BarrierAtSquare"
+    },
     "Goldbach.square_coverage": {
       "axioms": [
         "Classical.choice",
@@ -7445,6 +7954,15 @@
       "kind": "def",
       "module": "Goldbach.Coupling"
     },
+    "Goldbach.switch_inequalities": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.ColumnSwitch"
+    },
     "Goldbach.switch_sum": {
       "axioms": [
         "Classical.choice",
@@ -7489,6 +8007,24 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.PairWeight"
+    },
+    "Goldbach.theta_double_upper": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.BarrierAtSquare"
+    },
+    "Goldbach.theta_dyadic_explicit": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.DyadicTheta"
     },
     "Goldbach.theta_dyadic_lower": {
       "axioms": [
@@ -7643,6 +8179,49 @@
       "kind": "theorem",
       "module": "Goldbach.ZeroStrip"
     },
+    "Goldbach.trinomial_bound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.DyadicTheta"
+    },
+    "Goldbach.twoRanges": {
+      "axioms": [
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.BinaryStatements"
+    },
+    "Goldbach.twoRangesStatement": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.BinaryStatements"
+    },
+    "Goldbach.twoRanges_of_RH": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.ColumnSwitch"
+    },
+    "Goldbach.two_ranges_verified": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.ColumnSwitch"
+    },
     "Goldbach.under": {
       "axioms": [
         "Classical.choice",
@@ -7741,6 +8320,15 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.VerticalShift"
+    },
+    "Goldbach.vertical_weight_integral": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.LogarithmicLoss"
     },
     "Goldbach.vonKochPowerStatement": {
       "axioms": [
@@ -7933,10 +8521,13 @@
   "lean": "4.36.0",
   "mathlib_pin": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
   "sources": {
-    "Goldbach.lean": "206821f2f869c9d398d80f8800a9fcbe9e6af5ec4a78c64aa2780930946cffca",
+    "Goldbach.lean": "a0a2e0e29b48d7f52d6bc843fb3bc640c833c5eceee8739c88a6069508d37a08",
     "Goldbach/AdaptiveBands.lean": "b70b0c786ecda685b98e1131e77259414c82211b6240b4285b6f03ae076862dc",
     "Goldbach/Alphabet.lean": "22fc86bf7a7b9aefbea1a355de9a9a2992a6032a754c04c02119c8df34ca0df8",
     "Goldbach/BandMass.lean": "b03ef40284d686f82c3d59526cab314ba1a5f209022b4df59d688d643a374449",
+    "Goldbach/BarrierAtSmall.lean": "757f407d562bb2bac5c1eb14bfdbfe52c92982e990d9f37b191e56ce700613b9",
+    "Goldbach/BarrierAtSquare.lean": "597d1ed448c88086d50c4fa3dbfd8ab753b951f9c91bf56130d76436a54e64cc",
+    "Goldbach/BinaryStatements.lean": "62006cdc0dec814d50bd6fc6c0a7902b0027c830074224a8551aa8de55753baa",
     "Goldbach/BitLength.lean": "7696c9f08a1eb7120c1f39d4a03dfd03f5b172e544cc503f3b60012e0c269338",
     "Goldbach/Bridges.lean": "c24d4c365f3f5b03ac8ee2366af86241fcfb7d890da45c0c6cf3a4962cbed081",
     "Goldbach/Calibration.lean": "3a45bc1c413881c357c54450a0b87ce43cea52a7c79e205fbbe865293d594b24",
@@ -7946,6 +8537,7 @@
     "Goldbach/ChebyshevWeight.lean": "3ad47622d0a56f1b92550ba8fb23c59468b5c7bc8886d03f65e94b565e6281d9",
     "Goldbach/Colors.lean": "64526f554b58097c670e9110c00e2d46a396eacd50a60921041fbf007d1baeab",
     "Goldbach/ColumnCodes.lean": "3bcf8b6c88a0b3c406035273f834eb2027bfba2c4a05e22b7ec0cbf9f39fb805",
+    "Goldbach/ColumnSwitch.lean": "bb558c90628a74a73b3073b46de2ea09c5d9671e78aeb7f887a83f7394b33800",
     "Goldbach/Completion.lean": "85eb9e76c748dce5b060d860030acbf6ceb9718237c0487e64ca7a72cf862df7",
     "Goldbach/CompletionBound.lean": "6941fdf2c6822f5769f216ef027895658f8e5d24fe2f44b1b5484eb85ea958d8",
     "Goldbach/Cost.lean": "164bd7d3563b0c040e996c7be44bff105fee5cc8a09ecc0e983f25ef73bc1aad",
@@ -7959,8 +8551,11 @@
     "Goldbach/CubeInterpolation.lean": "8624770fb000f51c1a884be28274992a2cea6627fdb9c738dfce382d808210eb",
     "Goldbach/Deletion.lean": "97c7080b834055e40ef9872347bde716208b107f6a1a999243abc8554ff4ac3c",
     "Goldbach/DivisorCube.lean": "5140af620e4949e77ebb5b3f4b55212a2ea5a77a8cc6fd436336cb42d670efdb",
+    "Goldbach/DyadicTheta.lean": "75d549c0fdc0c1c254bb27c252640309ab3849ae0ad648469ab23378c28efc35",
+    "Goldbach/EnvelopeLoss.lean": "44b6033ddb938a569e3a4f577579662f9b2b2d372cdba832c086b49db52e651c",
     "Goldbach/FactorMeans.lean": "a56a94439e2bb10f0ae9ddcde70da19fe99a4663c114b1edf6e4387f8af87da7",
     "Goldbach/FarDivisors.lean": "87bd01858105a92e173268d2fd21027bd0884537786fb435032eaf1a70904d06",
+    "Goldbach/FiniteBinary.lean": "3e9155efd322c9eb751c13497341433f4ea278b26d29923094049cc0daeca7da",
     "Goldbach/FloorMellin.lean": "4cc5d38df49359003bfc00915f9118accd85fe6108bcc8ca2bfa863a7e8f8a37",
     "Goldbach/GapRecovery.lean": "e3e92eff62ef6ceb58d6d571d4dacbb5670f3984be53770db04ae6cdaed2a51c",
     "Goldbach/GapStep.lean": "ef7a07d9c194554d13e2024b43cda51ea6362a7d7100bd0032ebec50c4b02a7f",
@@ -7972,6 +8567,7 @@
     "Goldbach/Indicator.lean": "d359069feadcab0d27455b5833c8f3a3a0ba677757bd8eac93a3f83f2a4c1420",
     "Goldbach/IndicatorData.lean": "bdff62b639e748aebcecd6f8a0abbc2813625cb688255eef15cda706bed8eca1",
     "Goldbach/IntegerInverse.lean": "d3963162cad792667ac8e9a4e4b2ab91cdbf8085b555c71486bf318fe7d70589",
+    "Goldbach/IntegerMargin.lean": "41596ecffa8685a6bf1ed1bf4f1f179b1e66cf2889e91e315033179377a7afb9",
     "Goldbach/IntegerWindow.lean": "f9129f3cb2fc14667c80154e1cdc1764a33d2943b52211e42e2ad1d4f7bb4b4b",
     "Goldbach/JointMean.lean": "05f0a61d7fc02e86f1c96c52acc64ba0730211fe819ce4ba6723c4769c99b43c",
     "Goldbach/LandauDisc.lean": "2aa8c4ab1339fbd3674136dc7ac761a3ca56b92d37f7af4ec955657aa9085da4",
@@ -7984,6 +8580,7 @@
     "Goldbach/LogDerivativeDisc.lean": "068b4ae17190ba39fb32cc345bcfb55cf48d24e9146beca5e4bef4f6f1f54262",
     "Goldbach/LogRecovery.lean": "98ae88c4bff2cad9d262a907d56af3bdaefe18881bfc9ea43fc007147dae17d8",
     "Goldbach/LogResidue.lean": "08a37e36f9773ba0fabbb07e9e4144e07d79806a193724d9f8453883af5762c6",
+    "Goldbach/LogarithmicLoss.lean": "36157551c2f1e3b9879f121c37a80fa61cfaeb657c8810c077ca8c6c3eb5957d",
     "Goldbach/Mass.lean": "d7bd3bf369cc7d19d7a883fca9950a86f1c2f6faa7343f9297c817bcaac6e924",
     "Goldbach/MellinPrimitive.lean": "da3fd8085822d99e18a4544c6b230975cb13da21d4eae500e004428c1c869b20",
     "Goldbach/NearMinimum.lean": "174c30b9d0393da9912575f5e27464aa5e2a5a3db4caf2878ed02c1ed51db0e1",
@@ -8002,7 +8599,7 @@
     "Goldbach/PrimePowers.lean": "6b66120b744138aa39ce6c336e0fa50647ba3c919e26ad4d4b2a67fdadb8cdb3",
     "Goldbach/PrimeShell.lean": "58b515fab6349a30543760cbf322762c5c525205f31bf7a48cb7e8e4d6031a23",
     "Goldbach/PrimeSupply.lean": "65b4c00be74d055ccab19677b4d5adb258278767de478ca10b31e29c87be4ffc",
-    "Goldbach/PsiIncrement.lean": "25c1b56e57fdfc4a3623e0fe23280b254a12f5ea379d9680cb6482dcb9e0423b",
+    "Goldbach/PsiIncrement.lean": "cf2a2b8dc786cc0c9f362da5e17538a977f70bd33aa00559530d91d086093e8c",
     "Goldbach/PsiInversion.lean": "7e58d58edbfc5dbd88feeea64d03c7bac9b52a3cc184f5c9986fdc4ff6a14eab",
     "Goldbach/PsiPrimitive.lean": "22303520ad0ad497f7d2139116dc251fa4a2c7780396ed0494ec0919667a8909",
     "Goldbach/PsiRecovery.lean": "07c5c35578d44ac38f8d254f7650b703683b6fc665a5973e85f9d1f5c866af0d",
@@ -8016,13 +8613,13 @@
     "Goldbach/Statements.lean": "6ba96151236ad6fcdead8d3824b17833a95342f345140a10c1c62451e189c2d9",
     "Goldbach/Strata.lean": "a34c64d221219fd2d41e8cf4e4c4f5b8bd83e9dd50f80b9813a7aca6580ea8ba",
     "Goldbach/Threshold.lean": "6dd889649f1df71f462f632cecd70ea9da7dade10c4f34c3d121367c502fa11a",
-    "Goldbach/VerticalKernel.lean": "a6628898ad5fb3026ba1a3ff32e70ffc9d8a04110dc617b2387de3201034443f",
+    "Goldbach/VerticalKernel.lean": "e7b2ef220cf3b01eb4adc16778183b42dbcb928be4135a2aad56b0faf5099ed6",
     "Goldbach/VerticalShift.lean": "aa99d30d74c16dae71178de22fbdaeb952e2cbdf32d146aeefac385831ea326f",
     "Goldbach/VonKochBridges.lean": "859feaf1ac66abf3355b2aaf2a0225f9a2844d263dd39c76fc39bdffc31a3a24",
     "Goldbach/ZeroColumns.lean": "e82e1e80300d63c639638a7a415a1b0097f3f8f251b57c41f8da0781178eabc1",
     "Goldbach/ZeroFree.lean": "b8f1f5b8b0202ea20eed3f79343657f7adab1116623711a7ac2069d5b5c4df67",
     "Goldbach/ZeroLower.lean": "b5302395688cbd75de907106c8ab0b83a72547749547f1b25079a315d0b1bd25",
-    "Goldbach/ZeroStrip.lean": "aa075f77db626228313a129eac98d6c08c1c780358aba8352e04aa0afd2e07f3",
+    "Goldbach/ZeroStrip.lean": "215cb6abfeba104b285978284dda5c09bb94bba5c92b0ed0feff2af3f7d5a9f8",
     "Goldbach/ZeroUpper.lean": "769582218fd8ae43d6f2b15ef29c0683ff6d92f20a894d896f9e8a0e2949d89c",
     "Goldbach/ZetaShift.lean": "4f999bb2fcf995746939cf343f376abe76744c92710bfbe33811b81d5b9b7b3a"
   }

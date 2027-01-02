@@ -16,6 +16,7 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{digitcor}{Corollary 3A}
 \newtheorem{proposition}[theorem]{Proposition}
 \theoremstyle{definition}
 \newtheorem{remark}[theorem]{Remark}
@@ -36,7 +37,7 @@
 \raggedbottom
 \begin{document}
 \thispagestyle{plain}
-\noindent{\color{ocean}\sffamily\bfseries WORKING PAPER \enspace/\enspace REVISION 3 \hfill 2 JANUARY 2027}
+\noindent{\color{ocean}\sffamily\bfseries WORKING PAPER \enspace/\enspace REVISION 4 \hfill 2 JANUARY 2027}
 \par\smallskip\noindent{\color{ink}\rule{\linewidth}{1.3pt}}
 \begin{flushleft}
 {\fontsize{24}{28}\selectfont\bfseries\color{ink}
@@ -52,13 +53,14 @@ $(X,rX]$? At the cutoff $(r-1)X/\log X$, the logarithm of their count,
 regularized at zero, measures a negative fluctuation of the least
 future increment of the Chebyshev function. We prove a square-root
 correction and relate the growth exponent to the supremum of the
-real parts of zeta zeros. Samples $X=2^m$ with $m=n^2$ suffice. An equivalent
-test for the Riemann hypothesis uses only natural numbers. We also
+real parts of zeta zeros. Samples $X=2^m$ with $m=n^2$ suffice. A second
+criterion for the Riemann hypothesis asks only whether every column
+is nonzero at one integer endpoint for each large $n$. We also
 obtain infinitely many empty samples and infinitely many large counts.
 On the Riemann hypothesis both behaviors have positive lower density,
 and normalized partial sums have a nonconstant almost periodic main
 term. Lean verifies the count estimate and both directions of the
-sparse and integer criteria for the Riemann hypothesis. The
+sparse and integer criteria, including the single-endpoint test. The
 oscillation and distribution arguments are given on paper.
 \end{abstract}
 
@@ -141,6 +143,37 @@ The cutoff is the integer quotient $\lfloor X/m\rfloor$.
 \end{corollary}
 
 
+\subsection*{A test with one yes-or-no question at each index}
+
+For a positive integer $q$ put $A(q)=\lfloor(1+1/q)^{q^2}\rfloor$,
+and put $A(0)=1$. Fix any integer base $g\ge2$. For $n\ge1$ let
+$\ell=1+\lfloor\log n/\log g\rfloor$ be the number of digits of $n$
+in base $g$. Use
+\begin{equation}\label{eq:edges}
+ m=n^2,\qquad h=n\ell^5,\qquad L=A((m-h)_+),\qquad R=A(m+h).
+\end{equation}
+Keep $r=2$. Write $W(X,m)$ if every odd squarefree integer
+$a\in[1,\lfloor X/m\rfloor]$ divides at least one odd squarefree
+integer in $(X,2X]$. Thus $W$ says precisely that $N(X,m)=0$.
+
+\begin{digitcor}
+For each fixed $g\ge2$ the following three assertions are equivalent.
+\begin{enumerate}
+\item The Riemann hypothesis holds.
+\item For every sufficiently large integer $n$, $W(L,m)$ holds.
+\item For every sufficiently large integer $n$, all positive integers
+$X\le L$ satisfy $W(X,m)$ and all integers $X\ge R$ fail it.
+\end{enumerate}
+\end{digitcor}
+
+The threshold in $n$ can depend on the base. The second assertion
+only asks for a yes or a no at one integer per index. Even the third
+leaves the interval $L<X<R$ unrestricted. In fact $W(35,4)$ is
+false and $W(39,4)$ is true. The first case misses $7$. In the
+second, $41,51,55,77$ work for $1,3,5,7$, respectively.
+In base two we prove the two conclusions of the third assertion
+unconditionally for $2\le n\le21\,701\,388$.
+
 \subsection*{Growth and oscillation}
 
 Write $\rho=\beta+i\gamma$ for nontrivial zeros of the Riemann zeta
@@ -214,7 +247,8 @@ version has already been the subject of a separate Lean formalization
 of the sharper conditional bound $O(\sqrt x\log^2 x)$ for the
 error in $\psi$, and cites earlier formalizations. Our independent
 route in Section~\ref{sec:powerroute} uses only Mathlib as a library
-and loses an arbitrarily small power of $x$. The oscillation proof uses standard ideas from the
+and gives $O(\sqrt x\log^4 x)$, sufficient for Corollary 3A.
+The oscillation proof uses standard ideas from the
 explicit formula and simultaneous approximation. For the general
 use of almost periodicity in prime error distributions see
 \cite{ans}. The steps specific to the present problem are the passage
@@ -264,9 +298,9 @@ large enough that this exceeds $(\sqrt r-\eta)t$ eventually.
 The forced product is specified by $\lfloor u\rfloor$,
 $\lfloor ru\rfloor$, and $k$ binary choices. There are
 $O_r(Y^2)2^k$ specifications. For a product $D$ the number of
-multiples is at most $X/D$, with no additive rounding term. Summing
-and then letting $\eta$ decrease bounds this part of the count by
-$X\exp\{-M(Y)-\sqrt{rY}+o_r(t)\}$.
+multiples is at most $X/D$, with no additive rounding term. For fixed
+$\eta,q,k$ this bounds the near contribution by
+$X\exp\{-M(Y)-(\sqrt r-\eta)t+O_{r,q,k}(\log Y)\}$.
 
 We must also count the columns with $u>KY$, where there is no
 upper cutoff depending only on $Y$. Choose $a_0,\lambda$ with
@@ -285,7 +319,8 @@ which fixes $R_j$. Every such integer is at most
  X\exp(j\log 2-a_0 v_j)=X\exp(-a_0KY).
 \]
 Since $a_0K>d$, this contribution is exponentially smaller than
-$X\exp(-M(Y)-\sqrt{rY})$. Combining the two ranges gives
+$X\exp(-M(Y)-\sqrt{rY})$. Combining the two ranges at fixed $\eta$ and then taking
+$\eta$ arbitrarily small gives
 \begin{equation}\label{eq:upperprime}
         N(X,Y)\le \exp\{\log X-M(Y)-\sqrt{rY}+o_r(t)\}.
 \end{equation}
@@ -371,7 +406,7 @@ Choose $x-Ax^b\le Y_n\le x$. The selected indices necessarily tend
 to infinity, since the first finitely many sample points are bounded.
 If the sampled counts satisfy the bound, then
 \[
- dx-Q(x)\le d(x-Y_n)-U(Y_n)\ll x^b.
+ dx-Q(x)\le d(x-Y_n)-U(Y_n)\le C x^b.
 \]
 Conversely, suppose $du-Q(u)\le K u^b$ for all sufficiently
 large $u$, with $K\ge0$. For $Y\le u\le2Y$ this gives
@@ -450,8 +485,7 @@ This completes Theorem~\ref{th:sampling} since the preceding gaps for the two gr
 
 \subsection{The converse by integration over one unit}\label{sec:powerroute}
 
-Here is a second proof of the direction from RH, giving exactly
-the power estimate used in the formalization. It needs no explicit
+Here is the proof of the direction from RH used in the formalization. It needs no explicit
 formula and no count of zeros. For $u>1$ and $x>0$ set
 \[
  p(u)=\frac{\psi(u)-u+1}{u},\qquad
@@ -532,6 +566,29 @@ is then at most $\psi(x+1)-(x+1)+2<0$.
 In each case divide by $u\le x+1$ with the indicated sign and
 integrate. Applying the two bounds at $x$ and $x-1$, respectively,
 proves $|\psi(x)-x|\ll_a x^a$ for $x\ge3$. Thus $Q(x)=dx+O_{r,a}(x^a)$ for every $a$ in $(1/2,1)$.
+
+\paragraph{Keeping the logarithms.}
+For the test in \eqref{eq:edges}, a fixed excess in the exponent
+would be too large. To make the constants uniform take a parameter
+$J>6$ and put $b=1/2+1/J$ and $\delta=1/J$. The bound
+$2MR/\eta^2$ above, $|s|\ge T/3$, and $\log T\le J T^{1/J}$ give
+\[
+  |G(s)|\ll J^3 T^{-2+1/J}\qquad (b\le\Re s\le2),
+\]
+with an absolute constant under RH. The same subtraction now costs
+one more factor of $J$, since
+$\int_{\R}(1+|t|)^{-1-1/J}\dd t=2J$. Uniformly for $y>1$ this gives
+\[
+             |D(y)|\ll J^4 y^{-1/2+3/J}.
+\]
+For each sufficiently large $x$ use the same $J=\log x$ at $y=x$
+and $y=x-1$. Since $x^{3/J}=e^3$ we have proved
+\begin{equation}\label{eq:logfour}
+              |\psi(x)-x|\ll \sqrt{x}\,(\log x)^4.
+\end{equation}
+The classical estimate \eqref{eq:vonkoch} is sharper. The loss
+of two logarithms allows this short proof using the same inversion
+and disc estimates as for a fixed power.
 
 \subsection{Removing real parameters from the test}
 
@@ -628,6 +685,256 @@ Here $\sum_{p>z}p^{-2}\le1/z$. The code rounds each reciprocal
 upwards to a multiple of $2^{-64}$. These are individual integer
 calculations. They are separate from the Lean verification.
 
+
+\subsection{One endpoint and two ranges}\label{sec:digits}
+
+We prove Corollary 3A. Put $r=2$ and $\nu=\inf_{u\ge m} Q(u)$.
+For all sufficiently large $n$, uniformly in positive integer $X$,
+Theorem~\ref{th:count} with error at most $n$ gives
+\begin{equation}\label{eq:hit}
+ \log X<\nu\ \Longrightarrow\ W(X,m)
+ \ \Longrightarrow\ \log X\le \nu+2n .
+\end{equation}
+Indeed $w=\log X-\nu-n$. The first implication uses $N<1$,
+and for the second use $w_+\le n$ when $B(X,m)=0$.
+
+Assume RH. Equation~\eqref{eq:logfour} on $m\le u\le2m$, followed
+by $Q(u)>u/2$ for $u>2m$ sufficiently large, gives
+$\nu\ge m-O(n\log^4 n)$. Taking $u=m$ gives the matching upper
+bound. For fixed $g$, $h/(n\log^4 n)\to\infty$ and $h=o(m)$.
+As $m-h$ tends to infinity, the bounds for $A$ above give
+\[
+       \log L\le m-h<\nu,\qquad
+       \log R\ge m+h-2>\nu+2n
+\]
+eventually. These prove both ranges at once. In particular $W(L,m)$
+holds. Conversely, if $W(L,m)$ holds eventually, then
+\[
+        m-\nu\le h+2n+2=o(m^b)
+        \qquad\text{for each fixed }1/2<b<1.
+\]
+For $x$ large choose $n=\lfloor\sqrt x\rfloor$. We have
+$x-m=O(\sqrt x)$ and $Q(x)\ge\nu$, whence $x-Q(x)\le C_b x^b$.
+The argument from \eqref{eq:onesided} excludes every zero to
+the right of $b$. Letting $b$ decrease to $1/2$ and using the
+functional equation gives RH.
+
+\paragraph{Why the base comes first.}
+The following consequences use the oscillation result
+\eqref{eq:large}, proved later on paper. There cannot be a common
+threshold for all bases, even for the single endpoint. Indeed,
+$h=o(m)$ uniformly in $g$ since $\ell$ is largest in base two.
+For all sufficiently large $n$ and every $g$ with $W(L,m)$,
+\eqref{eq:hit} and \eqref{eq:B} give
+\begin{equation}\label{eq:boundatcenter}
+    B(e^m,m)\le(m-\nu-n)_++n\le h+2n+2 .
+\end{equation}
+Taking $g=n+1$ makes $h=n$. The resulting bound for all large $n$
+contradicts \eqref{eq:large} at $Y_n=n^2$, $X_n=e^{n^2}$.
+
+More quantitatively, assume RH and let $T(g)$ be the least positive
+integer threshold for either of the two tests, with the choice fixed. Then
+\begin{equation}\label{eq:base}
+  \limsup_{g\to\infty}\frac{\log T(g)}{\log g\,(\lh g)^{1/5}}
+       \ge 2^{-1/10},\qquad
+  \log T(g)\ll 1+(\log g)^{5/3}.
+\end{equation}
+For the lower bound, take $0<c'<c<1/\sqrt2$. Along a subsequence
+with $B(e^m,m)>cn\lh m$, put $a=(c'\lh m)^{1/5}$, which eventually
+exceeds one, and $g=\lceil\exp(\log n/(a-1))\rceil$. Then
+$\ell\le a$ and $h\le c'n\lh m$. Thus \eqref{eq:boundatcenter}
+fails for large terms, so $T(g)>n$. We have
+$\log g\sim(\log n)/a$ and $\lh g\sim\lh m$. The lower bound follows
+by taking $c'$ arbitrarily close to $1/\sqrt2$.
+For the upper bound use \eqref{eq:vonkoch} in place of
+\eqref{eq:logfour} to obtain $|\nu-m|\ll n\log^2 n$.
+Since $h\ge n(\log n/\log g)^5$, it suffices to take
+$\log n$ larger than a sufficiently large constant times
+$1+(\log g)^{5/3}$. No monotonicity of $T(g)$ is used.
+
+\subsection{An unconditional range in base two}\label{sec:finite}
+
+Take $g=2$ and $2\le n\le21\,701\,388$. Here
+\begin{equation}\label{eq:digits}
+ h\ge 9m/20,\qquad
+ h\ge m\ (n<2^{20}),\qquad h\ge10m\ (n<2^{17}).
+\end{equation}
+For each $2\le j\le25$ the possible indices of length $j$ lie
+between $2^{j-1}$ and $\min(2^j-1,21\,701\,388)$. It suffices to
+check $j^5/n$ at the right endpoint. For instance
+$20\cdot25^5=9\cdot21\,701\,388+8$. In base two, among all $n\ge2$,
+the left endpoint has at least one column exactly when
+$n\ge6\,436\,344$. Indeed, the last index with $n\le\ell^5$ is
+$23^5=6\,436\,343$, as $2^{23}>24^5$ and $2^{j-1}/j^5$ increases
+for $j\ge24$. Until then $L=1<m$. From then on $m-h\ge n$ and
+$\log L\ge n-2>2\log n$. At $n=1$ in any base, $L=m=1$ and the
+only row candidate is even, so the left test fails.
+
+\paragraph{For all $1\le X\le L$.}
+We need an elementary bound a little stronger than the one
+in the preceding tail calculation. For every integer $k\ge2^{40}$,
+\begin{equation}\label{eq:dyadic}
+                    \vartheta(2k)-\vartheta(k)>\tfrac{11}{20}k.
+\end{equation}
+To see this let $s\#$ denote the product of primes at most $s$.
+For each integer $s\ge1$,
+\[
+ (6s)\#\ \Bigm|\ s\#\,\binom{6s}{3s}\binom{3s}{s}.
+\]
+For $s<p\le3s/2$ the units digits in base $p$ of $s$ and $2s$
+sum to $3s-p\ge p$. For $3s/2<p\le2s$ the units digits of the
+two copies of $3s$ sum to $2(3s-p)\ge p$. Each carry contributes a
+factor of $p$ to the respective binomial coefficient by the factorial
+valuation formula. For $2s<p\le3s$ and $3s<p\le6s$ the last and
+first binomial coefficients, respectively, are divisible by $p$.
+Use $s\#\le4^s$ from the preceding tail argument together with
+$4^k/(2k+1)\le\binom{2k}k\le4^k$ at integer indices.
+Since $4^s\binom{3s}{s}\le3^{3s}$ by the binomial theorem,
+$(6s)\#\le 1728^s$. Take $s=\lfloor k/9\rfloor+1$ to obtain
+$\vartheta(2k/3)\le7.46(k/9+1)$.
+Consequently
+\[
+ \vartheta(2k)-\vartheta(k)\ge k\log4-7.46(k/9+1)
+               -\sqrt{2k}\log(2k)-\log(2k+1).
+\]
+The last two losses together are at most $3\sqrt k\log(4k)<k/1000$
+since $\log(4k)/\sqrt k$ decreases here. Now $\log4>1.386$ proves
+\eqref{eq:dyadic}.
+
+If $L>1$ then $m\ge2^{40}$ by \eqref{eq:digits}. A zero column
+$a$ forces every prime in $(k,2k]$ with $k=\lfloor X/a\rfloor\ge m$
+to divide $a$. Otherwise $ap$ would be a row.
+Thus $\log X\ge\log a>11m/20$, contrary to
+$\log X\le m-h\le11m/20$. This proves the entire lower range.
+
+\paragraph{For all $X\ge R$.}
+Now $\log X\ge m+h-2$. Use $u=m$, $v=2(m+1)$ in the construction
+of \eqref{eq:j} and write $b=X/(Dm)$. If $n\ge2^{17}$ use
+$z=2n$ and $H=e^{4n}$. We have $4\le z<m$, $v\le z^2$, and
+$8,m+1,v+1,E\le H$, where $E=2^{\pi(z)}$. Also
+\[
+ \pi(v)\le\frac{v\log4}{\log\sqrt v}+\sqrt v
+      \le \frac{21}{85}(m+1)+2n\le m/4 .
+\]
+The first inequality splits the primes at $\sqrt v$.
+Use $\log\sqrt v\ge17\log2>34/3$ and $m\ge680n+84$ for the others.
+The product of the primes in $(m,2m]$ divides $\binom{2m}m$.
+Hence $\log D\le m\log4+3\log v+2n\log4\le1.4m+15n$, giving
+\[
+  \log b\ge0.05m-18n\ge32n,\qquad b\ge H^8 .
+\]
+The reciprocal sum before \eqref{eq:sift} is at most $1/4+1/z\le1/2$.
+In that bound the first term is at least $b/(2H^2)$, the subtracted
+term is at most $2H\sqrt b\le b/(4H^2)$, and at least $b/H^3$
+columns vanish.
+
+Finally, if $2\le n<2^{17}$, take $D$ to be the product of all odd
+primes through $v$ and $E=2^{\pi(v)}$. Now $\pi(v)\le m+1$ by
+counting the odd candidates and $2$. Since $m\ge4$,
+$\log m\le m-1$ and $\log(m+1)\le(m+1)/2$, we have
+\[
+ \log b\ge11m-2-v\log4-\log m>6m,\qquad
+ \log\big(4(m+1)E^2\big)<3m .
+\]
+Sieve the interval $(bm/(m+1),b]$ by all primes through $v$ and
+squares of larger primes. The same inclusion and exclusion gives
+at least $b/(2(m+1)E)-(\sqrt b+1)E$ survivors, positive since
+$\sqrt b>4(m+1)E^2$. Every survivor gives a zero column by the
+argument for \eqref{eq:j}. This completes the finite assertion.
+
+\paragraph{Checks in other bases.}
+The program \href{https://github.com/neibc/goldbach/blob/main/experiments/critical/switch.py}%
+{\texttt{switch.py}} provides separate integer certificates.
+At $n=733$, $g=1000$, one digit suffices. For every $X\le A(536\,556)$
+with $X\ge1$ there are no zero columns, while for every
+$X\ge A(538\,022)$ at least $2^{1216}$ vanish.
+The lower range uses the earlier block exclusions, with 13 blocks
+and the same tail. For the upper range use $z=\lceil\sqrt v\rceil$,
+$D$ as in \eqref{eq:j}, $b=X/(Dm)$, and the preceding sieve through
+$71$. The lower bound becomes
+\[
+ \frac{\delta(1-\rho)}{m+1}b-E(1+|F|+\sqrt b)
+\]
+where $\rho<1$ bounds $\sum_{p\in F}1/p+1/z$ from above.
+After division by $b$ it increases with $b$. The code evaluates it
+at $b=t^2$, where $t=\lfloor\sqrt{R_-/(Dm)}\rfloor>0$ and $R_-$
+is an outward lower bound for $R$. This proves a uniform positive
+lower bound on the original count.
+
+A failure occurs at $n=999$ in every base $g\ge1000$. Here
+$R=A(999\,000)$ and the same block exclusions, this time with 18
+blocks and a tail starting at $4\,990\,005$, show that \emph{every}
+column is hit throughout $1\le X\le R$, including $X=R$. Thus the
+two-range threshold in these bases, if it exists, exceeds $999$.
+There is also a small decimal example. At $g=10$, $n=2$ the upper
+endpoint is $A(6)=257$ and direct checking gives $W(257,4)$.
+These checks do not presume persistence of either outcome as $X$
+or $n$ increases.
+
+\subsection{Locating the first missing column exactly}\label{sec:first}
+
+Keep $r=2$. For integers $m\ge2$ and $j\ge m$, let $P_j$ be the
+least positive odd squarefree integer sharing a prime factor with
+every odd squarefree integer $b$ in $(j,2j]$. For example, the
+product of all distinct prime factors of these $b$ works, with
+an empty product equal to one.
+The first positive integer $X$ with $N(X,m)>0$ is exactly
+\begin{equation}\label{eq:first}
+                       \min_{j\ge m} jP_j .
+\end{equation}
+Indeed if $a$ vanishes at $X$ then $j=\lfloor X/a\rfloor\ge m$
+and $(j,2j]\cap\Z\subset (X/a,2X/a]$. Thus $X\ge ja\ge jP_j$.
+Conversely the column $P_j$ vanishes at $X=jP_j$.
+
+Take the two triples $(n,k,s)$ below. For each row let
+$D=\prod_{2<p\le s}p\prod_{k<p\le2k}p$ and put
+\[
+        X_0=kD,\qquad X_1=\left\lceil(2k+3)D/2\right\rceil,
+        \qquad X_2=(k+2)D .
+\]
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$n$ & $m=n^2$ & $k$ & $s$ & $q$ & Bits in $X_0$\\
+\midrule
+733 & 537\,289 & 537\,289 & 1\,033 & 537\,162 & 774\,962\\
+999 & 998\,001 & 998\,029 & 1\,399 & 999\,127 & 1\,441\,436\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each row, $A(q)<X_0<X_1<X_2<A(q+1)$. For the integers
+$1\le X<X_2$ the count $N(X,m)$ is one on $[X_0,X_1)$ and zero
+elsewhere. In particular the entire first excursion lies between two
+consecutive evaluations of $A$.
+
+We give the certificate, with integer comparisons implemented in
+\href{https://github.com/neibc/goldbach/blob/main/experiments/critical/first.py}%
+{\texttt{first.py}}. The block argument of Section~3.5 excludes
+$j\in[m,5m)$ outside $\{k,k+1\}$ in 24 and 26 blocks, respectively.
+It tests $lD_0\ge X_2$ for each block, with $D_0$ as in that
+argument. The same infinite tail applies since $2^{5m/3}>X_2$.
+For $j=k,k+1$ the forced primes in $(j,2j]$ are exactly those in
+$(k,2k]$. The next prime above $2k$ is $2k+3$.
+
+For the second row match the 221 odd primes $p\le s$, in increasing
+order, to distinct primes $p'$ in $(s,j]$ with $j<pp'\le2j$.
+At each step take the largest unused choice. For the first row,
+each of the six products of two distinct primes from
+$\{1021,1031,1033,1039\}$ lies in $(j,2j]$, so at least three
+of the four primes are necessary. Match the 170 odd primes up to
+$1019$ by the same rule with $p'>1039$. The program checks every
+pair for both values of $j$. These disjoint constraints give $a\ge D$.
+If $a\ne D$, a replacement of a factor at most $s$ by a larger
+prime, or an extra factor, gives $a/D\ge(s+1)/s$.
+Then $ja\ge X_2$ since $k\ge2s$.
+
+For $X_0\le X<X_1$, every possible multiplier of $D$ lies in
+$(k,2k+2]$. All prime candidates divide $D$. A squarefree composite
+coprime to $D$ and odd would have to be at least the product of
+the first two primes above $s$, which exceeds $2k+2$.
+Thus $D$ vanishes. For $X_1\le X<X_2$, the valid row $(2k+3)D$
+hits it. The two strict comparisons with $A$ use the same outward
+rounding as before.
 
 \section{The cost of moving the left endpoint}\label{sec:meanerror}
 
@@ -1136,7 +1443,12 @@ and the integer criterion. In particular the integer test requires
 the inequality at every sufficiently large index for each fixed
 $k$. We give the relevant declarations in
 \repo{CriticalBridges}{CriticalBridges.lean} (first three rows)
-and \repo{VonKochBridges}{VonKochBridges.lean} (last three).
+and \repo{VonKochBridges}{VonKochBridges.lean} (next three).
+The final three statements are in
+\repo{BinaryStatements}{BinaryStatements.lean}, also importing
+only Mathlib, and their proofs are in
+\repo{ColumnSwitch}{ColumnSwitch.lean} and
+\repo{FiniteBinary}{FiniteBinary.lean}.
 
 \begin{center}
 \begin{tabular}{@{}p{.44\linewidth}p{.49\linewidth}@{}}
@@ -1155,12 +1467,19 @@ Declaration & Scope\\
  & Both directions of the RH criterion at $X_n=2^{n^2}$ for every fixed $r>1$.\\
 \texttt{arithmetic\_iff\_RH\_verified}
  & Both directions of Corollary~\ref{cor:integer} with Mathlib's \texttt{RiemannHypothesis}.\\
+\texttt{single\_test\_verified}
+ & The single endpoint of Corollary 3A is equivalent to RH for each base.\\
+\texttt{two\_ranges\_verified}
+ & The two ranges of Corollary 3A are equivalent to RH for each base.\\
+\texttt{finite\_binary\_verified}
+ & Both ranges for $2\le n\le21\,701\,388$ in base two without RH.\\
 \bottomrule
 \end{tabular}
 \end{center}
 
 For large multipliers \repo{FarDivisors}{FarDivisors.lean} uses
-the exponent of two to recover the choice of interval.
+\repo{OddCofactor}{OddCofactor.lean} to recover the choice of
+interval from the exponent of two.
 The intermediate \repo{LatticeCost}{smallOn\_iff} allows any
 sequence satisfying the stated coverage and tending to infinity,
 at $\log X=dY$. The bounded displacement used for the particular
@@ -1170,12 +1489,17 @@ in \repo{ZeroFree}{ZeroFree.lean} and its imports. The proof handles
 multiple zeros, and the signs of the Taylor coefficients follow
 from translation differences. The project imports no proof of RH.
 
-For the converse the formal proof follows Section~\ref{sec:powerroute}.
-The main steps are \repo{ZeroStrip}{ZeroStrip.lean},
-\repo{PsiInversion}{PsiInversion.lean}, and
-\repo{PsiRecovery}{PsiRecovery.lean}. The sharper
-\eqref{eq:vonkoch} and the finite examples are outside this
-verification. The phase analysis in Sections~\ref{sec:meanerror}--%
+For Section~\ref{sec:powerroute} see the
+\repo{ZeroStrip}{strip estimate}, the
+\repo{PsiInversion}{inversion formula}, the
+\repo{PsiRecovery}{unit intervals}, and the
+\repo{LogarithmicLoss}{moving line} used in \eqref{eq:logfour}.
+
+The finite proof also checks failure at $n=1$, the first nonvacuous
+left endpoint for $n\ge2$ in base two, and the contrast between
+$35$ and $39$. The sharper \eqref{eq:vonkoch}, the dependence
+on the base in \eqref{eq:base}, and the Python certificates are
+outside this verification. The phase analysis in Sections~\ref{sec:meanerror}--%
 \ref{sec:average} is a proof draft for mathematical review.
 Neither formal verification of the specified statements nor the
 examples establish novelty.
