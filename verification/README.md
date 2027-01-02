@@ -6,11 +6,30 @@ The snapshot of 2 January 2027 was checked with Lean 4.36.0 on macOS arm64. The 
 
 ## 1. Read the claims
 
-[Statements.lean](../Goldbach/Statements.lean) imports Mathlib modules only. The three propositions use ordinary quantifiers, real cutoffs and explicit divisibility conditions. [Bridges.lean](../Goldbach/Bridges.lean) proves `integer_inverse_verified`, `rank_verified` and `gap_verified` using the internal theorems. All names below are in namespace `Goldbach`.
+[Statements.lean](../Goldbach/Statements.lean) imports Mathlib modules only. The seven statements use ordinary quantifiers, real cutoffs and explicit divisibility conditions. [Bridges.lean](../Goldbach/Bridges.lean) proves the following results. All names are in namespace `Goldbach`.
+
+| Statement | Proof | Additional analytic input |
+|---|---|---|
+| `integerInverseStatement` | `integer_inverse_verified` | None |
+| `rankStatement` | `rank_verified` | None |
+| `gapStatement` | `gap_verified` | None |
+| `zeroColumnStatement` | `zero_column_verified` | None |
+| `almostInverseStatement` | `almost_inverse_verified` | None |
+| `shortIntervalRecoveryStatement` | `short_interval_recovery_verified` | `shortIntervalInput` |
+| `shortIntervalRemovalStatement` | `short_interval_removal_verified` | `shortIntervalInput` |
+
+For every $\delta>0$, `shortIntervalInput` asks for some $1/20<\theta<1/20+\delta$ such that all but $O(N/\log^2 N)$ integers $n$ in $(N,2N)$ have a prime in $[n,n+n^\theta]$. The estimate is taken from [Jia, p. 21](https://matwbn.icm.edu.pl/ksiazki/aa/aa76/aa7613.pdf#page=1) on paper. Lean checks the two implications from this proposition. No proof of Jia's theorem is included.
+
+In both removal results the columns in the exceptional set are deleted from the matrix. The same set works for every coefficient. The ambient vector may be viewed as having zeros in those positions.
+
+### How the proofs relate to the papers
 
 | Result | Checked conclusion | Limits |
 |---|---|---|
-| [Integer recovery](../Goldbach/IntegerInverse.lean) and [power cutoffs](../Goldbach/PowerInverse.lean) | `integer_inverse_of_gaps` under the finite test and `integer_inverse_at_power` for every fixed multiplicative interval and exponent strictly between zero and one. [The finite implication](../Goldbach/GapRecovery.lean) holds for coefficients in an additive commutative monoid. | The triangular coefficient bound, the exponent $20/19+\varepsilon$ and the count of zero columns are paper arguments. |
+| [Integer recovery](../Goldbach/IntegerInverse.lean) and [power cutoffs](../Goldbach/PowerInverse.lean) | `integer_inverse_selected` works on a subfamily passing the [finite test](../Goldbach/GapRecovery.lean). The proof works in a quotient by the integer span of rows. `integer_inverse_at_power` uses the prime number theorem for every fixed power below one and above zero. | The triangular coefficient bound is on paper. |
+| [Near-linear cutoff](../Goldbach/LogRecovery.lean) | [Dyadic exceptional sets](../Goldbach/ShortExceptions.lean) give a bound on the sum of $\log(p^+/p)$ over [large prime gaps](../Goldbach/PrimeGaps.lean). With the stated input this gives recovery up to $X/(\log X)^{20/19+\varepsilon}$. | The proof takes the forward short-interval estimate as a hypothesis. |
+| [Removing columns](../Goldbach/GapTail.lean) | The [finite exponential moment](../Goldbach/PrimeMoment.lean) gives at most $D/Y^A$ deletions for any fixed $A>0$ and sufficiently large $Y=X/D$. With the stated input the bound is $D\exp(-Y^{19/20-\varepsilon}\log Y)$. | The intermediate estimate for a fixed $\theta$ uses $(\log C)/32$ in place of $(\log C)/16$. Both give the stated conclusion of Theorem 1. |
+| [Zero columns](../Goldbach/ZeroColumns.lean) | With $D=X/(c\log X)$, [upper](../Goldbach/ZeroUpper.lean) and [lower](../Goldbach/ZeroLower.lean) bounds compare the count to $X^\beta$ on either side of the exponent $1-c(C-1)$. | The square-root term in Theorem 2 is a paper argument. No sharp cutoff for full rank is claimed. |
 | [Recovery](../Goldbach/Recovery.lean) | `divisor_recovery` for every fixed exponent strictly between zero and one. `divisor_recovery_finite` takes an explicit supply of primes. | The bound close to the linear cutoff using Baker, Harman and Pintz is a paper proof. |
 | [Extension](../Goldbach/Alphabet.lean) | `finite_range_extension_all` extends membership in a finite set of values to every positive integer. | Includes a support condition on the coefficients and the strict length restriction. |
 | [Finite levels](../Goldbach/Levels.lean) | `finite_level_gap` and `finite_level_divergence` handle levels that may vary with the interval. | They give no numerical onset. The sharper asymptotic minimum is a paper result. |
@@ -48,12 +67,12 @@ cmp fresh.json verification/audit.json
 
 | Check | Recorded result |
 |---|---|
-| Source rebuild | 44 local modules plus the import root |
-| `#print axioms` | 384 theorems, 128 definitions and 4 structures. The union of dependencies is `propext`, `Classical.choice` and `Quot.sound`. |
+| Source rebuild | 52 local modules plus the import root |
+| `#print axioms` | 456 theorems, 152 definitions and 4 structures. The union of dependencies is `propext`, `Classical.choice` and `Quot.sound`. |
 | `leanchecker --fresh` | Passed replay using Lean's kernel |
-| `leanexport` | 572,825,149 bytes, including dependencies of the 516 named declarations |
-| Nanoda | 74,590 declarations checked |
-| Con-ron and Con-leche | 71,991 declarations accepted by each in verified mode |
+| `leanexport` | 577,885,495 bytes, including dependencies of the 612 named declarations |
+| Nanoda | 74,909 declarations checked |
+| Con-ron and Con-leche | 72,310 declarations accepted by each in verified mode |
 | `leanchecker --from-export` | Lean's default kernel accepted the export |
 
 The export tools count dependencies and generated declarations differently. Both Con-ron and Con-leche report reconstructing a block of 30 generated records for `Lean.Syntax`. The checkers share parts of their design. These numbers count neither new mathematical results nor independent reviewers. The replay checks proof terms for the statements actually given. Relevance to the papers, originality and the unformalized arguments require mathematical review.

@@ -5,7 +5,7 @@ public import Mathlib.Data.Nat.Squarefree
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
-# Three statements with Mathlib imports only
+# Seven statements with Mathlib imports only
 
 These formulations use a real cutoff inside the actual divisor set,
 explicit interval tests and ordinary quantifiers. They can be read and
@@ -50,6 +50,64 @@ def integerInverseStatement : Prop :=
     ∀ d : ℕ, 1 ≤ d → (d : ℝ) ≤ X ^ γ → Odd d → Squarefree d →
       ∃ c : ℕ → ℤ, ∀ e : ℕ, 1 ≤ e → (e : ℝ) ≤ X ^ γ → Odd e → Squarefree e →
         (∑ n ∈ S with e ∣ n, c n) = if d = e then 1 else 0
+
+/-- The transition in the number of zero columns at a logarithmic cutoff.
+A column d is counted exactly when it is odd, squarefree, in range and
+there is no allowed row n divisible by d. Taking β = 0 detects the two
+strict sides of the transition. No assertion of independence of the
+nonzero columns is made. -/
+def zeroColumnStatement : Prop :=
+  ∀ C c : ℝ, 1 < C → 0 < c → ∀ β : ℝ, 0 ≤ β →
+    ∃ X₀ : ℝ, ∀ X : ℝ, X₀ ≤ X →
+    let Z := (Icc 1 ⌊X / (c * log X)⌋₊).filter fun d : ℕ =>
+      Odd d ∧ Squarefree d ∧
+      ¬∃ n : ℕ, X < (n : ℝ) ∧ (n : ℝ) ≤ C * X ∧ Odd n ∧ Squarefree n ∧ d ∣ n
+    (β < 1 - c * (C - 1) → X ^ β < (Z.card : ℝ)) ∧
+    (1 - c * (C - 1) < β → (Z.card : ℝ) < X ^ β)
+
+/-- A weakened form of Jia's published estimate for almost all short
+intervals. No proof of this premise is supplied by this project. -/
+def shortIntervalInput : Prop :=
+  ∀ δ : ℝ, 0 < δ → ∃ θ : ℝ, 1/20 < θ ∧ θ < 1/20 + δ ∧
+    ∃ A : ℝ, 0 ≤ A ∧ ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →
+      (((Ioo N (2*N)).filter fun n : ℕ =>
+        ¬∃ p : ℕ, p.Prime ∧ n ≤ p ∧ (p : ℝ) ≤ n + (n : ℝ)^θ).card : ℝ)
+          ≤ A * N / (log N)^2
+
+/-- Conditional recovery near a linear cutoff. -/
+def shortIntervalRecoveryStatement : Prop :=
+  shortIntervalInput →
+  ∀ C ε : ℝ, 1 < C → 0 < ε → ∃ X₀ : ℝ, ∀ X : ℝ, X₀ ≤ X →
+    let D := X / (log X)^(20/19 + ε)
+    let S := (range (⌊C * X⌋₊ + 1)).filter fun n : ℕ =>
+      X < (n : ℝ) ∧ (n : ℝ) ≤ C * X ∧ Odd n ∧ Squarefree n
+    ∀ d : ℕ, 1 ≤ d → (d : ℝ) ≤ D → Odd d → Squarefree d →
+      ∃ c : ℕ → ℤ, ∀ e : ℕ, 1 ≤ e → (e : ℝ) ≤ D → Odd e → Squarefree e →
+        (∑ n ∈ S with e ∣ n, c n) = if d = e then 1 else 0
+
+/-- For the real cutoff D, discard at most L odd squarefree columns.
+The same set of columns is used in every row of the left inverse. -/
+def recoveryAfterRemoval (X C D L : ℝ) : Prop :=
+  let S := (range (⌊C * X⌋₊ + 1)).filter fun n : ℕ =>
+    X < (n : ℝ) ∧ (n : ℝ) ≤ C * X ∧ Odd n ∧ Squarefree n
+  ∃ B : Finset ℕ, (∀ d ∈ B, 1 ≤ d ∧ (d : ℝ) ≤ D ∧ Odd d ∧ Squarefree d) ∧
+    (B.card : ℝ) ≤ L ∧
+    ∀ d : ℕ, 1 ≤ d → (d : ℝ) ≤ D → Odd d → Squarefree d → d ∉ B →
+      ∃ c : ℕ → ℤ, ∀ e : ℕ, 1 ≤ e → (e : ℝ) ≤ D → Odd e → Squarefree e → e ∉ B →
+        (∑ n ∈ S with e ∣ n, c n) = if d = e then 1 else 0
+
+/-- No short-interval assumption is needed for this estimate. -/
+def almostInverseStatement : Prop :=
+  ∀ C A : ℝ, 1 < C → 0 < A → ∃ Y₀ : ℝ, ∀ X D : ℝ, 1 ≤ D → D ≤ X → Y₀ ≤ X/D →
+    recoveryAfterRemoval X C D (D / (X/D)^A)
+
+/-- The stronger exceptional-column bound with the same external input
+as in the first part of the recovery theorem. -/
+def shortIntervalRemovalStatement : Prop :=
+  shortIntervalInput →
+  ∀ C ε : ℝ, 1 < C → 0 < ε → ∃ Y₀ : ℝ, ∀ X D : ℝ, 1 ≤ D → D ≤ X → Y₀ ≤ X/D →
+    let Y := X/D
+    recoveryAfterRemoval X C D (D * exp (-(Y^(19/20 - ε) * log Y)))
 
 end
 end Goldbach

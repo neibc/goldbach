@@ -69,3 +69,30 @@ The final test prime for $d=5$ is 5 itself. The construction uses row 35. The nu
 | 262,144 | 1,048,576 | 6 | 17,100 | 6,931 / 6,931 | 8 | 62,768 |
 
 Row norms here mean sums of absolute values. The small bound in the paper is for the first matrix $C$. The numerical difference between the last two columns illustrates what can happen during elimination. The [record](inverse.json) gives all ten tests and the smallest inverse in full. A miss by the prime test does not imply dependence.
+
+## Distinguishing two obstructions
+
+[The test](obstructions.py) computes each column in two ways. The first checks divisibility on the rows. The second enumerates odd squarefree $m$ in $(X/d,CX/d]$ with $\gcd(m,d)=1$. It compares all 107,540 columns from 2,036 matrices, taking $X=2,2.5,\ldots,256$, $D=X$ and $C$ in $\{5/4,3/2,2,3\}$. The endpoints use integer arithmetic. [The record](obstructions.json) includes the first five possible indices of two matrices, restricted to odd squarefree indices.
+
+| $X$ | $C$ | $D$ | Rows with a one in column 3 | Rows with a one in column 5 |
+|---:|---:|---:|---|---|
+| 10 | 2 | 5 | 15 | 15 |
+| 11 | 2 | 5 | 15, 21 | 15 |
+
+In the first small matrix the columns are nonzero but linearly dependent. In the second, column 1 is isolated at row 13. Subtract row 13 from rows 21 and 15 to recover the other two coefficients.
+
+A separate distinction matters even for the zero test. Every odd prime in $(X/d,CX/d]$ must divide $d$ if its column is zero. The converse can fail. For $X=143$, $C=3/2$ and $d=13$ the only such prime is 13, but the composite multiplier 15 supplies row 195. We found 82 columns with at least one eligible prime, all eligible primes blocked and a composite multiplier still available.
+
+The same file tests the finite product inequality of [PrimeMoment.lean](../../Goldbach/PrimeMoment.lean) in 2,304 cases. For $Y<p\le D$ put $w_p=(p^+/p)^k$, where $p^+$ is the next prime and $k$ is 1, 2 or 4. It expands the left side over squarefree divisors and checks the bound using exact fractions.
+
+$$
+\sum_{d=1}^D \prod_{\substack{Y<p\le D\\p\mid d}} w_p
+\ \le\ D\prod_{Y<p\le D}\left(1+\frac{w_p-1}{p}\right).
+$$
+
+The sum includes even and nonsquarefree $d$. Each omitted candidate would contribute a nonnegative amount.
+
+```sh
+python3 -B obstructions.py > fresh.json
+cmp fresh.json obstructions.json
+```

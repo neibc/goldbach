@@ -2,7 +2,7 @@
 
 [Project](../README.md) · [검토 안내](../README.ko.md) · [Verification by result](../verification/README.md) · [Finite examples](../experiments/README.md)
 
-For a short starting point, read **Prime gaps and the rank of a divisibility matrix**, Section 2, together with [the three formal statements](../Goldbach/Statements.lean). For the original question about adding primes, start with **Composite colors**, Section 1, and **Missing sums**, Theorem 1.
+For a short starting point, read **Prime gaps and the rank of a divisibility matrix**, Section 2, together with [the seven formal statements](../Goldbach/Statements.lean). For the original question about adding primes, start with **Composite colors**, Section 1, and **Missing sums**, Theorem 1.
 
 These AI-assisted papers are open for review. A Lean reference below identifies a specific result or component. The wider analytic arguments have not been formally verified in full. No paper claims a proof of binary Goldbach.
 
@@ -12,7 +12,7 @@ Throughout this group, the observation set consists of odd squarefree integers. 
 
 ### 1. [Prime gaps and the rank of a divisibility matrix](prime-gaps-rank.pdf) · [TeX](prime-gaps-rank.tex)
 
-Theorem 3 gives a finite test for integer left inversion on $(X,\rho X]$. A product of prime ratios measures how much space is needed to replace large prime factors. Theorem 1 uses a theorem on almost all short intervals to reach $D\le X/(\log X)^{20/19+\varepsilon}$. Theorem 2 counts zero columns. [Lean](../Goldbach/PowerInverse.lean) reaches every fixed power below one for fixed $\rho>1$. The [executable examples](../experiments/rank/README.md) check actual integer inverses.
+Theorem 3 gives a finite test for integer left inversion on $(X,\rho X]$. A product of prime ratios measures how much space is needed to replace large prime factors. Theorem 1 uses a theorem on almost all short intervals to reach $D\le X/(\log X)^{20/19+\varepsilon}$. Theorem 2 counts zero columns. Section 5 of revision 2 explains which results are formalized. [Lean](../Goldbach/PowerInverse.lean) proves full recovery at each fixed power $0<\gamma<1$ for fixed $\rho>1$, [a first-order zero-column count](../Goldbach/Bridges.lean) and [recovery after deleting at most $D/(X/D)^A$ columns](../Goldbach/GapTail.lean) for arbitrary fixed $A>0$ and sufficiently large $X/D$. Both conclusions of Theorem 1 follow in Lean from [one stated hypothesis](../Goldbach/Statements.lean) supplied on paper by Jia. The [executable examples](../experiments/rank/README.md) check actual integer inverses.
 
 ### 2. [Exact divisor sums on a dyadic interval](exact-covers.pdf) · [TeX](exact-covers.tex)
 

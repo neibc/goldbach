@@ -21,8 +21,13 @@ $$
 
 The same question makes sense for coefficients in any abelian group. Does the whole divisibility matrix $M_{n,d}=\mathbf{1}_{d\mid n}$ admit an integer left inverse?
 
-* **Verified in Lean.** For every fixed $C>1$ and $0<\gamma<1$, the answer is yes for $D\le X^\gamma$ and all sufficiently large $X$. A [finite criterion](Goldbach/GapRecovery.lean) uses gaps between primes. The [integer argument](Goldbach/IntegerInverse.lean) applies the criterion in a quotient by the span of the rows.
-* **On paper.** [Prime gaps and the rank of a divisibility matrix](papers/prime-gaps-rank.pdf) reaches $D\le X/(\log X)^{20/19+\varepsilon}$ for every fixed $\varepsilon>0$, using [Jia's theorem](https://matwbn.icm.edu.pl/ksiazki/aa/aa76/aa7613.pdf). For $C=2$ and $D=X/(c\log X)$ with fixed $0<c<1$, some columns are zero for all sufficiently large $X$. The exact boundary for recovery is open.
+[Prime gaps and the rank of a divisibility matrix](papers/prime-gaps-rank.pdf) gives three answers. Fix $C>1$ and set $Y=X/D$ for $1\le D\le X$.
+
+* **Full recovery.** [Lean verifies](Goldbach/PowerInverse.lean) recovery for $D\le X^\gamma$ with any fixed $0<\gamma<1$ and all sufficiently large $X$. For each fixed $\varepsilon>0$, the paper reaches $D\le X/(\log X)^{20/19+\varepsilon}$. [Lean verifies the implication](Goldbach/LogRecovery.lean) from an explicit estimate for primes in almost all short intervals. [Jia's theorem, p. 21](https://matwbn.icm.edu.pl/ksiazki/aa/aa76/aa7613.pdf#page=1) supplies this estimate on paper.
+* **Recovery after deleting columns.** For any fixed $A>0$, once $Y$ is sufficiently large we can delete at most $D/Y^A$ columns and find an integer left inverse for the remaining matrix. With the short-interval estimate the bound improves to $D\exp(-Y^{19/20-\varepsilon}\log Y)$ for small fixed $\varepsilon>0$. [Both versions are formalized](Goldbach/GapTail.lean). A single set is deleted for all recovered coefficients.
+* **Zero columns.** At $D=X/(c\log X)$ with fixed $c>0$, write $\nu=1-c(C-1)$. [Lean verifies](Goldbach/Bridges.lean) that for $\nu>0$ the number of zero columns is $X^{\nu+o(1)}$, and for $\nu<0$ it is eventually zero. At $\nu=0$ the formal upper bound is $<X^\beta$ for each fixed $\beta>0$ once $X$ is large enough. The sharper estimate of Theorem 2 is on paper.
+
+The exact boundary for full recovery remains open. For example, at $X=10$, $C=2$, $D=5$ every column is nonzero, yet the columns for $3$ and $5$ coincide. Both occur only in row $15$.
 
 The [finite examples](experiments/rank/README.md) build integer combinations and check their product with $M$. They also exhibit failures for small $X$.
 
@@ -58,6 +63,6 @@ lake env python3 -B tools/verify.py
 python3 -B tools/check_examples.py
 ```
 
-[Three statements](Goldbach/Statements.lean) import only Mathlib. The [proofs](Goldbach/Bridges.lean) connect them to the implementation. The [verification guide](verification/README.md) describes kernel replay, external checks, exact pins and the limits of the checks.
+[Seven statements](Goldbach/Statements.lean) import only Mathlib. Two take the short-interval estimate as a hypothesis. The [proofs](Goldbach/Bridges.lean) connect them to the implementation. The [verification guide](verification/README.md) describes kernel replay, external checks, exact pins and the limits of the checks.
 
 OpenAI Codex assisted with proof search, literature review, writing, formalization and testing. This is an AI-assisted research release. Priority and independent expert review remain open. The [Korean research survey](docs/research.ko.md) compares recent results and public verification practices.

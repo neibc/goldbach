@@ -22,9 +22,13 @@ $$
 
 나눗셈이 필요 없다. 이 성질을 일반화한 것이 행렬 $M_{n,d}=\mathbf{1}_{d\mid n}$의 **정수 왼쪽 역행렬**이다. 정수 행렬 $B$로 $BM=I$를 만들면 모든 계수를 관측값의 정수 선형결합으로 복원할 수 있다.
 
-* **Lean 검증**을 마친 범위는 고정된 $C>1$, $0<\gamma<1$에 대해 $D\le X^\gamma$이고 $X$가 충분히 큰 경우다. [소수 사이 간격을 쓰는 유한 조건](Goldbach/GapRecovery.lean)과 [정수 선형결합의 존재](Goldbach/IntegerInverse.lean)도 확인했다.
-* [지필 원고](papers/prime-gaps-rank.pdf)에서는 [Jia의 짧은 구간 정리](https://matwbn.icm.edu.pl/ksiazki/aa/aa76/aa7613.pdf)를 사용해 임의의 고정된 $\varepsilon>0$에 대해 $D\le X/(\log X)^{20/19+\varepsilon}$까지 넓혔다. 한편 $C=2$, $D=X/(c\log X)$이고 $0<c<1$이 고정돼 있으면 충분히 큰 $X$에서 모든 성분이 0인 열이 생긴다. 정확히 어디까지 복원되는지는 열려 있다.
-* [작은 사례와 검산 코드](experiments/rank/README.md)는 복원에 성공하는 예와 열이 서로 종속되는 예를 함께 보여 준다.
+[소수 간격과 약수 행렬 원고](papers/prime-gaps-rank.pdf)에서는 $C>1$을 고정하고 $1\le D\le X$에 대해 $Y=X/D$라 쓴다.
+
+* **모든 계수 복원**은 임의의 고정된 $0<\gamma<1$에 대해 $D\le X^\gamma$이고 $X$가 충분히 크면 가능하다. [이 결과](Goldbach/PowerInverse.lean)는 Lean으로 검증했다. 원고는 임의의 고정된 $\varepsilon>0$에 대해 $D\le X/(\log X)^{20/19+\varepsilon}$까지 범위를 넓힌다. [Lean 증명](Goldbach/LogRecovery.lean)은 거의 모든 짧은 구간에 소수가 있다는 추정을 명시적 가정으로 둔다. 그 추정의 근거는 [Jia의 논문 21쪽](https://matwbn.icm.edu.pl/ksiazki/aa/aa76/aa7613.pdf#page=1)이다.
+* **일부 열을 제외한 복원**에는 더 약한 조건으로도 충분하다. $A>0$을 임의로 고정하고 $Y$가 충분히 크면, 열을 최대 $D/Y^A$개 제외한 행렬에 정수 왼쪽 역행렬이 존재한다. 위의 짧은 구간 추정까지 쓰면 작은 고정값 $\varepsilon>0$에 대해 그 상한을 $D\exp(-Y^{19/20-\varepsilon}\log Y)$로 낮출 수 있다. [두 버전의 Lean 증명](Goldbach/GapTail.lean) 모두 제외할 열을 한 번만 정한다. 제외한 열의 계수는 0으로 놓고 나머지를 복원한다.
+* **모든 성분이 0인 열**에서는 계수를 알아낼 수 없다. $D=X/(c\log X)$이고 $c>0$이 고정돼 있을 때 $\nu=1-c(C-1)$라 쓰자. $\nu>0$이면 이런 열은 $X^{\nu+o(1)}$개다. $\nu<0$이면 충분히 큰 $X$에서 하나도 없다. $\nu=0$에서는 임의의 고정된 $\beta>0$에 대해 결국 $X^\beta$개 미만이라는 상한을 얻었다. [Lean 검증](Goldbach/Bridges.lean)은 여기까지다. 더 정밀한 추정은 원고 정리 2에 있다.
+
+0인 열이 없어도 복원이 실패할 수 있다. $X=10$, $C=2$, $D=5$에서 3과 5의 열은 둘 다 15에서만 1이므로 구별할 수 없다. [검산 코드](experiments/rank/README.md)로 작은 예들을 확인할 수 있다. 전체 계수 복원의 정확한 경계는 열려 있다.
 
 ## 짧은 약수합으로 소수를 얼마나 가려낼 수 있을까
 
@@ -54,6 +58,6 @@ lake env python3 -B tools/verify.py
 python3 -B tools/check_examples.py
 ```
 
-[세 명제](Goldbach/Statements.lean)는 Mathlib만 가져온다. [연결 증명](Goldbach/Bridges.lean)에서 각각의 명제를 증명한다. [검증 안내](verification/README.md)에 도구 버전, 외부 검사기 실행법, 지필 증명으로 남은 범위를 기록했다.
+[일곱 명제](Goldbach/Statements.lean)는 Mathlib만 가져온다. 이 중 두 명제가 짧은 구간 추정을 가정한다. [연결 증명](Goldbach/Bridges.lean)에서 각각의 명제를 증명한다. [검증 안내](verification/README.md)에 도구 버전, 외부 검사기 실행법, 지필 증명으로 남은 범위를 기록했다.
 
 OpenAI Codex가 증명 탐색, 선행 연구 조사, 원고 작성, 형식화와 검산에 참여했다. 현재 공개물은 검토용 초안이다. 기존 문헌 대비 최초성과 독립적인 전문가 심사는 아직 확인되지 않았다.

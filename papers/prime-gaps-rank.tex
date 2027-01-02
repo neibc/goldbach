@@ -34,7 +34,7 @@
 \raggedbottom
 \begin{document}
 \thispagestyle{plain}
-\noindent{\color{ocean}\sffamily\bfseries WORKING PAPER \hfill 2 JANUARY 2027}
+\noindent{\color{ocean}\sffamily\bfseries WORKING PAPER \enspace/\enspace REVISION 2 \hfill 2 JANUARY 2027}
 \par\smallskip\noindent{\color{ink}\rule{\linewidth}{1.3pt}}
 \begin{flushleft}
 {\fontsize{24}{28}\selectfont\bfseries\color{ink}
@@ -607,20 +607,107 @@ and the obstruction in Theorem~\ref{th:zero} remains open here.
 In particular, the second theorem locates a specific obstruction,
 without excluding dependencies involving several nonzero columns.
 
-\paragraph{Provenance and verification.}
+\section{Which conclusions are formalized?}\label{sec:lean}
+
+The \href{https://github.com/neibc/goldbach/tree/main/Goldbach}{Lean project}
+checks the recovery argument with an explicit short-interval input,
+a weaker bound with no such input, and a first-order count of the
+zero columns. The statements and their proofs are in separate files.
+The statements import only Mathlib.
+
+\paragraph{The finite test and fixed powers.}
+The code follows the argument of Section~\ref{sec:finite}.
+It first proves the implication for monoids in
+\texttt{divisor\_recovery\_gaps}. Applying this result in the quotient
+by the integer span of the rows gives the statement
+\texttt{integer\_inverse\_of\_gaps}. To treat fixed powers we then
+apply the prime number theorem from Mathlib in
+\texttt{integer\_inverse\_at\_power}.
+
+\paragraph{The reduction to short intervals.}
+In \texttt{short\_interval\_recovery\_verified} the hypothesis is
+that for every $\delta>0$ there exists a
+$\theta\in(1/20,1/20+\delta)$ such that, for every sufficiently
+large integer $N$,
+\[
+ \#\{n\in(N,2N)\cap\Z:[n,n+n^\theta]\text{ contains no prime}\}
+       \ll_\theta \frac{N}{(\log N)^2}.
+\]
+This follows on paper from Jia's theorem by taking $B\ge2$
+sufficiently large. The formalization proves the implication from
+this hypothesis to integer left inversion in \eqref{eq:length}.
+It counts the omitted dyadic endpoints separately, uses Bertrand's
+postulate for $x^+\le2x$, and charges the logarithmic cost of a long
+gap to the integers in its first half.
+In fact, given the displayed estimate at any fixed $0\le\theta<1$,
+the formal proof works with $Y=(\log X)^\kappa$ whenever
+$\kappa(1-\theta)\ge1$. It does not formalize Jia's theorem.
+
+\paragraph{Recovery after discarding columns.}
+The following variant of Proposition~\ref{prop:fail} needs only the
+ordinary prime number theorem. Given $A>0$, for all sufficiently
+large $Y=X/D$ we can recover the retained columns after deleting
+at most $D/Y^A$ columns. Indeed, put $a=\tfrac14\log\rho$ and
+$b=a/(2A)$. Take $g(x)=\log(x^+/x)$ for \emph{all} primes $x>Y$.
+These costs are at most $b$ once $Y$ is large.
+For $f(d)\le a$ a prime in $(X/d,\sqrt\rho\,X/d]$ suffices.
+With the same choice of $\lambda$ as before, for $a\log Y\ge4$,
+the number of $d$ with $f(d)>a$ is at most
+\[
+    D\exp\left(\frac{2-a\log Y}{b}\right)
+       \le D\exp\left(-\frac{a\log Y}{2b}\right)=\frac D{Y^A}.
+\]
+This gives \texttt{almost\_inverse\_verified}. The exceptional set is
+chosen once, before any coefficient is recovered.
+
+For \texttt{short\_interval\_removal\_verified}, assume the same
+short-interval input as above. Use the truncated $g$ of
+Proposition~\ref{prop:fail}, with $b=4Y^{\theta-1}$. For all
+sufficiently large $Y$ the omitted cost is at most $a$.
+The same argument now gives the constant $(\log\rho)/32$ in place
+of $(\log\rho)/16$ in \eqref{eq:exceptional}. Choosing
+$\theta<1/20+\eps$ gives \eqref{eq:almost}.
+
+\paragraph{Counting zero columns with the ordinary prime number theorem.}
+At $D=X/(cL)$ write $\nu=1-c(\rho-1)$ and fix $\beta\ge0$.
+The statement \texttt{zero\_column\_verified} proves, for all
+sufficiently large $X$,
+\[
+   \beta<\nu\ \Longrightarrow\ X^\beta<N_0,\qquad
+   \nu<\beta\ \Longrightarrow\ N_0<X^\beta.
+\]
+We give the shorter argument used in Lean. It avoids the quantitative
+remainder in \eqref{eq:pnt}. Suppose first that $\nu<\beta$.
+Choose $a>0$ with $1-ac<\beta$ and $a<\rho-1$.
+For a zero column $d$ set $u=X/d$ and $i=\lceil u\rceil$.
+Fix $v$ with $1+a<v<\rho$. For $u\ge cL$ large we have
+$vi\le\rho u$, so the product $P_i$ of all primes in $(i,vi]$
+divides $d$. The prime number theorem gives $\log P_i\ge ai$.
+Hence $i\le L/a$ and $d/P_i\le X^{1-ac}$. These two positive
+integers determine $d$, giving $N_0\le(L/a) X^{1-ac}<X^\beta$.
+
+For $\beta<\nu$, choose $g>c$, $0<z<c$ and $a,r$ with
+\[
+        \rho g-c+z<a,\qquad \beta<r<1-a.
+\]
+Let $P$ be the product of all odd primes through $zL$ and all
+primes in $(cL,\rho g L]$. For large $X$, $P\le X^a$ and
+$y=X/(gLP)>X^r$. Each prime $p\in(y,(g/c)y]$ gives a distinct
+column $d=Pp\le D$ with $cL\le X/d<gL$. Any possible odd
+multiplier $m$ is in $(cL,\rho gL]$. If prime, it divides $P$.
+Otherwise it has a prime factor at most $\sqrt{\rho gL}\le zL$.
+Either way $dm$ fails squarefreeness. The prime number theorem
+gives more than $y^{\beta/r}\ge X^\beta$ choices of $p$.
+
+Taking $\beta=0$ detects both strict sides of the transition.
+At $\nu=0$ the upper bounds allow zero columns and do not require
+any. The sharper error in Theorem~\ref{th:zero} and the triangular
+bound \eqref{eq:norm} remain paper arguments.
+
+\paragraph{Provenance.}
 OpenAI Codex assisted with proof search, literature comparison,
-writing, checks and formalization. The
-\href{https://github.com/neibc/goldbach/tree/main/Goldbach}{Lean project}
-verifies the monoid implication of Theorem~\ref{th:test} in
-\texttt{divisor\_recovery\_gaps}. Applying it in the quotient by the
-integer span of the rows gives \texttt{integer\_inverse\_of\_gaps}.
-The fixed power application above is formalized in
-\texttt{integer\_inverse\_at\_power}, including the use of the
-prime number theorem. The explicit triangular construction with
-\eqref{eq:norm} and the quantitative results of
-Theorems~\ref{th:main} and~\ref{th:zero} are paper proofs.
-There has been no independent expert review or determination
-of priority. These one-variable
+writing, checks and formalization. There has been no independent
+expert review or determination of priority. These one-variable
 recovery results do not establish a representation of even
 integers as sums of primes.
 

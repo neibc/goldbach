@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1] / "experiments"
 CASES = (
     "rank/inverse",
     "rank/rank",
+    "rank/obstructions",
     "constants/bounds",
     "rounding/rounding",
     "grid-profile/profiles",
