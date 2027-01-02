@@ -36,7 +36,7 @@
 \raggedbottom
 \begin{document}
 \thispagestyle{plain}
-\noindent{\color{ocean}\sffamily\bfseries WORKING PAPER \enspace/\enspace REVISION 2 \hfill 2 JANUARY 2027}
+\noindent{\color{ocean}\sffamily\bfseries WORKING PAPER \enspace/\enspace REVISION 3 \hfill 2 JANUARY 2027}
 \par\smallskip\noindent{\color{ink}\rule{\linewidth}{1.3pt}}
 \begin{flushleft}
 {\fontsize{24}{28}\selectfont\bfseries\color{ink}
@@ -90,7 +90,7 @@ The order of the infimum and the subtraction matters. We use
 $v_+=\max(v,0)$ and $v_-=(-v)_+$.
 
 \begin{theorem}[Counting at square-root precision]\label{th:count}
-As $Y\to\infty$, uniformly for $0<X\le \exp(dY)$, write
+As $Y\to\infty$, uniformly for all $X>0$, write
 $w=\log X-dY-U(Y)-\sqrt Y$. Then
 \begin{align}
  |B(X,Y)-w_+|&=o_r(\sqrt Y), \label{eq:B}\\
@@ -238,11 +238,12 @@ tail $u\ge Y$. The assertion holds with $Q$ as well.
 
 Take a zero column $a$ and write $u=X/a\ge Y$. Every prime in
 $(u,ru]$ divides $a$. Otherwise $ap$ would be an odd squarefree
-row for large $Y$. This forces cost $P(u)\le\log a\le\log X\le dY$
-and hence $u\sim Y$. Products of two primes impose a second cost.
+row for large $Y$. This forces cost $P(u)\le\log a$.
+Products of two primes impose a second cost when $u$ is near $Y$.
 
 Put $t=\sqrt Y$, $z=\sqrt r\,t$, and fix $1<q<\sqrt r$ and a
-positive integer $k$. For $0\le i<k$ form the two sets of primes in
+positive integer $k$. First consider $u\le KY$ with $K=r/q^2>1$.
+For $0\le i<k$ form the two sets of primes in
 \[
  (z/q^{i+2},z/q^{i+1}]\qquad\text{and}\qquad (zq^i,zq^{i+1}].
 \]
@@ -264,7 +265,27 @@ The forced product is specified by $\lfloor u\rfloor$,
 $\lfloor ru\rfloor$, and $k$ binary choices. There are
 $O_r(Y^2)2^k$ specifications. For a product $D$ the number of
 multiples is at most $X/D$, with no additive rounding term. Summing
-and then letting $\eta$ decrease gives
+and then letting $\eta$ decrease bounds this part of the count by
+$X\exp\{-M(Y)-\sqrt{rY}+o_r(t)\}$.
+
+We must also count the columns with $u>KY$, where there is no
+upper cutoff depending only on $Y$. Choose $a_0,\lambda$ with
+$d/K<a_0<d$ and $1<\lambda<r-a_0$, and put $h=(\log 2)/a_0$.
+For each such $u$ write
+\[
+ j=\left\lfloor\frac{u-KY}{h}\right\rfloor,\qquad
+ v_j=KY+jh,\qquad R_j=\prod_{\lambda v_j<p\le rv_j} p.
+\]
+For large $Y$, $v_j\le u<v_j+h\le\lambda v_j$. Hence $R_j\mid a$.
+The prime number theorem gives $\log R_j\ge a_0 v_j$ for all $j\ge0$
+simultaneously. The positive integer $2^j a/R_j$ determines the
+column. Indeed $a/R_j$ is odd, so the exponent of two gives $j$,
+which fixes $R_j$. Every such integer is at most
+\[
+ X\exp(j\log 2-a_0 v_j)=X\exp(-a_0KY).
+\]
+Since $a_0K>d$, this contribution is exponentially smaller than
+$X\exp(-M(Y)-\sqrt{rY})$. Combining the two ranges gives
 \begin{equation}\label{eq:upperprime}
         N(X,Y)\le \exp\{\log X-M(Y)-\sqrt{rY}+o_r(t)\}.
 \end{equation}
@@ -310,7 +331,7 @@ completions. The prime number theorem gives $\log E=o(t)$.
 Fix $\eps>0$. If $\log X-M(Y)-\sqrt r\,t\le\eps t$, the lower
 bound $B\ge\log X-M(Y)-(\sqrt r+\eps)t$ is automatic. Otherwise
 choose $c=\sqrt r+\eps/3$. Then $\log W\ge\eps t/2$ eventually,
-uniformly in the allowed $X$. The second term in \eqref{eq:sift}
+uniformly in this range of $X$. The second term in \eqref{eq:sift}
 is $o(1)$ times the first, and the logarithm of the first is
 $\log W-o(t)$. This proves the stated lower bound for large $Y$.
 
@@ -1122,8 +1143,8 @@ and \repo{VonKochBridges}{VonKochBridges.lean} (last three).
 \toprule
 Declaration & Scope\\
 \midrule
-\texttt{critical\_law\_verified}
- & Both parts of Theorem~\ref{th:count}, including the strict test for absence.\\
+\texttt{uniform\_law\_verified}
+ & Both parts of Theorem~\ref{th:count} for every $X>0$, including the test for absence.\\
 \texttt{sparse\_deficit\_verified}
  & Both directions of \eqref{eq:equiv} for $X_n=2^{n^2}$ and $Y_n=\log X_n/d$.\\
 \texttt{arithmetic\_equivalence\_verified}
@@ -1138,6 +1159,8 @@ Declaration & Scope\\
 \end{tabular}
 \end{center}
 
+For large multipliers \repo{FarDivisors}{FarDivisors.lean} uses
+the exponent of two to recover the choice of interval.
 The intermediate \repo{LatticeCost}{smallOn\_iff} allows any
 sequence satisfying the stated coverage and tending to infinity,
 at $\log X=dY$. The bounded displacement used for the particular

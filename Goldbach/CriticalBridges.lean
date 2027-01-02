@@ -38,6 +38,14 @@ theorem critical_law_verified : criticalLawStatement := by
   rw [emptyColumnsAt_eq]
   exact h Y hy X hx hl
 
+theorem uniform_law_verified : uniformLawStatement := by
+  intro C ε hc he
+  obtain ⟨Y₀,h⟩ := (uniform_count hc he).exists_forall_of_atTop
+  refine ⟨Y₀,fun Y hy X hx => ?_⟩
+  dsimp only
+  rw [emptyColumnsAt_eq]
+  exact h Y hy X hx
+
 theorem sparseBound_eq {C : ℝ} (hC : 1 < C) (b : ℝ) :
     sparseBound C b ↔ smallOn C (squareGrid (log 2/(C-1))) b := by
   have he (n : ℕ) :

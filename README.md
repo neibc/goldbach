@@ -33,13 +33,13 @@ The [finite examples](experiments/rank/README.md) build integer combinations and
 
 ## What happens at the boundary?
 
-[Zero columns of divisibility matrices and the zeros of zeta](papers/critical-columns.pdf) studies $D=X/Y$. Write $N$ for the number of columns that vanish on every row and $\psi(x)=\sum_{p^j\le x}\log p$ over prime powers. Uniformly for $0<X\le\exp((C-1)Y)$ as $Y$ grows, [Lean proves](Goldbach/CriticalCount.lean)
+[Zero columns of divisibility matrices and the zeros of zeta](papers/critical-columns.pdf) studies $D=X/Y$. Write $N$ for the number of columns that vanish on every row and $\psi(x)=\sum_{p^j\le x}\log p$ over prime powers. Uniformly for all $X>0$ as $Y$ grows with $C>1$ fixed, [Lean proves](Goldbach/CriticalCount.lean)
 
 $$
 \log(1+N)=\left(\log X-\inf_{u\ge Y}\{\psi(Cu)-\psi(u)\}-\sqrt Y\right)_+ +o(\sqrt Y).
 $$
 
-A separate upper bound detects exact absence. The subtraction of $\sqrt Y$ accounts for the cost of blocking products of two primes after including prime powers in $\psi$.
+A separate upper bound detects exact absence. The subtraction of $\sqrt Y$ accounts for the cost of blocking products of two primes after including prime powers in $\psi$. For [distant multipliers](Goldbach/FarDivisors.lean), the exponent of two in an auxiliary integer identifies the multiplier interval. Its odd part recovers the cofactor. This gives an upper bound independent of the number of intervals.
 
 **An integer test.** Set $C=2$, $m=n^2$, $Y=m$ and $X=\lfloor(m+1)^{m^2}/m^{m^2}\rfloor$. The paper relates the Riemann hypothesis (RH) to the following condition on the resulting count $N_n$.
 
@@ -81,6 +81,6 @@ lake env python3 -B tools/verify.py
 python3 -B tools/check_examples.py
 ```
 
-[The first seven statements](Goldbach/Statements.lean) import only Mathlib. Two take the short-interval estimate as a hypothesis. The [proofs](Goldbach/Bridges.lean) connect them to the implementation. [Eight additional statements](Goldbach/CriticalStatements.lean) address the boundary case. The [verification guide](verification/README.md) describes kernel replay, external checks, exact pins and the limits of the checks.
+[The first seven statements](Goldbach/Statements.lean) import only Mathlib. Two take the short-interval estimate as a hypothesis. The [proofs](Goldbach/Bridges.lean) connect them to the implementation. [Nine additional statements](Goldbach/CriticalStatements.lean) address the boundary case. The [verification guide](verification/README.md) describes kernel replay, external checks, exact pins and the limits of the checks.
 
 OpenAI Codex assisted with proof search, literature review, writing, formalization and testing. This is an AI-assisted research release. Priority and independent expert review remain open. The [Korean research survey](docs/research.ko.md) compares recent results and public verification practices.

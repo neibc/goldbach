@@ -1,6 +1,6 @@
 module
 
-public import Goldbach.CriticalScale
+public import Goldbach.NearMinimum
 
 /-!
 # Completions at square-root precision
@@ -18,7 +18,7 @@ namespace Goldbach
 noncomputable section
 
 theorem completion_setup {C B a : ℝ} (hC : 1 < C) (hB : √C < B) (ha : 0 < a) :
-    ∀ᶠ t : ℝ in atTop, ∀ u, t^2 ≤ u → intervalPrimeCost C u ≤ (C-1)*t^2 →
+    ∀ᶠ t : ℝ in atTop, ∀ u, t^2 ≤ u → intervalPrimeCost C u ≤ minPrimeCost C (t^2) + a*t →
     let z := B*t
     let v := C*(u+1)
     let R := exp (a*t)
@@ -35,7 +35,7 @@ theorem completion_setup {C B a : ℝ} (hC : 1 < C) (hB : √C < B) (ha : 0 < a)
   have ht₂ := tendsto_pow_atTop (α := ℝ) (by decide : 2 ≠ 0)
   have ht := scale_ratio_limit hb Chebyshev.tendsto_theta_div_atTop
   rw [one_mul] at ht
-  filter_upwards [ht₂.eventually (intervalPrimeCost_window hC hk), ht₂.eventually (eventually_ge_atTop M),
+  filter_upwards [near_cost_window hC hk a, ht₂.eventually (eventually_ge_atTop M),
     eventually_ge_atTop 1, eventually_gt_atTop B,
     (tendsto_id.const_mul_atTop hb).eventually (eventually_ge_atTop 4),
     (tendsto_exp_atTop.comp (tendsto_id.const_mul_atTop ha)).eventually (eventually_ge_atTop 8),
@@ -48,7 +48,6 @@ theorem completion_setup {C B a : ℝ} (hC : 1 < C) (hB : √C < B) (ha : 0 < a)
   have hu' : u+1 ≤ C*(u+1) := le_mul_of_one_le_left (by positivity) hC.le
   have hv : C*(u+1) ≤ (B*t)^2 := by
     have h := hw u hu hc
-    change u+1 ≤ B^2/C*t^2 at h
     rw [div_mul_eq_mul_div,(le_div_iff₀ hC₀)] at h
     rw [mul_pow,mul_comm C]
     exact h
@@ -86,21 +85,18 @@ theorem completion_price {C B a t u : ℝ} (hC : 1 < C)
     mul_le_mul_of_nonneg_left hvp (show 0 ≤ C+1 by linarith)]
 
 theorem critical_many_aux {C B a : ℝ} (hC : 1 < C) (hB : √C < B) (ha : 0 < a) :
-    ∀ᶠ t : ℝ in atTop, ∀ X : ℝ, 0 < X → log X ≤ (C-1)*t^2 →
+    ∀ᶠ t : ℝ in atTop, ∀ X : ℝ, 0 < X →
       log X - minPrimeCost C (t^2) - (B+(C+13)*a)*t ≤
       log (1 + ((zeroColumns X (C*X) (X/t^2)).card : ℝ)) := by
   filter_upwards [completion_setup hC hB ha, eventually_gt_atTop 0] with t ht ht₀
-  intro X hx hX
+  intro X hx
   have hn : 1 ≤ 1 + ((zeroColumns X (C*X) (X/t^2)).card : ℝ) := by simp
   by_cases he : log X - minPrimeCost C (t^2) - (B+(C+13)*a)*t ≤ 0
   · exact he.trans (log_nonneg hn)
   have ha' := mul_pos ha ht₀
   have hb := (sqrt_nonneg C).trans_lt hB
-  have hpay : a*t ≤ (B+(C+13)*a)*t := by
-    apply mul_le_mul_of_nonneg_right _ ht₀.le
-    nlinarith
   obtain ⟨u,hu,huc⟩ := intervalPrimeCost_near (C := C) (Y := t^2) ha'
-  obtain ⟨hz,hzu,hv,hπ,hR,h₁,h₂,h₃,h₄⟩ := ht u hu (by linarith only [huc,he,hX,hpay])
+  obtain ⟨hz,hzu,hv,hπ,hR,h₁,h₂,h₃,h₄⟩ := ht u hu huc.le
   have hu₀ := (by positivity : 0 < t^2).trans_le hu
   have hc := completion_price hC hz hzu h₂ h₄ huc
   let W := X / ((barrierProduct u (C*(u+1)) (B*t) : ℝ) * u)
@@ -121,9 +117,9 @@ theorem critical_many_aux {C B a : ℝ} (hC : 1 < C) (hB : √C < B) (ha : 0 < a
   linarith only [hc,hlog,ha',mul_pos hb ht₀]
 
 /-- The lower bound on the count, including the cost of blocking composite
-multipliers. The endpoint X may be anywhere up to the critical value. -/
+multipliers. There is no restriction on the positive endpoint X. -/
 theorem critical_many {C ε : ℝ} (hC : 1 < C) (he : 0 < ε) :
-    ∀ᶠ t : ℝ in atTop, ∀ X : ℝ, 0 < X → log X ≤ (C-1)*t^2 →
+    ∀ᶠ t : ℝ in atTop, ∀ X : ℝ, 0 < X →
       log X - minPrimeCost C (t^2) - (√C + ε)*t ≤
       log (1 + ((zeroColumns X (C*X) (X/t^2)).card : ℝ)) := by
   have h := critical_many_aux hC (show √C < √C + ε/2 by linarith)

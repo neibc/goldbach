@@ -5,9 +5,9 @@
     "propext"
   ],
   "counts": {
-    "def": 200,
+    "def": 204,
     "structure": 4,
-    "theorem": 660
+    "theorem": 673
   },
   "declarations": {
     "Goldbach.Box": {
@@ -2126,6 +2126,40 @@
       "kind": "theorem",
       "module": "Goldbach.LevelGap"
     },
+    "Goldbach.cofactorCode": {
+      "axioms": [
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.OddCofactor"
+    },
+    "Goldbach.cofactorCode_bound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.OddCofactor"
+    },
+    "Goldbach.cofactorCode_injective": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.OddCofactor"
+    },
+    "Goldbach.cofactor_count": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.OddCofactor"
+    },
     "Goldbach.colorCost": {
       "axioms": [
         "Classical.choice",
@@ -2556,6 +2590,15 @@
       ],
       "kind": "def",
       "module": "Goldbach.Pairs"
+    },
+    "Goldbach.cost_budget": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.NearMinimum"
     },
     "Goldbach.cost_lower_bound": {
       "axioms": [
@@ -3142,6 +3185,24 @@
       "kind": "def",
       "module": "Goldbach.FactorMeans"
     },
+    "Goldbach.farBin": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.FarDivisors"
+    },
+    "Goldbach.farBin_cover": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.FarDivisors"
+    },
     "Goldbach.farMass": {
       "axioms": [
         "Classical.choice",
@@ -3160,6 +3221,33 @@
       "kind": "theorem",
       "module": "Goldbach.LevelGap"
     },
+    "Goldbach.farProduct": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.FarDivisors"
+    },
+    "Goldbach.farProduct_cost": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.FarDivisors"
+    },
+    "Goldbach.farProduct_dvd": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.FarDivisors"
+    },
     "Goldbach.farTerms": {
       "axioms": [
         "Classical.choice",
@@ -3168,6 +3256,24 @@
       ],
       "kind": "def",
       "module": "Goldbach.LevelCompletion"
+    },
+    "Goldbach.far_columns": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.FarDivisors"
+    },
+    "Goldbach.far_parameters": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.FarDivisors"
     },
     "Goldbach.few_above_cost": {
       "axioms": [
@@ -3348,15 +3454,6 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.ZeroUpper"
-    },
-    "Goldbach.forced_divisors": {
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "kind": "theorem",
-      "module": "Goldbach.CriticalUpper"
     },
     "Goldbach.gapCompletion": {
       "axioms": [
@@ -4947,6 +5044,24 @@
       "kind": "theorem",
       "module": "Goldbach.PrimeMoment"
     },
+    "Goldbach.near_cost_window": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.NearMinimum"
+    },
+    "Goldbach.near_forced_divisors": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.CriticalUpper"
+    },
     "Goldbach.nextAfter": {
       "axioms": [
         "Classical.choice",
@@ -5342,6 +5457,15 @@
       ],
       "kind": "theorem",
       "module": "Goldbach.PrimePowers"
+    },
+    "Goldbach.power_bin_order": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.OddCofactor"
     },
     "Goldbach.power_count": {
       "axioms": [
@@ -7528,6 +7652,33 @@
       "kind": "def",
       "module": "Goldbach.Strata"
     },
+    "Goldbach.uniformLawStatement": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Goldbach.CriticalStatements"
+    },
+    "Goldbach.uniform_count": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.CriticalCount"
+    },
+    "Goldbach.uniform_law_verified": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Goldbach.CriticalBridges"
+    },
     "Goldbach.uniform_levels": {
       "axioms": [
         "Classical.choice",
@@ -7799,16 +7950,17 @@
     "Goldbach/CompletionBound.lean": "6941fdf2c6822f5769f216ef027895658f8e5d24fe2f44b1b5484eb85ea958d8",
     "Goldbach/Cost.lean": "164bd7d3563b0c040e996c7be44bff105fee5cc8a09ecc0e983f25ef73bc1aad",
     "Goldbach/Coupling.lean": "011672c9b1760708708ea9d6b71b32dabdb1e91175e541bc6e6793f20b073a66",
-    "Goldbach/CriticalBridges.lean": "42ab012ce81c85482faa25e74da97aeb536541dfa84982cb3187273a41b6e413",
-    "Goldbach/CriticalCount.lean": "363a25fdbfabc8d7cfe7796f1bb89555a1be8cb71f0248fc4c57b531ddf1fad1",
-    "Goldbach/CriticalLower.lean": "73ada69c65c70ff81099afe0b3e8e72453b36d5e7b1796e871632f846542cd5e",
+    "Goldbach/CriticalBridges.lean": "85ec50b8dfc04912ac058836f1623b5f62efa69216c4eb6d772357c3ea8a698a",
+    "Goldbach/CriticalCount.lean": "d0e38410e96628ce6fe254c550ba1e03f76fa14695237a567d45ec5420eac133",
+    "Goldbach/CriticalLower.lean": "4687b56cd3f077536213aa18de324fcafaa519da915622d779f697d9cfe3ffb8",
     "Goldbach/CriticalScale.lean": "b7bc29015ca43c6933e690adf20ba472d93ab531654d246ebf50dbf3379ae59e",
-    "Goldbach/CriticalStatements.lean": "19b55db53692814682c9ea262eb90f08d28360d1e209356789ca1b4595ff7531",
-    "Goldbach/CriticalUpper.lean": "6ff115d35f94e17c4ea54cad574b5fbd7d571edb544fdf8392c85d8d4b2e5cb1",
+    "Goldbach/CriticalStatements.lean": "f8aff8f0b7ecf271978a97be54c30d9238cefc931736c3ce7e00d61acb75552a",
+    "Goldbach/CriticalUpper.lean": "cfd329d94accbacccc67311b35c838ca335c56ef1a880af07c4c13724e85a635",
     "Goldbach/CubeInterpolation.lean": "8624770fb000f51c1a884be28274992a2cea6627fdb9c738dfce382d808210eb",
     "Goldbach/Deletion.lean": "97c7080b834055e40ef9872347bde716208b107f6a1a999243abc8554ff4ac3c",
     "Goldbach/DivisorCube.lean": "5140af620e4949e77ebb5b3f4b55212a2ea5a77a8cc6fd436336cb42d670efdb",
     "Goldbach/FactorMeans.lean": "a56a94439e2bb10f0ae9ddcde70da19fe99a4663c114b1edf6e4387f8af87da7",
+    "Goldbach/FarDivisors.lean": "87bd01858105a92e173268d2fd21027bd0884537786fb435032eaf1a70904d06",
     "Goldbach/FloorMellin.lean": "4cc5d38df49359003bfc00915f9118accd85fe6108bcc8ca2bfa863a7e8f8a37",
     "Goldbach/GapRecovery.lean": "e3e92eff62ef6ceb58d6d571d4dacbb5670f3984be53770db04ae6cdaed2a51c",
     "Goldbach/GapStep.lean": "ef7a07d9c194554d13e2024b43cda51ea6362a7d7100bd0032ebec50c4b02a7f",
@@ -7834,6 +7986,8 @@
     "Goldbach/LogResidue.lean": "08a37e36f9773ba0fabbb07e9e4144e07d79806a193724d9f8453883af5762c6",
     "Goldbach/Mass.lean": "d7bd3bf369cc7d19d7a883fca9950a86f1c2f6faa7343f9297c817bcaac6e924",
     "Goldbach/MellinPrimitive.lean": "da3fd8085822d99e18a4544c6b230975cb13da21d4eae500e004428c1c869b20",
+    "Goldbach/NearMinimum.lean": "174c30b9d0393da9912575f5e27464aa5e2a5a3db4caf2878ed02c1ed51db0e1",
+    "Goldbach/OddCofactor.lean": "9db40b0c5713a411252552593e99217cc24fe3c53450663956b9a1ca56f1e348",
     "Goldbach/Packing.lean": "399198b8a1a14a84a159c3bc5aa889ec6f2e0e24ca2d55b01b3fbbbe2c6d17cd",
     "Goldbach/PairWeight.lean": "e1b09a15b20c9714c0696280bd0526abe5c931d5f4cdee9505732f5d311378ab",
     "Goldbach/Pairs.lean": "844e9763e7daf39d57a53f97d9322b7a30060fc8492d342a3a935ca482017495",
@@ -7845,7 +7999,7 @@
     "Goldbach/PrimeGrid.lean": "1875494c40b9cb5b4361f31b03499c99b34af8d85aafd2a8001ed6f0f01bd640",
     "Goldbach/PrimeMoment.lean": "ffc48aaa7588002d8f8ef6b157fd2eb863c7bffeb613521a977a652a2481ed4f",
     "Goldbach/PrimePairs.lean": "fa08bb46db991087ee119445f322ef0bfd6f67a1fb4b59ea9e7c735ed8cb71eb",
-    "Goldbach/PrimePowers.lean": "0b44a336ceb0977cdd7759f68aabad8203d3e2626caebdf33d4960aebf059c85",
+    "Goldbach/PrimePowers.lean": "6b66120b744138aa39ce6c336e0fa50647ba3c919e26ad4d4b2a67fdadb8cdb3",
     "Goldbach/PrimeShell.lean": "58b515fab6349a30543760cbf322762c5c525205f31bf7a48cb7e8e4d6031a23",
     "Goldbach/PrimeSupply.lean": "65b4c00be74d055ccab19677b4d5adb258278767de478ca10b31e29c87be4ffc",
     "Goldbach/PsiIncrement.lean": "25c1b56e57fdfc4a3623e0fe23280b254a12f5ea379d9680cb6482dcb9e0423b",

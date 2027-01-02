@@ -76,5 +76,15 @@ def sparseIffRHStatement : Prop :=
 
 def arithmeticIffRHStatement : Prop := arithmeticTest ↔ RiemannHypothesis
 
+/-- The count law holds simultaneously for every positive X. -/
+def uniformLawStatement : Prop :=
+  ∀ C ε : ℝ, 1 < C → 0 < ε → ∃ Y₀ : ℝ, ∀ Y : ℝ, Y₀ ≤ Y →
+    ∀ X : ℝ, 0 < X →
+      let Z := emptyColumnsAt X C Y
+      let w := log X - sInf ((fun u => Chebyshev.psi (C*u) - Chebyshev.psi u) ''
+        Set.Ici Y) - √Y
+      |log (1+(Z.card : ℝ)) - max w 0| ≤ ε*√Y ∧
+      (Z.card : ℝ) ≤ exp (w + ε*√Y) ∧ (w < -(ε*√Y) → Z = ∅)
+
 end
 end Goldbach

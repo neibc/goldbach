@@ -74,11 +74,14 @@ Compiling Goldbach/SiftInterval.lean
 Compiling Goldbach/RoughCompletion.lean
 Compiling Goldbach/CompletionBound.lean
 Compiling Goldbach/CriticalScale.lean
-Compiling Goldbach/CriticalLower.lean
+Compiling Goldbach/NearMinimum.lean
 Compiling Goldbach/PrimePairs.lean
+Compiling Goldbach/CriticalLower.lean
 Compiling Goldbach/PrimePowers.lean
 Compiling Goldbach/PairWeight.lean
 Compiling Goldbach/ColumnCodes.lean
+Compiling Goldbach/OddCofactor.lean
+Compiling Goldbach/FarDivisors.lean
 Compiling Goldbach/CriticalUpper.lean
 Compiling Goldbach/CriticalCount.lean
 Compiling Goldbach/LatticeCost.lean
@@ -89,12 +92,12 @@ Compiling Goldbach/BitLength.lean
 Compiling Goldbach/CriticalBridges.lean
 Compiling Goldbach/VonKochBridges.lean
 Compiling Goldbach.lean
-Checked 864 named declarations {'def': 200, 'theorem': 660, 'structure': 4}
+Checked 881 named declarations {'def': 204, 'theorem': 673, 'structure': 4}
 Axioms used ['Classical.choice', 'Quot.sound', 'propext']
 replaying Goldbach with --fresh
 Fresh Lean replay passed
 Exporting named declarations with their transitive dependencies
-Export bytes 601919403
+Export bytes 602381205
 Checking export with nanoda
 axiom propext {a b : Prop} : Iff a b → Eq a b
 
@@ -102,15 +105,15 @@ axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b �
 
 axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
 
-Checked 76580 declarations with no errors
+Checked 76599 declarations with no errors
 Accepted by nanoda
 Checking export with con-ron
 con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
-con-ron: accepted 73965 declarations (--verified)
+con-ron: accepted 73984 declarations (--verified)
 Accepted by con-ron
 Checking export with con-leche
 con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
-con-leche: accepted 73965 declarations (--verified)
+con-leche: accepted 73984 declarations (--verified)
 Accepted by con-leche
 Checking export with leanchecker
 Lean default kernel accepts the solution

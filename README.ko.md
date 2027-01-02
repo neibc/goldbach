@@ -34,13 +34,13 @@ $$
 
 [임계 구간 원고](papers/critical-columns.pdf)는 모든 성분이 0인 열을 빈 열이라고 부르고 개수를 $N$이라 쓴다. $X=16$, $C=2$, $Y=\log 16$일 때 5의 홀수 배수 중 $(16,32]$에 들어가는 수는 25뿐이다. 25는 제곱인수를 가지므로 행에서 제외된다. 결국 5에 해당하는 열은 비어 있다.
 
-$Y=X/D$, $\psi(x)=\sum_{p^j\le x}\log p$로 두자. 합은 소수의 거듭제곱에 걸친다. $C>1$을 고정하고 $Y$가 무한히 커질 때 $0<X\le\exp((C-1)Y)$에서 [다음 식을 Lean으로 증명했다](Goldbach/CriticalCount.lean).
+$Y=X/D$, $\psi(x)=\sum_{p^j\le x}\log p$로 두자. 합은 소수의 거듭제곱에 걸친다. $C>1$을 고정하고 $Y$가 무한히 커질 때 모든 $X>0$에 대해 균일하게 [다음 식을 Lean으로 증명했다](Goldbach/CriticalCount.lean).
 
 $$
 \log(1+N)=\left(\log X-\inf_{u\ge Y}\{\psi(Cu)-\psi(u)\}-\sqrt Y\right)_+ +o(\sqrt Y).
 $$
 
-여기서 $(z)_+=\max(z,0)$이다. 서로 다른 소수 두 개를 곱한 배수까지 막는 비용 중 $\psi$에 반영되지 않은 부분이 $\sqrt Y$이다. $N=0$을 판정할 때는 별도로 증명한 지수 상계를 쓴다.
+여기서 $(z)_+=\max(z,0)$이다. 서로 다른 소수 두 개를 곱한 배수까지 막는 비용 중 $\psi$에 반영되지 않은 부분이 $\sqrt Y$이다. $N=0$을 판정할 때는 별도로 증명한 지수 상계를 쓴다. $X$가 매우 커도 성립하는 이유는 [먼 구간에서의 단사](Goldbach/FarDivisors.lean)에 있다. 열 번호에서 강제로 들어가는 소인수들을 나누면 홀수가 남는다. 여기에 구간 번호만큼 2를 곱해도 원래 열을 찾아낼 수 있다.
 
 **자연수로 쓴 판정 조건**에서 $C=2$, $m=n^2$, $Y=m$, $X=\lfloor(m+1)^{m^2}/m^{m^2}\rfloor$로 정하고, 이때의 빈 열 수를 $N_n$이라 쓴다.
 
@@ -80,6 +80,6 @@ lake env python3 -B tools/verify.py
 python3 -B tools/check_examples.py
 ```
 
-[기존 일곱 명제](Goldbach/Statements.lean)는 Mathlib만 가져온다. 이 중 두 명제가 짧은 구간 추정을 가정한다. [연결 증명](Goldbach/Bridges.lean)에서 각각의 명제를 증명한다. [추가 여덟 명제](Goldbach/CriticalStatements.lean)도 Mathlib만 가져온다. [검증 안내](verification/README.md)에 도구 버전, 외부 검사기 실행법, 지필 증명으로 남은 범위를 기록했다.
+[기존 일곱 명제](Goldbach/Statements.lean)는 Mathlib만 가져온다. 이 중 두 명제가 짧은 구간 추정을 가정한다. [연결 증명](Goldbach/Bridges.lean)에서 각각의 명제를 증명한다. [추가 아홉 명제](Goldbach/CriticalStatements.lean)도 Mathlib만 가져온다. [검증 안내](verification/README.md)에 도구 버전, 외부 검사기 실행법, 지필 증명으로 남은 범위를 기록했다.
 
 OpenAI Codex가 증명 탐색, 선행 연구 조사, 원고 작성, 형식화와 검산에 참여했다. 현재 공개물은 검토용 초안이다. 기존 문헌 대비 최초성과 독립적인 전문가 심사는 아직 확인되지 않았다.

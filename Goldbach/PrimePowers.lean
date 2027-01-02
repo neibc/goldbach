@@ -1,6 +1,6 @@
 module
 
-public import Goldbach.CriticalScale
+public import Goldbach.NearMinimum
 
 /-!
 # The shift from primes to prime powers
@@ -89,7 +89,7 @@ theorem minPowerCost_lower {C ε : ℝ} (hC : 1 < C) (he : 0 < ε) :
   linarith only [h,h',minPrimeCost_le hC (sq_nonneg t) hu']
 
 theorem minPowerCost_upper {C ε : ℝ} (hC : 1 < C) (he : 0 < ε) :
-    ∀ᶠ t : ℝ in atTop, minPrimeCost C (t^2) + ε*t ≤ (C-1)*t^2 →
+    ∀ᶠ t : ℝ in atTop,
       minPowerCost C (t^2) ≤ minPrimeCost C (t^2) + (√C-1+3*ε)*t := by
   have hs : 1 < √C := lt_sqrt_of_sq_lt (by simpa using hC)
   let a := √C-1+ε
@@ -103,10 +103,9 @@ theorem minPowerCost_upper {C ε : ℝ} (hC : 1 < C) (he : 0 < ε) :
     (gt_mem_nhds (show √C-1 < a by unfold a; linarith))).exists_forall_of_atTop
   have hpow := tendsto_pow_atTop (α := ℝ) (by decide : 2 ≠ 0)
   filter_upwards [eventually_gt_atTop 0,hpow.eventually (eventually_ge_atTop M),
-    hpow.eventually (intervalPrimeCost_window hC hw')] with t ht hMt hwin
-  intro h
+    near_cost_window hC hw' ε] with t ht hMt hwin
   obtain ⟨u,hu,hmu⟩ := intervalPrimeCost_near (C := C) (Y := t^2) (mul_pos he ht)
-  have hhi : u+1 ≤ w^2*t^2 := hwin u hu (hmu.le.trans h)
+  have hhi : u+1 ≤ w^2*t^2 := hwin u hu hmu.le
   have hu₀ : 0 < u := (by positivity : 0 < t^2).trans_le hu
   have hst : √u ≤ w*t := sqrt_le_iff.mpr ⟨by positivity,by rw [mul_pow]; linarith⟩
   have hdiff := (div_lt_iff₀ (sqrt_pos.mpr hu₀)).mp (hM u (hMt.trans hu))
