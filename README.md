@@ -1,8 +1,8 @@
 # Goldbach
 
-[한국어](README.ko.md) · [Working papers](papers/README.md) · [Lean statements](Goldbach/Statements.lean) · [Verification](verification/README.md) · [Examples](experiments/README.md)
+[한국어](README.ko.md) · [Working papers](papers/README.md) · [Lean statements](Goldbach/Statements.lean) · [Critical counts](Goldbach/CriticalStatements.lean) · [Verification](verification/README.md) · [Examples](experiments/README.md)
 
-**The binary Goldbach conjecture remains open.** We study what can be learned about pairs of primes from divisor sums, and which information these sums lose. The main formal results concern recovery of coefficients and the cost of approximating primes. The analytic arguments are available as working papers for review.
+**The binary Goldbach conjecture remains open.** We study what can be learned about pairs of primes from divisor sums, and which information these sums lose. The formal results concern recovery of coefficients, counts of zero columns and the cost of approximating primes. The analytic arguments are available as working papers for review.
 
 ## Recovering a coefficient from large integers
 
@@ -30,6 +30,24 @@ The same question makes sense for coefficients in any abelian group. Does the wh
 The exact boundary for full recovery remains open. For example, at $X=10$, $C=2$, $D=5$ every column is nonzero, yet the columns for $3$ and $5$ coincide. Both occur only in row $15$.
 
 The [finite examples](experiments/rank/README.md) build integer combinations and check their product with $M$. They also exhibit failures for small $X$.
+
+## What happens at the boundary?
+
+[Zero columns of divisibility matrices and the zeros of zeta](papers/critical-columns.pdf) studies $D=X/Y$. Write $N$ for the number of columns that vanish on every row and $\psi(x)=\sum_{p^j\le x}\log p$ over prime powers. Uniformly for $0<X\le\exp((C-1)Y)$ as $Y$ grows, [Lean proves](Goldbach/CriticalCount.lean)
+
+$$
+\log(1+N)=\left(\log X-\inf_{u\ge Y}\{\psi(Cu)-\psi(u)\}-\sqrt Y\right)_+ +o(\sqrt Y).
+$$
+
+A separate upper bound detects exact absence. The subtraction of $\sqrt Y$ accounts for the cost of blocking products of two primes after including prime powers in $\psi$.
+
+**An integer test.** Set $C=2$, $m=n^2$, $Y=m$ and $X=\lfloor(m+1)^{m^2}/m^{m^2}\rfloor$. The paper relates the Riemann hypothesis (RH) to the following condition on the resulting count $N_n$.
+
+> For each integer $k\ge1$, at every sufficiently large index $n$ there is an integer $a\ge0$ with $1+N_n\le2^a$ and $a^k\le n^{k+1}$.
+
+The [formal statements](Goldbach/CriticalStatements.lean) and [proofs](Goldbach/CriticalBridges.lean) show that the condition implies Mathlib's `RiemannHypothesis`. It is equivalent to a family of bounds using only $X=2^{n^2}$ and $Y=\log X$. The converse from RH uses the classical prime number theorem error bound on paper. The project establishes neither RH nor the required growth condition. The oscillation and distribution theorems are also on paper.
+
+[Finite certificates](experiments/critical/README.md) show $N_{243}=N_{245}=0$, while $N_{244}\ge787{,}395$ and $N_{733}>2^{158}$. These last two bounds count explicit families of columns.
 
 ## What a short sum must pay for covering primes
 
@@ -63,6 +81,6 @@ lake env python3 -B tools/verify.py
 python3 -B tools/check_examples.py
 ```
 
-[Seven statements](Goldbach/Statements.lean) import only Mathlib. Two take the short-interval estimate as a hypothesis. The [proofs](Goldbach/Bridges.lean) connect them to the implementation. The [verification guide](verification/README.md) describes kernel replay, external checks, exact pins and the limits of the checks.
+[The first seven statements](Goldbach/Statements.lean) import only Mathlib. Two take the short-interval estimate as a hypothesis. The [proofs](Goldbach/Bridges.lean) connect them to the implementation. [Five additional statements](Goldbach/CriticalStatements.lean) address the boundary case. The [verification guide](verification/README.md) describes kernel replay, external checks, exact pins and the limits of the checks.
 
 OpenAI Codex assisted with proof search, literature review, writing, formalization and testing. This is an AI-assisted research release. Priority and independent expert review remain open. The [Korean research survey](docs/research.ko.md) compares recent results and public verification practices.

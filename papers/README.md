@@ -2,7 +2,7 @@
 
 [Project](../README.md) · [검토 안내](../README.ko.md) · [Verification by result](../verification/README.md) · [Finite examples](../experiments/README.md)
 
-For a short starting point, read **Prime gaps and the rank of a divisibility matrix**, Section 2, together with [the seven formal statements](../Goldbach/Statements.lean). For the original question about adding primes, start with **Composite colors**, Section 1, and **Missing sums**, Theorem 1.
+For the zero count at the critical cutoff see **Zero columns of divisibility matrices and the zeros of zeta**, Corollary 3, and its [arithmetic test](../Goldbach/CriticalStatements.lean). For recovery, read **Prime gaps and the rank of a divisibility matrix**, Section 2, together with [the seven formal statements](../Goldbach/Statements.lean). For the original question about adding primes, start with **Composite colors**, Section 1, and **Missing sums**, Theorem 1.
 
 These AI-assisted papers are open for review. A Lean reference below identifies a specific result or component. The wider analytic arguments have not been formally verified in full. No paper claims a proof of binary Goldbach.
 
@@ -14,20 +14,24 @@ Throughout this group, the observation set consists of odd squarefree integers. 
 
 Theorem 3 gives a finite test for integer left inversion on $(X,\rho X]$. A product of prime ratios measures how much space is needed to replace large prime factors. Theorem 1 uses a theorem on almost all short intervals to reach $D\le X/(\log X)^{20/19+\varepsilon}$. Theorem 2 counts zero columns. Section 5 of revision 2 explains which results are formalized. [Lean](../Goldbach/PowerInverse.lean) proves full recovery at each fixed power $0<\gamma<1$ for fixed $\rho>1$, [a first-order zero-column count](../Goldbach/Bridges.lean) and [recovery after deleting at most $D/(X/D)^A$ columns](../Goldbach/GapTail.lean) for arbitrary fixed $A>0$ and sufficiently large $X/D$. Both conclusions of Theorem 1 follow in Lean from [one stated hypothesis](../Goldbach/Statements.lean) supplied on paper by Jia. The [executable examples](../experiments/rank/README.md) check actual integer inverses.
 
-### 2. [Exact divisor sums on a dyadic interval](exact-covers.pdf) · [TeX](exact-covers.tex)
+### 2. [Zero columns of divisibility matrices and the zeros of zeta](critical-columns.pdf) · [TeX](critical-columns.tex)
+
+Theorem 1 gives the square-root correction to the least cost over future multiplier intervals. Theorem 2 relates samples at $X=2^{n^2}$ to one-sided Chebyshev bounds. Corollary 3 uses only integers. [Lean verifies](../Goldbach/CriticalBridges.lean) the count, two equivalences of growth tests, and the implications to RH. The converse from RH and Theorems 4 and 5 on extremes, cumulative growth and limiting distributions are proved on paper. [Finite checks](../experiments/critical/README.md) give exact emptiness at $243$ and $245$, with at least $787{,}395$ zero columns at $244$ in the integer test.
+
+### 3. [Exact divisor sums on a dyadic interval](exact-covers.pdf) · [TeX](exact-covers.tex)
 
 Consider a sum with values in $[0,1]$, equal to one at primes and taking at most $h$ distinct values for fixed $h\ge2$. If $D=X^\alpha$ and $h\alpha<1$, its least normalized mass on products of two distinct primes is
 $\log L-\log\log L-\log\sigma+o(1)$, where $L=\log X$ and $\sigma$ is the degree versus sensitivity exponent for Boolean functions. The value of $\sigma$ remains open. [Lean](../Goldbach/Recovery.lean) verifies Theorem 2 and [extension of the range constraint](../Goldbach/Alphabet.lean).
 
-### 3. [The cost of bounded divisor sums that equal one on primes](divisor-cost.pdf) · [TeX](divisor-cost.tex)
+### 4. [The cost of bounded divisor sums that equal one on primes](divisor-cost.pdf) · [TeX](divisor-cost.tex)
 
 For a weight $0\le F\le1$ equal to one at primes and approximated by one divisor sum of length $X^\alpha$ with normalized absolute error tending to zero, Theorem 1 gives the lower bound $\max(2/\alpha,1/(7\alpha^2))$ on limiting inferior normalized mass. Exact examples attain the order $\alpha^{-2}$. With a fixed number of levels even the mass on semiprimes diverges. [Theorem 2 in Lean](../Goldbach/Levels.lean) includes a uniform version for moving real levels. [Finite checks](../experiments/constants/README.md) test constants used in Section 3.
 
-### 4. [Polynomials taking few values on consecutive integers](few-values.pdf) · [TeX](few-values.tex)
+### 5. [Polynomials taking few values on consecutive integers](few-values.pdf) · [TeX](few-values.tex)
 
 For a nonconstant real polynomial with at most $h$ values on $\{0,\ldots,n\}$, the degree is at least $n-(1+o(1))h\log h\,n/\log n$ when $h\log h=o(\log n)$. The locations of the values are unrestricted. The [formal lemma](../Goldbach/GridRigidity.lean) treats a fixed finite set. A [finite calculation](../experiments/grid-profile/README.md) illustrates how the locations affect the threshold.
 
-### 5. [Divisor sums at the critical length and beyond](critical-range.pdf) · [TeX](critical-range.tex)
+### 6. [Divisor sums at the critical length and beyond](critical-range.pdf) · [TeX](critical-range.tex)
 
 For fixed $h\ge3$ at $h\alpha=1$ the exact minimum of the normalized semiprime mass is bounded between $\log L-\log\log L-\log(1+\sigma)+o(1)$ and $\log L-\log\log L-\log\sigma+o(1)$. The paper studies error budgets and the part of the mass saved above a fixed power. For sums of length $X$ a coefficient estimate reaches indices $d\le 2X/3$ whose prime factors all exceed $C(L/\log L)^{40/19}$. Without a restriction on prime factors, zero columns already occur below $2X/3$ by paper 1.
 
@@ -42,23 +46,23 @@ $$
 
 This identity gives a lower bound for the prime-pair count with logarithmic weights. The sign of the lower bound is crucial.
 
-### 6. [Composite colors for the binary Goldbach correlation](composite-colors.pdf) · [TeX](composite-colors.tex)
+### 7. [Composite colors for the binary Goldbach correlation](composite-colors.pdf) · [TeX](composite-colors.tex)
 
 Disjoint classes of squarefree composites give a signed correlation that reproduces the prime correlation up to errors smaller than any fixed negative power of $\log N$ times $N$. This includes an unweighted version. [Lean](../Goldbach/Colors.lean) checks the transfer under explicit estimates. The [rounding calculation](../experiments/rounding/README.md) illustrates the paper's deterministic selection on small blocks.
 
-### 7. [Prime distribution tests and missing even sums](missing-sums.pdf) · [TeX](missing-sums.tex)
+### 8. [Prime distribution tests and missing even sums](missing-sums.pdf) · [TeX](missing-sums.tex)
 
 A family of disjoint sets of odd squarefree composites satisfies the stated distribution and reflection estimates. Its distinguished set $\mathcal P$ has a sumset missing every sufficiently large member of the sequence $2^{3^j}$. The reflected weights in Theorem 1, part 4, are $D_i,D,T$. The weight $P$ of the distinguished set is among the inputs on the other side. [The finite coupling](../Goldbach/Coupling.lean) preserves the marginals while suppressing one joint outcome. The global construction is a paper proof.
 
-### 8. [Two short divisor sums on a fixed additive reflection](paired-cost.pdf) · [TeX](paired-cost.tex)
+### 9. [Two short divisor sums on a fixed additive reflection](paired-cost.pdf) · [TeX](paired-cost.tex)
 
-Papers 8–10 take $J=N-I$, with interval length at least $N/(\log N)^D$ for fixed $D>0$. On each side a single list of coefficients defines an exact divisor sum, supported after restriction to odd squarefree inputs and equal to one on odd primes in that interval. The lists may depend on $N,I$ and have lengths at most $N^a,N^b$ for fixed $0<a,b<1/2$. Each sum is multiplied by the logarithm. In paper 8 both sums take values in $[0,1]$ before multiplication. The three-term lower bound is then negative for all sufficiently large even $N$. The [formal criterion](../Goldbach/Threshold.lean) spells out the margin a more general pair of majorants would need.
+Papers 9–11 take $J=N-I$, with interval length at least $N/(\log N)^D$ for fixed $D>0$. On each side a single list of coefficients defines an exact divisor sum, supported after restriction to odd squarefree inputs and equal to one on odd primes in that interval. The lists may depend on $N,I$ and have lengths at most $N^a,N^b$ for fixed $0<a,b<1/2$. Each sum is multiplied by the logarithm. In paper 9 both sums take values in $[0,1]$ before multiplication. The three-term lower bound is then negative for all sufficiently large even $N$. The [formal criterion](../Goldbach/Threshold.lean) spells out the margin a more general pair of majorants would need.
 
-### 9. [The optimal three-term bound from two nonnegative divisor sums](extremal-pairs.pdf) · [TeX](extremal-pairs.tex)
+### 10. [The optimal three-term bound from two nonnegative divisor sums](extremal-pairs.pdf) · [TeX](extremal-pairs.tex)
 
 Removing the upper cap of one changes the optimization problem. The central case requires both $\liminf\log(\inf I)/\log N\ge a/3$ and $\liminf\log(\inf J)/\log N\ge b/3$. Then the optimal lower bound divided by the interval length times the singular series is $2/a+2/b-4/(ab)+o(1)$. On the full interval the leading term in the same normalization is $-4(\log\log N)^2/(ab)$. The [joint local mean](../Goldbach/JointMean.lean) is checked for finite prime sets. The extremal estimates are paper proofs.
 
-### 10. [Bounds for divisor sums at intermediate endpoints](endpoint-bounds.pdf) · [TeX](endpoint-bounds.tex)
+### 11. [Bounds for divisor sums at intermediate endpoints](endpoint-bounds.pdf) · [TeX](endpoint-bounds.tex)
 
 If the first endpoint is $N^{\delta+o(1)}$ with $0<\delta<a/3$, the paper bounds the cost from both sides. Each of $I,J$ must separately have a central, intermediate or small endpoint, with its own exponent. For a small endpoint $\log(\inf I)=o(\log N)$ or the corresponding condition on $J$. The gap between the two first-side cost coefficients is less than $0.108/a$. The construction and the obstruction use different tests of the prime factors. The exact optimum in this range remains open.
 

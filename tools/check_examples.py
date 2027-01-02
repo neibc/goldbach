@@ -9,6 +9,7 @@ CASES = (
     "rank/inverse",
     "rank/rank",
     "rank/obstructions",
+    "critical/columns",
     "constants/bounds",
     "rounding/rounding",
     "grid-profile/profiles",

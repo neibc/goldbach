@@ -9,3 +9,4 @@ public import Goldbach.Indicator
 public import Goldbach.JointMean
 public import Goldbach.Levels
 public import Goldbach.Threshold
+public import Goldbach.CriticalBridges

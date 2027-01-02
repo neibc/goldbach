@@ -2,7 +2,7 @@
 
 [English](README.md) · [원고와 소스](papers/README.md) · [선행 연구와 최근 AI 증명 사례](docs/research.ko.md) · [Lean 검증 기록](verification/README.md) · [유한 실험](experiments/README.md)
 
-**강한 골드바흐 추측은 여전히 미해결이다.** 이 프로젝트는 짝수 $N$을 고정하고 소수 $p$와 그 반사상 $N-p$가 동시에 소수일 조건을 연구한다. 현재 Lean으로 검증한 주요 성과는 약수합의 계수 복원과 소수를 덮는 함수의 비용에 관한 정리다.
+**강한 골드바흐 추측은 여전히 미해결이다.** 이 프로젝트는 짝수 $N$을 고정하고 소수 $p$와 그 반사상 $N-p$가 동시에 소수일 조건을 연구한다. 현재 Lean으로 검증한 주요 성과는 약수합의 계수 복원, 모든 성분이 0인 열의 개수, 소수를 덮는 함수의 비용에 관한 정리다.
 
 ## 큰 수에서 읽은 합으로 작은 계수를 찾을 수 있을까
 
@@ -29,6 +29,26 @@ $$
 * **모든 성분이 0인 열**에서는 계수를 알아낼 수 없다. $D=X/(c\log X)$이고 $c>0$이 고정돼 있을 때 $\nu=1-c(C-1)$라 쓰자. $\nu>0$이면 이런 열은 $X^{\nu+o(1)}$개다. $\nu<0$이면 충분히 큰 $X$에서 하나도 없다. $\nu=0$에서는 임의의 고정된 $\beta>0$에 대해 결국 $X^\beta$개 미만이라는 상한을 얻었다. [Lean 검증](Goldbach/Bridges.lean)은 여기까지다. 더 정밀한 추정은 원고 정리 2에 있다.
 
 0인 열이 없어도 복원이 실패할 수 있다. $X=10$, $C=2$, $D=5$에서 3과 5의 열은 둘 다 15에서만 1이므로 구별할 수 없다. [검산 코드](experiments/rank/README.md)로 작은 예들을 확인할 수 있다. 전체 계수 복원의 정확한 경계는 열려 있다.
+
+## 빈 열의 개수와 제타함수 영점은 어떻게 이어질까
+
+[임계 구간 원고](papers/critical-columns.pdf)는 모든 성분이 0인 열을 빈 열이라고 부르고 개수를 $N$이라 쓴다. $X=16$, $C=2$, $Y=\log 16$일 때 5의 홀수 배수 중 $(16,32]$에 들어가는 수는 25뿐이다. 25는 제곱인수를 가지므로 행에서 제외된다. 결국 5에 해당하는 열은 비어 있다.
+
+$Y=X/D$, $\psi(x)=\sum_{p^j\le x}\log p$로 두자. 합은 소수의 거듭제곱에 걸친다. $C>1$을 고정하고 $Y$가 무한히 커질 때 $0<X\le\exp((C-1)Y)$에서 [다음 식을 Lean으로 증명했다](Goldbach/CriticalCount.lean).
+
+$$
+\log(1+N)=\left(\log X-\inf_{u\ge Y}\{\psi(Cu)-\psi(u)\}-\sqrt Y\right)_+ +o(\sqrt Y).
+$$
+
+여기서 $(z)_+=\max(z,0)$이다. 서로 다른 소수 두 개를 곱한 배수까지 막는 비용 중 $\psi$에 반영되지 않은 부분이 $\sqrt Y$이다. $N=0$을 판정할 때는 별도로 증명한 지수 상계를 쓴다.
+
+**자연수로 쓴 판정 조건**에서 $C=2$, $m=n^2$, $Y=m$, $X=\lfloor(m+1)^{m^2}/m^{m^2}\rfloor$로 정하고, 이때의 빈 열 수를 $N_n$이라 쓴다.
+
+> 정수 $k\ge1$을 하나 고정할 때마다 충분히 큰 모든 $n$에서 $1+N_n\le2^a$와 $a^k\le n^{k+1}$을 동시에 만족하는 정수 $a\ge0$가 존재한다.
+
+[Lean 명제](Goldbach/CriticalStatements.lean)와 [증명](Goldbach/CriticalBridges.lean)에서 이 조건이 성립하면 Mathlib의 `RiemannHypothesis`가 따라온다는 사실을 확인했다. $X=2^{n^2}$, $Y=\log X$에서의 성장률 상계들과 위 조건이 동치라는 점도 증명했다. 리만 가설에서 위 조건으로 가는 역방향은 고전적인 소수정리 오차 추정을 쓰는 지필 증명이다. 이 연구로 리만 가설 자체나 판정 조건의 성립이 증명되지는 않았다.
+
+[정수 검산 자료](experiments/critical/README.md)에 따르면 $N_{243}=N_{245}=0$, $N_{244}\ge787{,}395$, $N_{733}>2^{158}$이다. 뒤의 두 값은 하한이다. 무한히 많은 표본에 관한 진동과 분포는 별도의 지필 논증을 사용한다.
 
 ## 짧은 약수합으로 소수를 얼마나 가려낼 수 있을까
 
@@ -58,6 +78,6 @@ lake env python3 -B tools/verify.py
 python3 -B tools/check_examples.py
 ```
 
-[일곱 명제](Goldbach/Statements.lean)는 Mathlib만 가져온다. 이 중 두 명제가 짧은 구간 추정을 가정한다. [연결 증명](Goldbach/Bridges.lean)에서 각각의 명제를 증명한다. [검증 안내](verification/README.md)에 도구 버전, 외부 검사기 실행법, 지필 증명으로 남은 범위를 기록했다.
+[기존 일곱 명제](Goldbach/Statements.lean)는 Mathlib만 가져온다. 이 중 두 명제가 짧은 구간 추정을 가정한다. [연결 증명](Goldbach/Bridges.lean)에서 각각의 명제를 증명한다. [추가 다섯 명제](Goldbach/CriticalStatements.lean)도 Mathlib만 가져온다. [검증 안내](verification/README.md)에 도구 버전, 외부 검사기 실행법, 지필 증명으로 남은 범위를 기록했다.
 
 OpenAI Codex가 증명 탐색, 선행 연구 조사, 원고 작성, 형식화와 검산에 참여했다. 현재 공개물은 검토용 초안이다. 기존 문헌 대비 최초성과 독립적인 전문가 심사는 아직 확인되지 않았다.

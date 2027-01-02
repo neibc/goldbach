@@ -22,6 +22,22 @@ For every $\delta>0$, `shortIntervalInput` asks for some $1/20<\theta<1/20+\delt
 
 In both removal results the columns in the exceptional set are deleted from the matrix. The same set works for every coefficient. The ambient vector may be viewed as having zeros in those positions.
 
+### Five critical-column statements
+
+[CriticalStatements.lean](../Goldbach/CriticalStatements.lean) also imports Mathlib alone. [CriticalBridges.lean](../Goldbach/CriticalBridges.lean) proves the following five statements.
+
+| Statement | Proof | Interpretation |
+|---|---|---|
+| `criticalLawStatement` | `critical_law_verified` | Square-root precision of the log count, exponential upper bound and strict emptiness test |
+| `sparseDeficitStatement` | `sparse_deficit_verified` | Both directions between each sampled power bound and a lower bound on Chebyshev increments |
+| `sparseRHStatement` | `sparse_RH_verified` | The full family of sparse bounds at any fixed ratio greater than one implies RH |
+| `arithmeticEquivalenceStatement` | `arithmetic_equivalence_verified` | The integer test is equivalent to that family at ratio two |
+| `arithmeticRHStatement` | `arithmetic_RH_verified` | The integer test implies RH |
+
+**Read the arrows in the definitions.** In the last proof, `arithmeticTest` is a hypothesis. The conclusion is Mathlib's `RiemannHypothesis`. No proof of the hypothesis is supplied. The [paper](../papers/critical-columns.pdf) uses a classical estimate to prove the converse from RH. The [finite computations](../experiments/critical/README.md), the mean-square estimate over moving endpoints, oscillations and limiting distributions are outside these Lean statements.
+
+The [count proof](../Goldbach/CriticalCount.lean) combines a [cofactor sieve](../Goldbach/CriticalLower.lean) with [forced products](../Goldbach/CriticalUpper.lean) and a [prime-power correction](../Goldbach/PrimePowers.lean). A [sampling result](../Goldbach/LatticeCost.lean) and [iteration](../Goldbach/ChebyshevLower.lean) yield a one-sided bound on $\psi$. The [zero exclusion](../Goldbach/ZeroFree.lean) uses a [disc comparison](../Goldbach/LandauDisc.lean), [positivity on the real ray](../Goldbach/PositiveMellin.lean) and the [Mellin integral](../Goldbach/ChebyshevWeight.lean).
+
 ### How the proofs relate to the papers
 
 | Result | Checked conclusion | Limits |
@@ -29,7 +45,7 @@ In both removal results the columns in the exceptional set are deleted from the 
 | [Integer recovery](../Goldbach/IntegerInverse.lean) and [power cutoffs](../Goldbach/PowerInverse.lean) | `integer_inverse_selected` works on a subfamily passing the [finite test](../Goldbach/GapRecovery.lean). The proof works in a quotient by the integer span of rows. `integer_inverse_at_power` uses the prime number theorem for every fixed power below one and above zero. | The triangular coefficient bound is on paper. |
 | [Near-linear cutoff](../Goldbach/LogRecovery.lean) | [Dyadic exceptional sets](../Goldbach/ShortExceptions.lean) give a bound on the sum of $\log(p^+/p)$ over [large prime gaps](../Goldbach/PrimeGaps.lean). With the stated input this gives recovery up to $X/(\log X)^{20/19+\varepsilon}$. | The proof takes the forward short-interval estimate as a hypothesis. |
 | [Removing columns](../Goldbach/GapTail.lean) | The [finite exponential moment](../Goldbach/PrimeMoment.lean) gives at most $D/Y^A$ deletions for any fixed $A>0$ and sufficiently large $Y=X/D$. With the stated input the bound is $D\exp(-Y^{19/20-\varepsilon}\log Y)$. | The intermediate estimate for a fixed $\theta$ uses $(\log C)/32$ in place of $(\log C)/16$. Both give the stated conclusion of Theorem 1. |
-| [Zero columns](../Goldbach/ZeroColumns.lean) | With $D=X/(c\log X)$, [upper](../Goldbach/ZeroUpper.lean) and [lower](../Goldbach/ZeroLower.lean) bounds compare the count to $X^\beta$ on either side of the exponent $1-c(C-1)$. | The square-root term in Theorem 2 is a paper argument. No sharp cutoff for full rank is claimed. |
+| [Zero columns](../Goldbach/ZeroColumns.lean) | With $D=X/(c\log X)$, [upper](../Goldbach/ZeroUpper.lean) and [lower](../Goldbach/ZeroLower.lean) bounds compare the count to $X^\beta$ on either side of the exponent $1-c(C-1)$. | The sharper error saving powers of the logarithm in [Theorem 2](../papers/prime-gaps-rank.pdf) remains on paper. The separate Lean law above gives error $o(\sqrt Y)$ when $\log X\le(C-1)Y$. No sharp cutoff for full rank is claimed. |
 | [Recovery](../Goldbach/Recovery.lean) | `divisor_recovery` for every fixed exponent strictly between zero and one. `divisor_recovery_finite` takes an explicit supply of primes. | The bound close to the linear cutoff using Baker, Harman and Pintz is a paper proof. |
 | [Extension](../Goldbach/Alphabet.lean) | `finite_range_extension_all` extends membership in a finite set of values to every positive integer. | Includes a support condition on the coefficients and the strict length restriction. |
 | [Finite levels](../Goldbach/Levels.lean) | `finite_level_gap` and `finite_level_divergence` handle levels that may vary with the interval. | They give no numerical onset. The sharper asymptotic minimum is a paper result. |
@@ -67,12 +83,12 @@ cmp fresh.json verification/audit.json
 
 | Check | Recorded result |
 |---|---|
-| Source rebuild | 52 local modules plus the import root |
-| `#print axioms` | 456 theorems, 152 definitions and 4 structures. The union of dependencies is `propext`, `Classical.choice` and `Quot.sound`. |
+| Source rebuild | 76 local modules plus the import root |
+| `#print axioms` | 585 theorems, 188 definitions and 4 structures. The union of dependencies is `propext`, `Classical.choice` and `Quot.sound`. |
 | `leanchecker --fresh` | Passed replay using Lean's kernel |
-| `leanexport` | 577,885,495 bytes, including dependencies of the 612 named declarations |
-| Nanoda | 74,909 declarations checked |
-| Con-ron and Con-leche | 72,310 declarations accepted by each in verified mode |
+| `leanexport` | 594,396,944 bytes, including dependencies of the 777 named declarations |
+| Nanoda | 76,107 declarations checked |
+| Con-ron and Con-leche | 73,496 declarations accepted by each in verified mode |
 | `leanchecker --from-export` | Lean's default kernel accepted the export |
 
 The export tools count dependencies and generated declarations differently. Both Con-ron and Con-leche report reconstructing a block of 30 generated records for `Lean.Syntax`. The checkers share parts of their design. These numbers count neither new mathematical results nor independent reviewers. The replay checks proof terms for the statements actually given. Relevance to the papers, originality and the unformalized arguments require mathematical review.

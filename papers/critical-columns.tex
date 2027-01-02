@@ -1,0 +1,1122 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in,top=.94in,bottom=1.04in,headheight=15pt,headsep=19pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[unicode,pdfencoding=auto]{hyperref}
+\definecolor{ink}{HTML}{163856}
+\definecolor{ocean}{HTML}{05655F}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ocean,urlcolor=ocean,
+  pdftitle={Zero columns of divisibility matrices and the zeros of zeta},
+  pdfauthor={neibc},pdfsubject={Working paper in analytic number theory}}
+\makeatletter
+\def\ps@research{\let\@oddfoot\@empty\let\@evenfoot\@empty
+  \def\@oddhead{\small\color{ink}\sffamily Goldbach\enspace/\enspace Research note\hfill
+  \normalfont\small\textit{Zero columns and zeta}\qquad\thepage}\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{research}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Th}{\Theta}
+\newcommand{\M}{\mathcal M}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\lh}{\log_3}
+\newcommand{\repo}[2]{\href{https://github.com/neibc/goldbach/blob/main/Goldbach/#1.lean}{\texttt{#2}}}
+\setlength{\parskip}{2.5pt plus 1pt minus 1pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.7em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{ocean}\sffamily\bfseries WORKING PAPER \enspace/\enspace REVISION 1 \hfill 2 JANUARY 2027}
+\par\smallskip\noindent{\color{ink}\rule{\linewidth}{1.3pt}}
+\begin{flushleft}
+{\fontsize{24}{28}\selectfont\bfseries\color{ink}
+Zero columns of divisibility matrices\\[3pt] and the zeros of zeta\par}
+\medskip
+{\large\href{https://github.com/neibc/goldbach}{neibc}}\quad
+{\small AI-assisted research draft \enspace$\cdot$\enspace Partial Lean 4 verification}
+\end{flushleft}
+
+\begin{abstract}
+Which odd squarefree divisors have no odd squarefree multiple in
+$(X,rX]$? At the cutoff $(r-1)X/\log X$, the logarithm of their count,
+regularized at zero, measures a negative fluctuation of the least
+future increment of the Chebyshev function. We prove a square-root
+correction and relate the growth exponent to the supremum of the
+real parts of zeta zeros. Samples $X=2^m$ with $m=n^2$ suffice. An equivalent
+test for the Riemann hypothesis uses only natural numbers. We also
+obtain infinitely many empty samples and infinitely many large counts.
+On the Riemann hypothesis both behaviors have positive lower density,
+and normalized partial sums have a nonconstant almost periodic main
+term. The count estimate and the implication from the two growth
+tests to the Riemann hypothesis have Lean proofs. The converse and
+the oscillation and distribution arguments are given on paper.
+\end{abstract}
+
+\section{What the matrix records}\label{sec:intro}
+
+Fix $r>1$ and write $d=r-1$. For $X,Y>0$ take the rectangular
+matrix with entries $\mathbf 1_{a\mid m}$, with odd squarefree
+$m\in(X,rX]$ and odd squarefree $a\in[1,X/Y]$. Put
+\[
+ N(X,Y)=\#\{\text{columns that vanish identically}\},\qquad
+ B(X,Y)=\log(1+N(X,Y)).
+\]
+All logarithms are natural. At $X=16,r=2,Y=\log 16$, the column
+$a=5$ vanishes. Its only odd multiple in the interval is $25$.
+Zero columns prevent recovery of their coefficients from the rows
+of a divisor sum. Other obstructions are possible even when $N=0$.
+The matrix arose in a study of prime weights \cite{rank}. The results
+here concern divisibility and do not give representations of even
+integers as sums of primes.
+
+Write $\psi(x)=\sum_{p^j\le x}\log p$ over primes $p$ and integers
+$j\ge1$. Introduce the increment and its lower envelope
+\begin{equation}\label{eq:UH}
+ Q(u)=\psi(ru)-\psi(u),\qquad H(u)=Q(u)-du,\qquad
+ U(Y)=\inf_{u\ge Y} Q(u)-dY .
+\end{equation}
+In particular $U(Y)\le H(Y)$, and $U(Y)+dY$ is nondecreasing.
+The order of the infimum and the subtraction matters. We use
+$v_+=\max(v,0)$ and $v_-=(-v)_+$.
+
+\begin{theorem}[Counting at square-root precision]\label{th:count}
+As $Y\to\infty$, uniformly for $0<X\le \exp(dY)$, write
+$w=\log X-dY-U(Y)-\sqrt Y$. Then
+\begin{align}
+ |B(X,Y)-w_+|&=o_r(\sqrt Y), \label{eq:B}\\
+ N(X,Y)&\le \exp\{w+o_r(\sqrt Y)\}.\label{eq:N}
+\end{align}
+In particular, for fixed $\eps>0$ and sufficiently large $Y$,
+$w<-\eps\sqrt Y$ implies $N(X,Y)=0$.
+\end{theorem}
+
+The second estimate is essential. A logarithm of order $o(\sqrt Y)$
+can still conceal many columns. The correction in $w$ has coefficient
+one because the cost of blocking products of two primes is
+$\sqrt{rY}+o(\sqrt Y)$, while passing from primes to prime powers
+already accounts for $(\sqrt r-1)\sqrt Y+o(\sqrt Y)$.
+
+\begin{theorem}[Sampling]\label{th:sampling}
+Let $1/2\le b<1$. Suppose $Y_n\to\infty$ and for every sufficiently
+large $x$ some $Y_n$ lies in $[x-Ax^b,x]$, with $A$ fixed. Take
+$X_n>0$ with $0\le dY_n-\log X_n=O(1)$ eventually. Then
+\begin{equation}\label{eq:equiv}
+  B(X_n,Y_n)=O(Y_n^b)
+  \quad\Longleftrightarrow\quad
+  Q(x)\ge dx-O(x^b)\quad (x\to\infty).
+\end{equation}
+Either estimate implies that every nontrivial zero $\rho$ of
+$\zeta$ satisfies $\Re\rho\le b$. In particular, for any fixed
+$r>1$, each of $X_n=2^n$ and $X_n=2^{n^2}$ with
+$Y_n=(\log X_n)/d$ gives the criterion
+\[
+ \mathrm{RH}\quad\Longleftrightarrow\quad
+ \forall\, b\in(1/2,1),\quad B(X_n,Y_n)=O_{r,b}(Y_n^b).
+\]
+\end{theorem}
+
+\begin{corollary}[An integer test]\label{cor:integer}
+Take $r=2$. For each positive integer $n$ set
+\begin{equation}\label{eq:integer}
+ m=n^2,\qquad X=\left\lfloor\frac{(m+1)^{m^2}}{m^{m^2}}\right\rfloor,
+ \qquad N_n=N(X,m).
+\end{equation}
+The Riemann hypothesis is equivalent to the following assertion.
+For every integer $k\ge1$ and all sufficiently large integers $n$
+depending on $k$, there exists an integer $a\ge0$ such that
+\[
+             1+N_n\le 2^a,\qquad a^k\le n^{k+1}.
+\]
+The cutoff is the integer quotient $\lfloor X/m\rfloor$.
+\end{corollary}
+
+
+\subsection*{Growth and oscillation}
+
+Write $\rho=\beta+i\gamma$ for nontrivial zeros of the Riemann zeta
+function, counted with multiplicity, and set
+$\Th=\sup_\rho\beta\in[1/2,1]$. Use $\lh Y=\log\log\log Y$ for
+sufficiently large $Y$. Our more detailed assertions concern
+\begin{equation}\label{eq:grid}
+ Y_n=\lambda n^\alpha,\qquad \lambda>0,\quad 1\le\alpha\le2,
+ \qquad 0\le dY_n-\log X_n=O(1)
+\end{equation}
+eventually, and $X_n>0$ throughout. Put $B_n=B(X_n,Y_n)$,
+$N_n=N(X_n,Y_n)$ and $S(K)=\sum_{n=1}^K B_n$.
+
+\begin{theorem}[Growth and extremes]\label{th:extreme}
+For every grid \eqref{eq:grid},
+\begin{align}
+ \limsup_{n\to\infty}\frac{\log(1+B_n)}{\log n}&=\alpha\Th,
+ &\limsup_{K\to\infty}\frac{\log(1+S(K))}{\log K}&=1+\alpha\Th.
+ \label{eq:expo}
+\end{align}
+Infinitely many $n$ have $N_n=0$, and
+\begin{equation}\label{eq:large}
+ \limsup_{n\to\infty}\frac{B_n}{\sqrt{Y_n}\,\lh Y_n}\ \ge\ \frac{\sqrt r}{2}.
+\end{equation}
+Each behavior occurs on arbitrarily long runs of consecutive
+indices, with any strictly smaller positive constant in
+\eqref{eq:large} on the large-count runs.
+Moreover,
+\begin{equation}\label{eq:criterion2}
+ \mathrm{RH}\quad\Longleftrightarrow\quad S(K)=O(K^{1+\alpha/2}).
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[On the critical line]\label{th:mean}
+Assume RH. For each fixed $L>0$ both $\{n:N_n=0\}$ and
+$\{n:B_n\ge L\sqrt{Y_n}\}$ have positive lower natural density.
+Neither set has a natural density. There exists a nonconstant continuous Bohr almost periodic function
+$G_\alpha$, bounded above and bounded away from zero, for which
+\begin{equation}\label{eq:mean}
+ \frac{S(K)}{K^{1+\alpha/2}}
+    =\sqrt\lambda\, G_\alpha(\log Y_K)+o(1).
+\end{equation}
+The cluster set is exactly
+$[\sqrt\lambda\inf G_\alpha,\sqrt\lambda\sup G_\alpha]$.
+Further, $B_n/\sqrt{Y_n}$ has a logarithmic limiting distribution
+with an atom at zero and unbounded support. This distribution depends
+only on $r$. The ordinary, equally weighted empirical measures do
+not converge weakly.
+\end{theorem}
+
+The proofs split according to $\Th=1/2$ and $\Th>1/2$.
+No external proof of RH, zero simplicity, or independence of zero
+ordinates is used. The estimates do not locate a first large sample.
+In particular, extrapolating from small counts can be misleading.
+
+\subsection*{Relation to earlier work}
+
+Redheffer's square matrix connects divisibility to the Mertens
+function via its determinant \cite{vaughan}. Lagarias gives an
+elementary criterion using the sum of divisors and harmonic numbers
+\cite{lagarias}. Our statistic counts individual missing columns
+after restricting the rows to an interval and requiring squarefreeness.
+It comes from the zero-column argument of \cite[Theorem~2]{rank},
+which gives a sharper logarithmic error for a cost written with
+primes. We give a direct proof at the precision required here using
+only the ordinary prime number theorem in the counting step.
+
+The link between bounds for $\psi$ and RH is classical. A one-sided
+version has already been the subject of a separate Lean formalization
+\cite{toupin}. The oscillation proof uses standard ideas from the
+explicit formula and simultaneous approximation. For the general
+use of almost periodicity in prime error distributions see
+\cite{ans}. The steps specific to the present problem are the passage
+through a future infimum, the square-root correction, and the
+sampling of a one-sided, truncated statistic. We make no priority
+claim for any of the classical criteria or tools.
+
+\section{Counting the missing columns}\label{sec:count}
+
+Write $\vartheta(v)=\sum_{p\le v}\log p$ and set
+\[
+ P(u)=\vartheta(ru)-\vartheta(u),\qquad M(Y)=\inf_{u\ge Y}P(u).
+\]
+Both $P(u)$ and $Q(u)$ are asymptotic to $du$ by the prime number
+theorem. Thus $M(Y)\sim dY$, and the same holds for $\inf_{u\ge Y}Q(u)$.
+Whenever $u\ge Y$ and $P(u)\le (d+o(1))Y$, one has $u/Y\to1$
+uniformly. This follows by applying $P(u)/u=d+o(1)$ on the whole
+tail $u\ge Y$. The assertion holds with $Q$ as well.
+
+\subsection{Products forced by the rows}
+
+Take a zero column $a$ and write $u=X/a\ge Y$. Every prime in
+$(u,ru]$ divides $a$. Otherwise $ap$ would be an odd squarefree
+row for large $Y$. This forces cost $P(u)\le\log a\le\log X\le dY$
+and hence $u\sim Y$. Products of two primes impose a second cost.
+
+Put $t=\sqrt Y$, $z=\sqrt r\,t$, and fix $1<q<\sqrt r$ and a
+positive integer $k$. For $0\le i<k$ form the two sets of primes in
+\[
+ (z/q^{i+2},z/q^{i+1}]\qquad\text{and}\qquad (zq^i,zq^{i+1}].
+\]
+All $2k$ sets are disjoint and lie below $u$ for large $Y$.
+Every product across a matched pair lies in $(rY/q^2,rY]$, hence in
+$(u,ru]$. If one prime on each side failed to divide $a$, multiplying
+$a$ by those two primes would give an allowed row. Consequently $a$
+contains all primes on at least one side of each pair.
+
+The smaller of the two sums of logarithms is
+$z(q^{-i-1}-q^{-i-2})+o(t)$ by the prime number theorem. In all,
+the selected sides force a further cost at least
+\[
+          z(q^{-1}-q^{-k-1})+o(t).
+\]
+Given $\eta>0$, first choose $q$ close enough to one and then $k$
+large enough that this exceeds $(\sqrt r-\eta)t$ eventually.
+The forced product is specified by $\lfloor u\rfloor$,
+$\lfloor ru\rfloor$, and $k$ binary choices. There are
+$O_r(Y^2)2^k$ specifications. For a product $D$ the number of
+multiples is at most $X/D$, with no additive rounding term. Summing
+and then letting $\eta$ decrease gives
+\begin{equation}\label{eq:upperprime}
+        N(X,Y)\le \exp\{\log X-M(Y)-\sqrt{rY}+o_r(t)\}.
+\end{equation}
+
+\subsection{Completing a forced product}
+
+Choose $u\ge Y$ with $P(u)\le M(Y)+1$, so $u\sim Y$. Fix $c>\sqrt r$,
+put $v=r(u+1)$, $z=ct$, and form the odd squarefree product
+\[
+           D=\prod_{2<p\le z}p\ \prod_{u<p\le v}p.
+\]
+For large $Y$ we have $z<u$ and $v\le z^2$. The addition of a
+fixed length $r$ at the upper endpoint costs $O_r(\log Y)$, so
+$\log D\le M(Y)+ct+o(t)$. Write $W=X/(Du)$. A squarefree integer
+\begin{equation}\label{eq:j}
+             j\in (Wu/(u+1),W]
+\end{equation}
+avoiding all primes $\le z$ and in $(u,v]$ yields an admissible
+column $Dj$ with $X/(Dj)\in[u,u+1)$. A row multiple would require
+an odd multiplier in $(u,v]$ coprime to $D$. A prime multiplier
+already divides $D$, and a composite multiplier has a prime factor
+at most $\sqrt v\le z$. Thus each such column vanishes.
+
+Here is a count with the necessary rounding control. Put
+$\delta=\prod_{p\le z}(1-1/p)$, $E=2^{\pi(z)}$, $L=W/(u+1)$.
+Inclusion and exclusion gives $\delta L+O(E)$ survivors of the
+small-prime restrictions in \eqref{eq:j}, with absolute error at
+most $E$. Among multiples of any integer $b$ coprime to the small
+primes the same calculation gives $\delta L/b$ with error at most
+$E$. Remove multiples of the primes in $(u,v]$ and of the squares
+$p^2$ for $z<p\le\sqrt W$. The sum of reciprocals of these bans is at
+most
+\[
+ \pi(v)/u+\sum_{m>z}m^{-2}=o(1).
+\]
+Their number is at most $v+\sqrt W$. Since $\delta\ge E^{-1}$,
+we have at least
+\begin{equation}\label{eq:sift}
+ \frac{W}{2(u+1)E}-(v+\sqrt W+1)E
+\end{equation}
+completions. The prime number theorem gives $\log E=o(t)$.
+
+Fix $\eps>0$. If $\log X-M(Y)-\sqrt r\,t\le\eps t$, the lower
+bound $B\ge\log X-M(Y)-(\sqrt r+\eps)t$ is automatic. Otherwise
+choose $c=\sqrt r+\eps/3$. Then $\log W\ge\eps t/2$ eventually,
+uniformly in the allowed $X$. The second term in \eqref{eq:sift}
+is $o(1)$ times the first, and the logarithm of the first is
+$\log W-o(t)$. This proves the stated lower bound for large $Y$.
+
+
+\subsection{Where the square root goes}
+
+The prime squares contribute $\vartheta(\sqrt u)\sim\sqrt u$ to
+$\psi(u)-\vartheta(u)$. Higher powers contribute at most
+$O(u^{1/3}\log^2 u)$ by counting bases and exponents. Hence
+\[
+ Q(u)-P(u)=(\sqrt r-1)\sqrt u+o_r(\sqrt u).
+\]
+The main coefficient is positive. For the lower bound on the
+infimum of $Q$, use $\sqrt u\ge\sqrt Y$ with any slightly smaller
+positive coefficient. For the upper bound take $P(u)\le M(Y)+1$,
+where $u\sim Y$. This gives
+\begin{equation}\label{eq:cost}
+     dY+U(Y)=M(Y)+(\sqrt r-1)\sqrt Y+o_r(\sqrt Y).
+\end{equation}
+Combining \eqref{eq:upperprime}, the lower bound just proved and
+$\log(1+e^z)\le z_++\log 2$ proves Theorem~\ref{th:count}.
+
+\begin{remark}
+The future infimum allows one to choose the multiplier interval
+after inspecting the primes. Replacing it by the increment at $Y$
+would require control on an entire family of shorter intervals.
+We will bound the resulting error in mean square.
+\end{remark}
+
+\section{The one-sided criterion}\label{sec:criterion}
+
+\subsection{From samples to a ray}
+
+Under Theorem~\ref{th:sampling}'s hypotheses,
+\eqref{eq:B} gives $-U(Y_n)\le B(X_n,Y_n)+O(\sqrt{Y_n})$.
+Choose $x-Ax^b\le Y_n\le x$. The selected indices necessarily tend
+to infinity, since the first finitely many sample points are bounded.
+If the sampled counts satisfy the bound, then
+\[
+ dx-Q(x)\le d(x-Y_n)-U(Y_n)\ll x^b.
+\]
+Conversely, suppose $du-Q(u)\le K u^b$ for all sufficiently
+large $u$, with $K\ge0$. For $Y\le u\le2Y$ this gives
+$Q(u)\ge dY-K(2Y)^b$. For $u>2Y$ the prime number theorem gives
+$Q(u)\ge du/2>dY$ eventually. Thus $U(Y)\ge-K(2Y)^b$ and
+\eqref{eq:B} proves the other direction of \eqref{eq:equiv}.
+
+Now let $E(x)=x-\psi(x)$. The interval deficit bound reads
+$E(rx)\le E(x)+Kx^b$. Choose $M>1$ with $M/r\ge1$ and $M/r$
+beyond the onset of this bound. Take $A\ge M$ with
+$A(r^b-1)\ge K$. Then $E(x)\le Ax^b$ on $(1,M]$ since $\psi\ge0$.
+Induction from $(1,Mr^j]$ to $(1,Mr^{j+1}]$, applying the bound
+at $x/r$ when $x>M$, proves
+\begin{equation}\label{eq:onesided}
+                   x-\psi(x)\le Ax^b\qquad(x>1).
+\end{equation}
+
+\subsection{A disc proof of the zero exclusion}
+
+Here is the one-sided argument used in the formal proof. It handles
+zeros of arbitrary multiplicity. Write $f(s)=(s-1)\zeta(s)$ with
+$f(1)=1$. On $\Re s>1$ partial summation gives
+\begin{align}
+ F(s)&=-\frac{f'(s)}{sf(s)}-\frac1s+\frac{A}{s-b}\notag\\
+     &=-\frac{\zeta'(s)}{s\zeta(s)}-\frac{1}{s-1}
+        +\frac{A}{s-b}
+       =\int_1^\infty(\psi(x)-x+Ax^b)x^{-s-1}\dd x .
+ \label{eq:mel}
+\end{align}
+The first expression is meromorphic on $\Re s>b$. There the residue
+at $z$ is $-m/z$, where $m$ is the order of $f$ at $z$, taken to be
+zero at a regular nonzero point. This follows by factoring
+$f(s)=(s-z)^m g(s)$ locally with $g(z)\ne0$.
+
+The weight in \eqref{eq:mel} is nonnegative. For real $c>1$ we
+have $(-1)^j F^{(j)}(c)\ge0$ for every $j$. Indeed, passing from
+$F(s)$ to $F(s)-F(s+h)$, $h>0$, multiplies the weight by
+$1-x^{-h}\ge0$. Induct on $j$, applying the preceding derivative
+inequality to this difference and dividing by $h$ before taking
+$h\downarrow0$. This proof only requires the integral identity on
+the real ray.
+
+Suppose $f(z)=0$ with $\Re z>b$. Choose real $c>1$ so large that
+$|z-c|<c-b$, as is seen by squaring. Take a closest zero $w$ of
+$f$ to $c$, and put $R=|w-c|$, $y=c-R>b$. Such a point exists by
+closedness and compactness in a bounded disc, and $R>0$. Taylor
+expansion gives
+\[
+ |F(c+v)|\le F(c-|v|)\qquad(|v|<R).
+\]
+Set $v=t(w-c)$, multiply by $1-t$, and let $t\uparrow1$. If $m$
+is the multiplicity at $w$ and $k$ the order at $y$, we obtain
+\[
+          0<\left|\frac{-m/w}{c-w}\right|
+                    \le \frac{-k/y}{R}\le0 .
+\]
+The contradiction also covers a possible real zero at $y$.
+Thus \eqref{eq:onesided} excludes all zeros with real part $>b$.
+
+If this holds for every $1/2<b<1$, reflection of each nontrivial
+zero by the functional equation gives RH. In the other direction
+we use the classical bound
+\begin{equation}\label{eq:vonkoch}
+           \psi(x)-x=O(x^\Th\log^2 x)\qquad(x\ge2).
+\end{equation}
+For completeness, apply the truncated von Mangoldt formula
+\cite[Theorem~8.2]{kedlaya} at height $T\asymp x$ avoiding ordinates
+of zeros. Its remainder is $O(\log^2 x)$, including the contribution
+of a nearby prime power. A half weight at a prime power changes
+our right-continuous $\psi$ by at most $(\log x)/2$. The number of zeros with $j\le\gamma<j+1$
+is $O(\log(2+|j|))$ by the Riemann--von Mangoldt formula
+\cite{hsw}. Summing $1/|\rho|$ up to this height gives $O(\log^2 x)$.
+This proves \eqref{eq:vonkoch}. Under RH we obtain
+$Q(x)=dx+O_r(\sqrt x\log^2 x)$, sufficient for every $b>1/2$.
+This completes Theorem~\ref{th:sampling} since the preceding gaps for the two grids are $O(\sqrt x)$.
+
+\subsection{Removing real parameters from the test}
+
+For $m\ge2$, put $V=(1+1/m)^{m^2}$. The inequalities
+$1-1/u\le\log u\le u-1$ at $u=1+1/m$ give
+$m-1\le\log V\le m$. Thus $V\ge2$ and $V/2\le\lfloor V\rfloor\le V$.
+In \eqref{eq:integer} we consequently have
+\[
+                   m-2\le\log X\le m .
+\]
+The sampling theorem applies with $Y_n=n^2$. The integer condition
+at $k$ gives $\log(1+N_n)\le (\log 2)n^{1+1/k}$. Conversely, given
+all the bounds $O(n^{2b})$ with $1/2<b<1$, fix $k$ and take $b$
+with $2bk<k+1$. Then
+$a=\lceil\log(1+N_n)/\log 2\rceil$ satisfies $a^k\le n^{k+1}$ for
+all sufficiently large $n$. This proves Corollary~\ref{cor:integer}.
+
+\begin{center}
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+$n$&$m$&$X$&$\lfloor X/m\rfloor$&Zero columns\\
+\midrule
+1&1&2&2&$\varnothing$\\
+2&4&35&8&$\{7\}$\\
+3&9&5\,085&565&$\varnothing$\\
+4&16&5\,498\,045&343\,627&$\varnothing$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These small examples check the endpoints. At $n=2$ the odd
+multiple $35$ is excluded and $49$ and $63$ are nonsquarefree.
+No finite table verifies the quantifiers in the test.
+
+\subsection{Two neighboring empty cases and a large lower bound}
+
+The \href{https://github.com/neibc/goldbach/tree/main/experiments/critical}%
+{finite certificates} give a more pronounced example. At indices
+$243,244,245$ of \eqref{eq:integer} they yield, respectively,
+\[
+             N_{243}=0,\qquad N_{244}\ge 787\,395,\qquad N_{245}=0.
+\]
+Here are details of how to reproduce the comparison. Evaluate
+$((m+1)/m)^{m^2}$ by binary powering, keeping lower and upper
+multiples of $2^{-256}$ and rounding outwards at each positive
+operation. Floor the bounds to obtain $X_-\le X\le X_+$.
+
+For $244$ take $u=m=59\,536$, $v=2(u+1)$, $z=346$ and $D$ as in
+Section~\ref{sec:count}. The safe inclusive cofactor range from
+$\lfloor X_+/(D(u+1))\rfloor+1$ to $\lfloor X_-/(Du)\rfloor$
+is $522\,383\,390\,918$ through $522\,392\,165\,161$. Sieving first
+by the primes up to $z$, then the primes in $(u,v]$, then the
+remaining prime squares leaves $839\,205$, $787\,750$, and
+$787\,395$ candidates successively. Each gives a distinct column.
+
+For $243$ and $245$, cover possible $i=\lfloor X/a\rfloor\ge m$ by
+integer blocks $[l,h]$. On a block the primes in $(h,2l]$ must
+divide $a$. Also form disjoint odd prime pairs
+$p\le\sqrt{2l}<q\le h$ with $h<pq\le2l$. Each forces a factor of
+size at least $p$ in $a$, disjoint from the first primes. Write $D_0$
+for the product of the forced primes times these smaller factors.
+Thus $a\ge D_0$, though $D_0$ need not divide $a$.
+If $lD_0>X_+$ the block is excluded, since $a\le X/i$. Otherwise
+bisect the block. On $[m,5m-1]$ the script needs just 15 and 14
+successful blocks respectively, with no unresolved singleton.
+
+For the infinite tail use $\prod_{p\le v}p\le4^v$, which follows by
+induction at odd $v=2j+1$ from $\binom{2j+1}j\le4^j$ and the primes
+above $j+1$. Even $v>2$ adds no prime. In $\binom{2i}i$ each prime
+at most $\sqrt{2i}$ contributes a power at most $2i$ by the floor
+formula for factorial valuations. Remaining primes occur at most once,
+and primes in $(2i/3,i]$ are absent for large $i$. Hence for
+$i\ge 2^{14}$,
+\[
+ \prod_{i<p\le2i}p\ge
+ \frac{4^i}{(2i+1)(2i)^{\sqrt{2i}}4^{2i/3}}\ \ge\ 2^{i/3}.
+\]
+Indeed for $2^k\le i<2^{k+1}$ the base-two logarithm of
+$(2i+1)(2i)^{\sqrt{2i}}$ divided by $i$ is at most
+$(1+2^{(k+2)/2})(k+2)/2^k$, decreasing from below $1/3$ at $k=14$.
+For $i\ge5m$ the lower bound exceeds $3^m>X$.
+
+A further finite certificate gives $N_{733}>2^{158}$. Use
+$u=733^2$, $z=1037$, $v=2(u+1)$ and the same safe cofactor
+interval, now of length $L$ and last integer $b$. Inclusion and
+exclusion through $71$ gives density
+$\delta=\prod_{p\le71}(1-1/p)$ with error at most $E=2^{\pi(71)}$.
+For $F$ the primes in $(71,z]\cup(u,v]$, the argument for
+\eqref{eq:sift} certifies a lower bound
+\[
+ \delta L\left(1-\sum_{p\in F}1/p-1/z\right)
+      - E(1+|F|+\lfloor\sqrt b\rfloor)>2^{158}.
+\]
+Here $\sum_{p>z}p^{-2}\le1/z$. The code rounds each reciprocal
+upwards to a multiple of $2^{-64}$. These are individual integer
+calculations. They are separate from the Lean verification.
+
+
+\section{The cost of moving the left endpoint}\label{sec:meanerror}
+
+To transfer oscillations in both directions we need more than
+$U\le H$. The next lemma supplies uniformity in the initial scale
+without any hypothesis on the zeros.
+
+\begin{lemma}\label{lem:envelope}
+For $R$ sufficiently large,
+\begin{equation}\label{eq:env}
+ \left(\int_R^{2R}|U(Y)-H(Y)|^2\frac{\dd Y}{Y}\right)^{1/2}
+       \ll_r R^{\Th-1/6}\log^2 R .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Localization.} The prime number theorem allows us to restrict
+the infimum to $Y\le u\le2Y$, since $Q(u)>Q(Y)$ farther out.
+If $Y^{2/3}\le u-Y\le Y$, we claim
+\begin{equation}\label{eq:long}
+                Q(u)-Q(Y)=(d+o_r(1))(u-Y).
+\end{equation}
+Indeed, the short-interval prime number theorem of Guth and Maynard
+\cite[Corollary~1.3]{gm} applies at length $x^{3/5}$, since
+$17/30<3/5$. The corresponding $\psi$ increment is
+$(1+o(1))x^{3/5}$ by weighting the primes and adding at most
+$O(\sqrt x\log^2 x)$ for higher powers. Starting at $x=Y$, concatenate
+these intervals, using the new endpoint as each next starting point.
+The unused piece has increment $O_r(Y^{3/5})$ by monotonicity and
+one additional interval. The relative errors on the full pieces
+are uniformly $o(1)$ since all endpoints tend to infinity. Apply the
+same procedure from $rY$ to $ru$, then subtract. This proves
+\eqref{eq:long}. We may therefore use just $Y\le u\le Y+Y^{2/3}$.
+
+\emph{Increment estimate.} Put $P_0(t)=\psi(e^t)-e^t$. On any interval
+$I$ contained in $[\log R-c,\log R+c]$ for fixed $c>0$ and $0<h\le1$
+we have
+\begin{equation}\label{eq:inc}
+ \|P_0(\cdot+h)-P_0\|_{L^2(I)}\ll_c R^\Th\sqrt h\log(2/h).
+\end{equation}
+Use the explicit formula \cite[Theorem~13.1, (450)--(451) and Remark~13.1]{strom}
+\begin{equation}\label{eq:explicit}
+ P_0(t)=-\lim_{T\to\infty}\sum_{|\gamma|\le T}\frac{e^{\rho t}}{\rho}
+          -\log(2\pi)-\tfrac12\log(1-e^{-2t})
+\end{equation}
+for $t>0$ away from the prime powers $e^t$. At jumps the symmetric
+formula gives the midpoint. We retain the right-continuous $\psi$
+in the definitions, and apply \eqref{eq:explicit} almost everywhere. We also use the
+formula for $1<x=e^t<2$. In this range the Perron integral on the
+line $\Re s=2$ has truncation error $O_x(1/T)$ since
+$\log(n/x)\ge\log(2/x)>0$ at every term $n\ge2$. The same contour
+shift applies for each fixed $x>1$, with $1/\log x$ finite. No
+uniform truncation estimate as $x\downarrow1$ is needed.
+
+For a finite sum the coefficients of the increment are
+$a_\rho=(e^{\rho h}-1)/\rho$, up to sign. They are
+$O(\min(h,1/(1+|\gamma|)))$ by integration in $h$ and direct
+estimation. Majorize the indicator of $I$ by a fixed nonnegative
+smooth compactly supported function of $t-\log R$. On squaring the
+norm, each cross integral is bounded by
+\[
+             \ll_c R^{2\Th}
+             \frac{|a_\rho a_{\rho'}|}{1+|\gamma-\gamma'|^2}.
+\]
+For separated frequencies this follows by two integrations by parts
+after translating $t$ by $\log R$. The first two derivatives of the
+translated weight times $e^{(\beta+\beta')(t-\log R)}$ are bounded
+independently of both zeros. For the other pairs use absolute values.
+
+Group frequencies in $[j,j+1)$, $j\in\Z$. Each group contains
+$O(\log(2+|j|))$ terms. Using $2ab\le a^2+b^2$ for the group sums
+and $\sum_{j\in\Z}(1+j^2)^{-1}<\infty$, the squared norm is
+\[
+ \ll_c R^{2\Th}\sum_{j\in\Z}\log^2(2+|j|)
+               \min(h,(1+|j|)^{-1})^2
+ \ll_c R^{2\Th} h\log^2(2/h).
+\]
+The last estimate splits at $1/h$. The same bounds restricted to
+the tails give convergence in $L^2$. The remaining term in the
+increment of \eqref{eq:explicit} is $O_c(h/R^2)$, proving
+\eqref{eq:inc}.
+
+\emph{A maximal estimate.} Set $L=R^{-1/3}$ and
+$J=\lceil2\log R/\log 2\rceil$. At level $j$ the maximum of the
+$2^j$ adjacent absolute increments on the grid of mesh $L2^{-j}$
+in $[t,t+L]$ has $L^2(I)$ norm
+\[
+        \ll_c R^\Th\sqrt L\log(2^{j+1}/L)
+\]
+by bounding the maximum by the square root of the sum of squares
+and using \eqref{eq:inc} on translated intervals. Any increment
+from $t$ to a finest grid point is bounded by the sum of these
+maxima for $0\le j\le J$, by binary subdivision. Between two grid
+points monotonicity of $\psi(e^t)$ bounds the extra cost by
+$O_c(RL2^{-J})$ from $e^t$. Consequently
+\[
+ \left\|\sup_{0\le v\le L}|P_0(\cdot+v)-P_0|\right\|_{L^2(I)}
+       \ll_c R^{\Th-1/6}\log^2 R.
+\]
+The supremum is measurable by right continuity, including the right
+endpoint separately.
+
+For $R\le Y\le2R$ in the localized range we have
+$0\le\log(u/Y)\le L$. Since $d(u-Y)\ge0$, the difference $H(Y)-U(Y)$
+is bounded by the sum of the two maximal increments at $\log Y$
+and $\log Y+\log r$. This proves \eqref{eq:env}.
+\end{proof}
+
+\section{Two signs of the envelope}\label{sec:osc}
+
+We prove
+\begin{equation}\label{eq:signed}
+ \limsup_{Y\to\infty}\frac{\pm U(Y)}{\sqrt Y\,\lh Y}
+                         \ge \frac{\sqrt r}{2}
+\end{equation}
+for each sign. The proof in the case $\Th>1/2$ gives polynomially
+larger oscillations.
+
+\subsection{A zero off the critical line}\label{sec:off}
+
+Assume $\Th>1/2$. The transform
+$\M V(s)=\int_1^\infty V(Y)Y^{-s-1}\dd Y$
+for $V=U-H$ is absolutely convergent and holomorphic for
+$\Re s>\Th-1/6$ by Lemma~\ref{lem:envelope}, Cauchy--Schwarz and
+dyadic summation. The functions are locally bounded and measurable
+by \eqref{eq:UH}. For $\Re s>1$, a change of variable and partial
+summation give
+\begin{equation}\label{eq:MH}
+ \M H(s)=-\frac{r^s-1}{s}\frac{\zeta'(s)}{\zeta(s)}
+              -\frac{d}{s-1}
+              -r^s\int_1^r\psi(v)v^{-s-1}\dd v .
+\end{equation}
+The apparent pole at one cancels. There is no positive real zero
+of $\zeta$ by the alternating series on $(0,1)$ and the Euler
+product to the right of one. Since $r^\rho\ne1$ for $\Re\rho>0$,
+each zero in $\Re s>\Th-1/6$ gives a genuine pole in the meromorphic
+continuation of $\M U$. This continuation is regular at each real
+point in that half-plane.
+
+We recall the positivity argument used here and below. The Mellin
+transform of a locally integrable, eventually nonnegative real
+function of polynomial growth has a singularity at its finite real
+abscissa of absolute convergence. Raising the lower endpoint to the
+onset of nonnegativity changes the transform by an entire function.
+If the transform extended holomorphically across the abscissa, its
+Taylor series at a sufficiently close real point to the right
+would reach a point to the left. Expanding in the leftward direction
+gives the integrals of the terms of the exponential series in
+$\log Y$, all nonnegative. Monotone convergence would imply
+convergence there, a contradiction. Differentiation at the center
+is justified by the positive distance from the abscissa.
+
+Choose $\max(1/2,\Th-1/6)<b<\Th$. If either $\pm U(Y)$ were
+eventually at most $Y^b$, then $Y^b\mp U(Y)$ would be eventually
+nonnegative. Its transform would have a pole at some $\rho$ with
+$\Re\rho>b$ and no real singularity to the right of $b$. The
+abscissa is at least $\Re\rho$ by uniqueness of continuation and
+at most one since $|U(Y)|=O(Y)$. This contradicts positivity.
+Thus both signs exceed $Y^b$ arbitrarily far out, which proves
+\eqref{eq:signed} in this case.
+
+
+\subsection{All nontrivial zeros on the critical line}\label{sec:on}
+
+Assume $\Th=1/2$. Write $\ell=\log r$ and
+\[
+ A_T(t)=-\sum_{|\gamma|\le T}\frac{e^{i\gamma t}}{\rho},\quad
+ A(t)=\lim_{T\to\infty} A_T(t),\qquad
+ J(t)=\sqrt r\,A(t+\ell)-A(t),
+\]
+with $J_T$ defined using $A_T$. The limits are local $L^2$ limits
+on the entire real line. In fact, for $T\ge2$,
+\begin{equation}\label{eq:tail}
+ \sup_{s\in\R}
+ \left(\|A-A_T\|_{L^2[s,s+1]}+\|J-J_T\|_{L^2[s,s+1]}\right)
+                    \ll_r T^{-1/2}\log(2T).
+\end{equation}
+The unit frequency argument in Lemma~\ref{lem:envelope} applies
+to differences of truncations with coefficients $1/\rho$ in absolute
+value. Translation introduces only phases. The squared bound follows
+by summing $\log^2(2+j)/j^2$ for $j\ge T-1$. Conjugate zeros make
+these functions real.
+
+Almost everywhere for $t>0$, \eqref{eq:explicit} gives
+\[
+ A(t)=e^{-t/2}\left(P_0(t)+\log(2\pi)
+                         +\tfrac12\log(1-e^{-2t})\right).
+\]
+It is bounded on every compact subinterval of $(0,\infty)$ up to a
+null set. By pairing conjugate terms,
+\[
+        A(t)+A(-t)=-\sum_\rho\frac{e^{i\gamma t}}{1/4+\gamma^2}
+\]
+in local $L^2$, with absolute uniform convergence on the right.
+Thus, in the essential sense as $v\to0$,
+\begin{equation}\label{eq:cusp}
+ A(v)=-\tfrac12\operatorname{sgn}(v)\log(1/|v|)+O(1),\qquad
+ J(-\ell+v)=-\tfrac{\sqrt r}{2}\operatorname{sgn}(v)
+                       \log(1/|v|)+O_r(1).
+\end{equation}
+Indeed $\psi(e^t)=0$ for $0<t<\log 2$ and $A$ is essentially
+bounded near $-\ell\ne0$. This choice of the translated singularity
+accounts for the factor $\sqrt r$.
+
+For $W(t)=e^{-t/2}U(e^t)$, Lemma~\ref{lem:envelope} and
+\eqref{eq:explicit} show, for every fixed bounded interval $I$, that
+\begin{equation}\label{eq:profile}
+              \|W-J\|_{L^2(s+I)}
+                    \ll_{r,I}e^{-s/6}s^2\qquad(s\to\infty).
+\end{equation}
+To see this, cover $s+I$ by a fixed number of intervals of length
+$\log 2$. The same expression for $H$ in place of $U$ has error
+$O_{r,I}(e^{-s/2})$ almost everywhere, since
+$H(e^t)=P_0(t+\ell)-P_0(t)$.
+
+To quantify recurrence let $T$ tend to infinity through integers,
+put $q=\lceil(\log T)^3\rceil$ and $\eta=(\log T)^4/T$.
+There are $D=O(T\log T)$ positive ordinates at most $T$.
+Put the vectors
+$(jT\gamma/(2\pi)\bmod 1)_{0<\gamma\le T}$, $0\le j\le q^D$,
+in $q^D$ boxes of side $1/q$. A difference gives a shift $s$ with
+\[
+ T\le s\le Tq^D,\qquad
+ \|J_T(s+\cdot)-J_T\|_\infty\ll_r(\log T)^2/q\ll_r1/\log T.
+\]
+Here $\sum_{|\gamma|\le T}1/|\rho|\ll\log^2 T$. No assumption on
+rational relations is needed.
+
+On each interval $I_\pm=\{-\ell\mp v:\eta\le v\le2\eta\}$ and
+its translate by $s$, the mean absolute truncation error is
+$O_r(\eta^{-1/2}T^{-1/2}\log T)=O_r(1/\log T)$ by
+\eqref{eq:tail}. The mean absolute error in \eqref{eq:profile}
+on the translated intervals is $O_r(\eta^{-1/2}e^{-s/6}s^2)=o(1)$.
+Combining these facts with \eqref{eq:cusp} gives
+\[
+ \frac1\eta\int_{I_\pm}\!\!\pm W(s+v)\dd v
+        =\frac{\sqrt r}{2}(\log T-4\log\log T)+O_r(1).
+\]
+Take a point at which the signed value is at least its average
+minus one. For $Y=e^{s+v}$, we have
+$\lh Y=\log\log(s+v)\le\log T+O(\log\log T)$ by the upper bound
+on $s$, and $Y\to\infty$ by the lower bound. This proves
+\eqref{eq:signed}.
+
+\subsection{Moving the signs to samples}\label{sec:signs}
+
+Monotonicity of $U(Y)+dY$ yields, for $v\ge0$ and $Y-v>0$,
+\begin{equation}\label{eq:move}
+       U(Y+v)\ge U(Y)-dv,\qquad U(Y-v)\le U(Y)+dv .
+\end{equation}
+For fixed $r$ and $0<c<c'<\sqrt r/2$, begin with a point where
+$\pm U(Y)>c'\sqrt Y\,\lh Y$. Move right for the positive sign or
+left for the negative sign through a distance
+$(c'-c)\sqrt Y\,\lh Y/(2d)$. The grid spacing there is
+$O(Y^{1-1/\alpha})=O(\sqrt Y)$ by the mean value theorem, so the
+number of consecutive samples tends to infinity. On the positive
+runs \eqref{eq:N} forces $N_n<1$ eventually. On the negative runs
+\eqref{eq:B} gives $B_n\ge c\sqrt{Y_n}\,\lh Y_n$ since $Y_n/Y\to1$
+uniformly and the allowance in \eqref{eq:grid} is bounded.
+This proves the claims about runs.
+
+By \eqref{eq:vonkoch}, using $Y\le u\le2Y$ as before,
+\begin{equation}\label{eq:pointup}
+                   B_n\ll Y_n^\Th\log^2 Y_n .
+\end{equation}
+This gives the upper bounds in \eqref{eq:expo}. The first lower
+bound follows under RH from \eqref{eq:large}. When $\Th>1/2$, use
+the negative excursions $-U(Y)>Y^b$ of Section~\ref{sec:off} at
+exponents $b$ arbitrarily close to $\Th$. Moving to the preceding
+sample loses only $O(\sqrt Y)$.
+
+\section{Average growth and limiting values}\label{sec:average}
+
+\subsection{Cumulative growth off the critical line}
+
+Suppose $\Th>1/2$ and take $\max(1/2,\Th-1/6)<b<\Th$.
+If $S(K)\ll K^{1+\alpha b}$, then for all sufficiently large $n$
+and $Y_n\le Y<Y_{n+1}$,
+\[
+ U_-(Y)\le U_-(Y_n)+d(Y_{n+1}-Y_n)\le B_n+O(\sqrt{Y_n})
+\]
+by \eqref{eq:move} and \eqref{eq:B}. Summing after integration
+through $Y_{K+1}$ and bounding all gaps by $O(K^{\alpha-1})$
+gives
+\[
+ \int_1^{Y_{K+1}} U_-(Y)\dd Y
+  \ll 1+K^{\alpha-1}\big(S(K)+K^{1+\alpha/2}\big)
+  \ll K^{\alpha(1+b)}.
+\]
+As $Y_{K+1}\asymp K^\alpha$, monotonicity of the integral gives
+$\int_1^R U_-(Y)\dd Y\ll R^{1+b}$ for every large $R$.
+Thus $\M U_-$ converges absolutely for $\Re s>b$. But
+$\M U_+=\M U+\M U_-$ initially for $\Re s>1$. The continuation
+on the right from \eqref{eq:MH} has a pole at some $\rho$ with
+$\Re\rho>b$ and is regular on the real ray to the right of $b$.
+Applying the positivity argument of Section~\ref{sec:off} to $U_+$
+gives a contradiction. Letting $b$ approach $\Th$ proves the second
+lower bound in \eqref{eq:expo} off the line and rules out
+$S(K)=O(K^{1+\alpha/2})$ in this case.
+
+
+\subsection{Passing to the sparsest grid}\label{sec:discrete}
+
+Assume RH for the remainder of this section. The limiting series $J$
+is defined only up to null sets. Evaluating an $L^2$ identity on
+the grid would therefore be invalid. We give a sampling argument
+that uses continuous truncations and also handles $\alpha=2$.
+
+Write $t_n=\log Y_n$ and $w_n=U(Y_n)/\sqrt{Y_n}$. We claim
+\begin{equation}\label{eq:discrete}
+ \lim_{T\to\infty}\limsup_{K\to\infty}
+       \frac1K\sum_{K/2<n\le K}|w_n-J_T(t_n)|^2=0 .
+\end{equation}
+Put $R=Y_K$. On this block $Y_n\asymp R$ and consecutive gaps
+are $\asymp R/K$. Fix a sufficiently small $\delta>0$ and consider
+intervals of radius $\delta R/K$ about the $Y_n$. They are disjoint.
+On the right half use $U(Y_n)\le U(Y)+d(Y-Y_n)$, and on the left
+use the corresponding lower bound from \eqref{eq:move}. Choose the
+right half if $w_n\ge J_T(t_n)$ and the left half otherwise. On the
+chosen half,
+\begin{equation}\label{eq:half}
+ |w_n-J_T(t_n)|\le C|W(\log Y)-J_T(\log Y)|
+                     +C\delta+O_T(\delta/K).
+\end{equation}
+Here $\sqrt R/K$ is bounded since $\alpha\le2$, and
+$\sqrt Y J_T(\log Y)$ has derivative $O_T(R^{-1/2})$ there.
+The constant $C$ may depend on $r,\lambda,\alpha$ and is independent
+of $T,\delta,K$. Squaring and integrating over the chosen halves,
+with measure $\dd Y/Y$, bounds the average in \eqref{eq:discrete} by
+\[
+ \ll \delta^2+O_T(K^{-2})
+   +\delta^{-1}\int_{\log R-c}^{\log R+c}|W(t)-J_T(t)|^2\dd t
+\]
+for a fixed $c$. Use \eqref{eq:profile} and \eqref{eq:tail}, take
+the upper limit in $K$, then send $T$ to infinity and finally
+$\delta$ to zero. This proves \eqref{eq:discrete}.
+
+Set $g(t)=(-1-J(t))_+$ and $g_T(t)=(-1-J_T(t))_+$.
+By \eqref{eq:B}, $B_n/\sqrt{Y_n}=(-1-w_n)_++o(1)$. The positive
+part is $1$-Lipschitz, so \eqref{eq:discrete} holds also for the
+difference $B_n/\sqrt{Y_n}-g_T(t_n)$. The assertion then holds
+with $1\le n\le K$ in place of the last half block. Indeed, for fixed
+$T$ sum the estimates on successive halves down to a fixed threshold
+and divide the bounded initial sum by $K$. In particular the
+normalized counts have bounded mean square.
+
+\subsection{Positive lower density}\label{sec:density}
+
+A trigonometric polynomial in frequencies $\gamma_1,\ldots,\gamma_j$
+has arbitrarily accurate uniform return shifts in every interval
+of some fixed length. To see this, cover the closure of the orbit
+$(e^{i\gamma_\nu t})_{\nu=1}^j$ in the torus by finitely many small
+balls centered at orbit points at times $t_i$. For every $t$ one
+of $t-t_i$ brings the phases close to one. The shifts differ from
+$t$ by at most $\max_i|t_i|$. By \eqref{eq:tail}, for any compact
+interval $I$ the shifts $s$ with
+$\|J(s+\cdot)-J\|_{L^2(I)}<\eps$ likewise have bounded gaps.
+
+Fix $L>0$. Choose $M>L+3$ large enough to absorb the largest
+normalized loss $d|Y-Y_n|/\sqrt Y$ from moving to either neighboring
+sample at large $Y$. This loss is bounded by the spacing in
+\eqref{eq:grid}. By \eqref{eq:cusp} there are fixed intervals
+$I_\pm$ with $\pm J>M+2$ almost everywhere on $I_\pm$.
+Use the return shifts on a compact interval containing both, with
+$\eps$ sufficiently small. By \eqref{eq:profile} and the mean square
+inequality, at least half of each $s+I_\pm$ has $\pm W>M$ for all
+sufficiently large such shifts.
+For every large $R$ one can take a return shift placing both
+intervals inside $[\log R,\log R+C]$, for fixed $C$. Thus in
+$[R,e^C R]$ each sign occurs with this margin on a set of $Y$
+of length at least $cR$ for some $c>0$.
+
+Move right or left as in Section~\ref{sec:signs}. On the positive
+side we get $N_n=0$ by \eqref{eq:N}. On the negative side we get
+$B_n\ge L\sqrt{Y_n}$ by \eqref{eq:B}. Each sample receives points
+from an interval of length $O(R^{1-1/\alpha})$, so each type occurs
+at least $c'R^{1/\alpha}$ times with a fixed $c'>0$. Taking
+$R=Y_K/(2e^C)$ puts these indices below $K$ eventually, proving
+positive lower natural density.
+
+\subsection{Why the natural densities fail}
+
+Take return shifts $s_j\to\infty$ whose $L^2$ errors on the fixed
+intervals above tend to zero. By \eqref{eq:profile},
+$W(s_j+\cdot)\to J$ in $L^2$ there. Thus the subset of each
+$s_j+I_\pm$ where $\pm W\le M$ has length $o(1)$.
+Choose a fixed closed interval $[a_\pm,b_\pm]$ of positive length
+in the interior of each $I_\pm$. The corresponding samples satisfy
+\[
+ e^{a_\pm/\alpha}K_j\le n\le e^{b_\pm/\alpha}K_j,
+ \qquad K_j=(e^{s_j}/\lambda)^{1/\alpha}.
+\]
+In the positive block consider each preceding cell $[t_{n-1},t_n]$,
+and in the negative block the following cell $[t_n,t_{n+1}]$.
+For large $j$ these lie in $s_j+I_\pm$. They have disjoint interiors
+on each side and length $\asymp K_j^{-1}$. All but $o(K_j)$ cells
+contain a good point. Moving its sign to $n$ by \eqref{eq:move}
+gives $N_n=0$ on almost all of the positive block and
+$B_n\ge L\sqrt{Y_n}$ on almost all of the negative block.
+
+If a natural density existed it would be the limit of the proportions
+on every such fixed-ratio block, by subtracting two initial segments.
+Each event has proportions tending to one and zero on the two
+respective blocks. The same contradiction applies to the averages of
+the continuous function $(1-x/L)_+$ on $x=B_n/\sqrt{Y_n}\ge0$,
+so the equally weighted empirical measures cannot converge weakly.
+
+\subsection{The nonconstant mean}\label{sec:ap}
+
+For $t\in\R$ define
+\begin{equation}\label{eq:G}
+ G_\alpha(t)=\int_0^1 x^{\alpha/2}g(t+\alpha\log x)\dd x
+  =\frac1\alpha\int_0^\infty
+             e^{-(1/2+1/\alpha)v}g(t-v)\dd v .
+\end{equation}
+The uniformly bounded unit-interval $L^2$ norms in \eqref{eq:tail}
+show that $G_\alpha$ is bounded and replacing $g$ by $g_T$ gives
+uniform convergence. For fixed $T$, the weighted sums
+\[
+ \frac1K\sum_{n=1}^K(n/K)^{\alpha/2}
+                   g_T(\log Y_K+\alpha\log(n/K))
+\]
+differ from the corresponding integral in \eqref{eq:G} at $\log Y_K$
+by $o_T(1)$. The Riemann sum error is uniform in the phase, by
+uniform continuity away from $x=0$ and boundedness on the small
+omitted interval. Replacing $g_T$ by $B_n/\sqrt{Y_n}$ in the sum
+has error tending to zero in the order of limits in
+\eqref{eq:discrete}, by Cauchy--Schwarz. The resulting sum is
+$S(K)/(\sqrt\lambda\,K^{1+\alpha/2})$, proving \eqref{eq:mean}.
+
+Each $g_T$ is a continuous function of finitely many phases, as is
+its exponential average. Uniform approximation on the finite torus
+by trigonometric polynomials and the uniform limit in \eqref{eq:G}
+give Bohr almost periodicity and uniform continuity of $G_\alpha$.
+The return argument of Section~\ref{sec:density} for $J$, applied
+to an interval where $g>2$ almost everywhere, gives constants
+$c,L>0$ with $\int_{t-L}^t g(v)\dd v\ge c$ for every $t$.
+It follows that $\inf G_\alpha>0$. The exponential integral gives
+local absolute continuity and
+\[
+        \alpha G_\alpha'+(1+\alpha/2)G_\alpha=g
+               \quad\text{almost everywhere}.
+\]
+By \eqref{eq:cusp}, $g$ vanishes on an interval and is essentially
+unbounded on another one. Thus $G_\alpha$ is nonconstant.
+
+The uniform return shifts of $G_\alpha$ have bounded gaps at every
+fixed accuracy. Since $\log Y_{K+1}-\log Y_K\to0$, every value of
+$G_\alpha$ is approximated along arbitrarily late samples. Continuity
+and closure yield the stated cluster interval. The two-sided bounds
+$S(K)\asymp K^{1+\alpha/2}$ complete the proof of
+\eqref{eq:expo} and \eqref{eq:criterion2} under RH.
+
+
+\subsection{A logarithmic distribution}\label{sec:dist}
+
+For clarity we identify the law. Take the compact subgroup
+$\mathcal T$ given by the closure of
+$(e^{i\gamma t})_{\gamma>0}$, $t\in\R$, in the product of the
+unit circles, with one coordinate for each distinct positive
+ordinate. Denote its Haar probability by $\mu$. Regard $J_T$
+as a real trigonometric polynomial on this group, retaining all
+multiplicities and using conjugates for negative ordinates.
+For every continuous function of finitely many coordinates, its
+mean along the real orbit equals its Haar integral. Indeed a
+character restricts to $e^{i\omega t}$, whose mean vanishes unless
+$\omega=0$, in which case the character is one on the closure.
+Approximation by finite sums of characters gives the assertion.
+
+Apply this to $|J_T-J_{T'}|^2$ and use \eqref{eq:tail}. The
+polynomials converge in $L^2(\mathcal T,\mu)$ to a real variable
+$\mathcal J$. We claim that for every bounded Lipschitz function
+$F$ on $\R$,
+\begin{equation}\label{eq:law}
+ \lim_{K\to\infty}\frac1{\log K}
+    \sum_{n\le K}\frac1n F\left(\frac{B_n}{\sqrt{Y_n}}\right)
+     =\int_{\mathcal T} F\big((-1-\mathcal J)_+\big)\dd\mu.
+\end{equation}
+For fixed $T$ replace the argument of $F$ in the sum by $g_T(t_n)$.
+The corresponding mean has the indicated limit with $J_T$
+in place of $\mathcal J$. This follows by comparing the sum with the
+integral in $\dd x/x$ for $1\le x\le K$ and changing variables to
+$t=\log\lambda+\alpha\log x$. The error before normalization is
+$O_{F,T}(1)$ since $F\circ g_T$ is Lipschitz. To remove the
+replacement, use \eqref{eq:discrete} on the successive blocks
+$2^{j-1}<n\le2^j$. Each block's weighted error is at most a fixed
+multiple of its root mean square error, and the early blocks
+disappear after division by $\log K$. The final incomplete block
+has bounded contribution. Passing to the limit in $T$ proves
+\eqref{eq:law}. Bounded Lipschitz tests determine weak convergence.
+
+A set of positive lower natural density has positive lower
+logarithmic density by partial summation. Apply the closed-set
+inequality for weak convergence to $\{0\}$ and $[L,\infty)$, using
+Section~\ref{sec:density}. Both have positive limiting measure for
+each $L>0$. This proves Theorem~\ref{th:mean}. The argument does
+not determine the frequency of exact zeros from the limiting
+measure of $\{0\}$.
+
+\section{Scope of the formal verification}\label{sec:formal}
+
+The project \cite{code} uses Lean 4.36.0 and a fixed revision of
+Mathlib. \repo{CriticalStatements}{CriticalStatements.lean}
+imports Mathlib alone and spells out the finite sets in the count
+and the integer criterion. In particular the integer test requires
+the inequality at every sufficiently large index for each fixed
+$k$. The following declarations are in
+\repo{CriticalBridges}{CriticalBridges.lean}.
+
+\begin{center}
+\begin{tabular}{@{}p{.44\linewidth}p{.49\linewidth}@{}}
+\toprule
+Declaration & Scope\\
+\midrule
+\texttt{critical\_law\_verified}
+ & Both parts of Theorem~\ref{th:count}, including the strict test for absence.\\
+\texttt{sparse\_deficit\_verified}
+ & Both directions of \eqref{eq:equiv} for $X_n=2^{n^2}$ and $Y_n=\log X_n/d$.\\
+\texttt{sparse\_RH\_verified}
+ & The family of sparse upper bounds implies Mathlib's \texttt{RiemannHypothesis}.\\
+\texttt{arithmetic\_equivalence\_verified}
+ & The integer test is equivalent to the entire family of sparse bounds for $r=2$.\\
+\texttt{arithmetic\_RH\_verified}
+ & The integer test implies \texttt{RiemannHypothesis}.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The intermediate \repo{LatticeCost}{smallOn\_iff} allows any
+sequence satisfying the stated coverage and tending to infinity,
+at $\log X=dY$. The bounded displacement used for the particular
+integer window is proved in \repo{IntegerWindow}{IntegerWindow.lean}.
+The analytic implication from \eqref{eq:onesided} is proved directly
+in \repo{ZeroFree}{ZeroFree.lean} and its imports. The proof handles
+multiple zeros, and the signs of the Taylor coefficients follow
+from translation differences. The project imports no proof of RH.
+
+The reverse implication from RH here uses the classical estimate
+\eqref{eq:vonkoch} on paper. The numerical checks test small
+examples only. The phase analysis in Sections~\ref{sec:meanerror}--%
+\ref{sec:average} is a proof draft for mathematical review.
+Neither formal verification of the specified statements nor the
+examples establish novelty.
+
+\begin{thebibliography}{99}\raggedright
+
+\bibitem{ans}
+A.~Akbary, N.~Ng and M.~Shahabi,
+\href{https://arxiv.org/abs/1306.1657}{Limiting distributions of
+the classical error terms of prime number theory}, arXiv:1306.1657.
+
+\bibitem{gm}
+L.~Guth and J.~Maynard,
+\href{https://arxiv.org/pdf/2405.20552\#page=2}{New large value estimates
+for Dirichlet polynomials}, arXiv:2405.20552, Corollary~1.3.
+
+\bibitem{hsw}
+E.~Hasanalizade, Q.~Shen and P.-J.~Wong,
+\href{https://arxiv.org/abs/2107.06506}{Counting zeros of the Riemann
+zeta function}, arXiv:2107.06506.
+
+\bibitem{kedlaya}
+K.~S.~Kedlaya,
+\href{https://kskedlaya.org/ant/chapter-8.html}{Notes on analytic
+number theory}, Chapter 8, Theorem~8.2 and the proof in
+\href{https://kskedlaya.org/ant/chapter-10.html}{Chapter 10}.
+
+\bibitem{lagarias}
+J.~C.~Lagarias,
+\href{https://arxiv.org/abs/math/0008177}{An elementary problem
+equivalent to the Riemann hypothesis}, arXiv:math/0008177.
+
+\bibitem{rank}
+neibc,
+\href{https://github.com/neibc/goldbach/blob/main/papers/prime-gaps-rank.pdf}%
+{Prime gaps and the rank of a divisibility matrix},
+companion working paper, revision 2, 2027.
+
+\bibitem{code}
+neibc,
+\href{https://github.com/neibc/goldbach}{Goldbach, Lean sources and
+verification records}, 2027.
+
+\bibitem{strom}
+A.~Str\"ombergsson,
+\href{https://www2.math.uu.se/~ast10761/analtalt08/www_notes.pdf\#page=200}%
+{Analytic number theory}, Uppsala University lecture notes,
+Chapter~13, Theorem~13.1.
+
+\bibitem{toupin}
+D.~Toupin,
+\href{https://github.com/leanprover-community/mathlib4/pull/46028}%
+{A one-sided lower bound on $\psi$ implies RH (conditional)},
+Mathlib pull request 46028, 2026.
+
+\bibitem{vaughan}
+R.~C.~Vaughan,
+\href{https://personal.science.psu.edu/rcv4/personal/Publications/REDCONF.pdf}%
+{On the eigenvalues of Redheffer's matrix, I}.
+
+\end{thebibliography}
+\end{document}

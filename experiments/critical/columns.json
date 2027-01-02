@@ -1,0 +1,105 @@
+{
+  "counted_completions": [
+    {
+      "left": 251799469736313556481415637917494,
+      "log2_floor": 86,
+      "lower_bound": 118570854389432877194159556,
+      "n": 395,
+      "right": 251801083576850241714913355691170,
+      "wheel_end": 71,
+      "z": 559
+    },
+    {
+      "left": 5377461113317990153859419304383588332227133767207905672,
+      "log2_floor": 158,
+      "lower_bound": 622713168973279434034199001880951833759640788125,
+      "n": 733,
+      "right": 5377471121825726805810517985762333074048262111792974801,
+      "wheel_end": 71,
+      "z": 1037
+    }
+  ],
+  "empty": [
+    {
+      "certified_blocks": 16,
+      "first_tail_index": 79380,
+      "n": 126,
+      "zero_columns": []
+    },
+    {
+      "certified_blocks": 12,
+      "first_tail_index": 81920,
+      "n": 128,
+      "zero_columns": []
+    },
+    {
+      "certified_blocks": 15,
+      "first_tail_index": 295245,
+      "n": 243,
+      "zero_columns": []
+    },
+    {
+      "certified_blocks": 14,
+      "first_tail_index": 300125,
+      "n": 245,
+      "zero_columns": []
+    }
+  ],
+  "exact_small": [
+    {
+      "X": 2,
+      "cutoff": 2,
+      "n": 1,
+      "zero_columns": []
+    },
+    {
+      "X": 35,
+      "cutoff": 8,
+      "n": 2,
+      "zero_columns": [
+        7
+      ]
+    },
+    {
+      "X": 5085,
+      "cutoff": 565,
+      "n": 3,
+      "zero_columns": []
+    },
+    {
+      "X": 5498045,
+      "cutoff": 343627,
+      "n": 4,
+      "zero_columns": []
+    }
+  ],
+  "sieved_completions": [
+    {
+      "coprime": 19,
+      "left": 2374006,
+      "lower_bound": 19,
+      "n": 127,
+      "right": 2374152,
+      "rough": 19,
+      "z": 180
+    },
+    {
+      "coprime": 2,
+      "left": 808446,
+      "lower_bound": 2,
+      "n": 187,
+      "right": 808468,
+      "rough": 2,
+      "z": 265
+    },
+    {
+      "coprime": 787750,
+      "left": 522383390918,
+      "lower_bound": 787395,
+      "n": 244,
+      "right": 522392165161,
+      "rough": 839205,
+      "z": 346
+    }
+  ]
+}
